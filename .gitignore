@@ -15,31 +15,15 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Segredos, variaveis de ambiente e credenciais
+# Segredos e variaveis de ambiente
 .env
 .env.*
 !.env.example
 *.pem
 *.key
-*.cert
 
-# Camadas de dados analiticos (RULE[user_global] - isolamento estrito)
-data/raw/*
-!data/raw/.gitkeep
-data/interim/*
-!data/interim/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-data/external/*
-!data/external/.gitkeep
-
-# Modelos treinados e artefatos binarios
-models/*
-!models/.gitkeep
-
-# Ambiente contabil e volatil descartavel
-scratch/*
-!scratch/.gitkeep
+# Ambiente volatil descartavel
+scratch/
 
 # IDEs e editores
 .idea/

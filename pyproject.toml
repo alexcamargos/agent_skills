@@ -1,23 +1,17 @@
 [project]
 name = "agent-skills"
 version = "0.1.0"
-description = "Base modular para gerenciamento e organizacao de skills para LLM focadas em analise de dados"
+description = "Repositorio pessoal de skills para LLM e agentes com foco em analise"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
     { name = "Alexandre", email = "alex@example.com" }
 ]
 dependencies = [
-    "duckdb>=0.10.0",
-    "pandas>=2.2.0",
     "pydantic>=2.6.0",
     "pyyaml>=6.0.1",
     "rich>=13.7.0",
-    "typer>=0.12.0",
 ]
-
-[project.scripts]
-agent-skills = "agent_skills.cli:app"
 
 [project.optional-dependencies]
 dev = [
@@ -30,9 +24,6 @@ dev = [
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/agent_skills"]
-
 [tool.ruff]
 line-length = 88
 target-version = "py310"
@@ -40,8 +31,8 @@ target-version = "py310"
 [tool.ruff.lint]
 select = ["E", "F", "I", "D", "W"]
 ignore = [
-    "D203",  # 1 blank line required before class docstring (conflita com D211)
-    "D213",  # Multi-line docstring summary should start at the second line (conflita com D212)
+    "D203",
+    "D213",
 ]
 
 [tool.ruff.lint.pydocstyle]
