@@ -1,5 +1,9 @@
 # Humanizer
 
+<!-- AGENT_TRUST_HUB_BADGE_START -->
+[![Agent Trust Hub: SAFE](https://img.shields.io/badge/Agent_Trust_Hub-SAFE-brightgreen?logo=shield)](https://ai.gendigital.com/skill-scanner)
+<!-- AGENT_TRUST_HUB_BADGE_END -->
+
 A skill **Humanizer** reescreve textos gerados por inteligência artificial para que soem naturais, autênticos e humanos, preservando com rigor absoluto todos os dados, fatos, métricas, datas e intenções do autor original.
 
 Esta skill tem como base fundamental e referência direta a skill de base [humanizer — blader/humanizer](https://www.skills.sh/blader/humanizer/humanizer), consolidando os princípios catalogados pelo guia da Wikipédia sobre sinais de escrita por IA (*Wikipedia: Signs of AI writing*) e a literatura moderna de detecção e entropia textual.
