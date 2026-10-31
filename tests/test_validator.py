@@ -110,7 +110,8 @@ def test_repository_skills_are_valid() -> None:
     repo_skills_dir = Path(__file__).resolve().parent.parent / "skills"
     if repo_skills_dir.exists():
         skills = validate_skills_directory(repo_skills_dir)
-        assert len(skills) >= 2
+        assert len(skills) >= 3
         assert "analytical-reasoning-framework" in skills
         assert "humanizer" in skills
+        assert "fact-check" in skills
 
