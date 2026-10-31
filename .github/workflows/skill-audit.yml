@@ -1,0 +1,75 @@
+name: Skill Security Audit & Badge Gating
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'skills/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'skills/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  audit-skills:
+    name: Validar Estrutura, Seguranca e Emitir Selos
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Instalar Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          version: "latest"
+
+      - name: Instalar Python e Dependencias
+        run: |
+          uv sync --all-extras
+
+      - name: Validar Estilo e Linter (Ruff)
+        run: |
+          uv run ruff check .
+
+      - name: Executar Suite de Testes (Pytest)
+        run: |
+          uv run pytest
+
+      - name: Executar Auditoria do Agent Trust Hub e Gerar Selos
+        run: |
+          uv run agent-skills \
+            --mode both \
+            --repo-url "https://github.com/${{ github.repository }}" \
+            --branch "${{ github.ref_name }}"
+
+      - name: Comitar e Publicar Selos Atualizados nos READMEs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          
+          git add skills/**/README.md
+          if git diff --staged --quiet; then
+            echo "Todos os selos ja estao sincronizados nos respectivos READMEs."
+          else
+            git commit -m "docs(badge): atualizar selo do Agent Trust Hub nos READMEs das skills"
+            git push
+          fi
