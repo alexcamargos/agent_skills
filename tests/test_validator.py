@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pytest
-from pydantic import ValidationError
 
 from agent_skills.validator import (
     SkillMetadata,
@@ -47,7 +46,9 @@ def test_validate_skill_directory_success(tmp_path: Path) -> None:
     skill_dir.mkdir()
     skill_file = skill_dir / "SKILL.md"
     skill_file.write_text(
-        "---\nname: analysis-auditor\ndescription: Realiza auditoria analitica de metricas\n---\n# Instrucoes",
+        "---\nname: analysis-auditor\n"
+        "description: Realiza auditoria analitica de metricas\n"
+        "---\n# Instrucoes",
         encoding="utf-8",
     )
 
@@ -61,7 +62,9 @@ def test_validate_skill_directory_missing_skill_file(tmp_path: Path) -> None:
     skill_dir = tmp_path / "incomplete-skill"
     skill_dir.mkdir()
 
-    with pytest.raises(FileNotFoundError, match="nao contem o arquivo obrigatorio 'SKILL.md'"):
+    with pytest.raises(
+        FileNotFoundError, match="nao contem o arquivo obrigatorio 'SKILL.md'"
+    ):
         validate_skill_directory(skill_dir)
 
 
@@ -71,7 +74,9 @@ def test_validate_skill_directory_mismatched_name(tmp_path: Path) -> None:
     skill_dir.mkdir()
     skill_file = skill_dir / "SKILL.md"
     skill_file.write_text(
-        "---\nname: different-name\ndescription: Descricao com divergencia de nome\n---\n# Conteudo",
+        "---\nname: different-name\n"
+        "description: Descricao com divergencia de nome\n"
+        "---\n# Conteudo",
         encoding="utf-8",
     )
 
@@ -88,7 +93,9 @@ def test_validate_skills_directory_collection(tmp_path: Path) -> None:
         s_dir = skills_root / skill_name
         s_dir.mkdir()
         (s_dir / "SKILL.md").write_text(
-            f"---\nname: {skill_name}\ndescription: Descricao da skill {skill_name}\n---\n# Docs",
+            f"---\nname: {skill_name}\n"
+            f"description: Descricao da skill {skill_name}\n"
+            "---\n# Docs",
             encoding="utf-8",
         )
 
@@ -103,6 +110,7 @@ def test_repository_skills_are_valid() -> None:
     repo_skills_dir = Path(__file__).resolve().parent.parent / "skills"
     if repo_skills_dir.exists():
         skills = validate_skills_directory(repo_skills_dir)
-        assert len(skills) >= 1
+        assert len(skills) >= 2
         assert "analytical-reasoning-framework" in skills
+        assert "humanizer" in skills
 
