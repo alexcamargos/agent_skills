@@ -1,9 +1,15 @@
 """Gerador de relatórios executivos em Markdown e JSON para a skill analítica."""
 
-from .models import (
-    AnalyticalReport,
-    MetricNode,
-)
+try:
+    from .models import (
+        AnalyticalReport,
+        MetricNode,
+    )
+except ImportError:
+    from models import (  # type: ignore[no-redef]
+        AnalyticalReport,
+        MetricNode,
+    )
 
 
 def _render_metric_row(node: MetricNode, depth: int = 0) -> list[str]:
