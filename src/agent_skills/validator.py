@@ -4,8 +4,8 @@ import re
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, Field
 import yaml
+from pydantic import BaseModel, Field
 
 
 class SkillMetadata(BaseModel):
@@ -40,7 +40,8 @@ def extract_frontmatter(file_path: Path) -> dict[str, Any]:
     match = re.match(r"^---\r?\n(.*?)\r?\n---", content, re.DOTALL)
     if not match:
         raise ValueError(
-            f"Arquivo {file_path.name} nao contem bloco YAML frontmatter delimitado por '---'."
+            f"Arquivo {file_path.name} nao contem bloco YAML frontmatter "
+            "delimitado por '---'."
         )
 
     yaml_block = match.group(1)
@@ -84,8 +85,9 @@ def validate_skill_directory(skill_dir: Path) -> SkillMetadata:
 
     if metadata.name != skill_dir.name:
         raise ValueError(
-            f"Inconsistencia de nomenclatura: o campo 'name' no frontmatter ('{metadata.name}') "
-            f"deve corresponder exatamente ao nome do diretorio ('{skill_dir.name}')."
+            "Inconsistencia de nomenclatura: o campo 'name' no frontmatter "
+            f"('{metadata.name}') deve corresponder exatamente ao nome do "
+            f"diretorio ('{skill_dir.name}')."
         )
 
     return metadata
