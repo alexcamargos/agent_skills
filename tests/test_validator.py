@@ -96,3 +96,13 @@ def test_validate_skills_directory_collection(tmp_path: Path) -> None:
     assert len(results) == 2
     assert "skill-alpha" in results
     assert "skill-beta" in results
+
+
+def test_repository_skills_are_valid() -> None:
+    """Garante que todas as skills versionadas no repositorio sao validas."""
+    repo_skills_dir = Path(__file__).resolve().parent.parent / "skills"
+    if repo_skills_dir.exists():
+        skills = validate_skills_directory(repo_skills_dir)
+        assert len(skills) >= 1
+        assert "analytical-reasoning-framework" in skills
+
