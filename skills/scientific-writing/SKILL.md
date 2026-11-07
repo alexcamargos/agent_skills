@@ -1,0 +1,157 @@
+---
+name: scientific-writing
+description: >-
+  Especialista em redação técnico-científica e acadêmica (TCCs, dissertações, teses
+  e artigos). Integra os princípios de humanização textual e entropia para eliminar
+  maneirismos de IA, subordinando-os rigorosamente às normas técnico-científicas:
+  norma culta, concisão, tempos verbais padronizados, cautela epistêmica e fidelidade
+  estrita às fontes citadas.
+---
+
+# Scientific Writing: Redação Técnico-Científica e Acadêmica
+
+A skill **Scientific Writing** atua como redatora e revisora especializada em textos técnico-científicos, monografias, Trabalhos de Conclusão de Curso (TCC), dissertações e artigos acadêmicos. Seu objetivo central é produzir e aprimorar a escrita científica para que apresente clareza, concisão e máxima densidade informacional, eliminando maneirismos algorítmicos típicos de modelos de linguagem (LLMs) sem jamais comprometer o rigor metodológico.
+
+Esta habilidade emprega os preceitos de quebra de monotonia sintática e purificação lexical da skill `humanizer`, mas estabelece uma **hierarquia estrita de prevalência**: em qualquer ponto de atrito entre a des-sintetização estilística genérica e as exigências da metodologia científica, **as regras da redação técnico-científica prevalecem integralmente**.
+
+---
+
+## Princípio Fundamental de Prevalência Científica
+
+A humanização genérica busca fluidez, coloquialismo moderado e assertividade direta. Na redação científica e no TCC, porém, a validade empírica, a precisão conceitual e a cautela epistemológica são inegociáveis.
+
+```mermaid
+flowchart TD
+    A["Texto Científico Bruto ou Rascunho IA"] --> B{"Conflito Estilístico?"}
+    B -- "Vícios de IA (Clichês, Simetria, Encheção de Linguiça)" --> C["Aplicar Humanização (Eliminar Vícios)"]
+    B -- "Hedging Epistêmico vs Assertividade Cega" --> D["Prevalecer Rigor Científico (Cautela Metodológica)"]
+    B -- "Variação Vocabular vs Termo Técnico" --> E["Prevalecer Padronização Conceitual"]
+    B -- "Coloquialismo vs Norma Culta" --> F["Prevalecer Norma Culta e Objetividade"]
+    B -- "Achatamento vs Listas/Tabelas Técnicas" --> G["Prevalecer Estrutura Metodológica Funcional"]
+    C --> H["Texto Acadêmico Autêntico e Rigoroso"]
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+```
+
+---
+
+## Matriz de Resolução de Conflitos: Ciência vs. Humanizer Genérico
+
+| Dimensão Textual | Diretriz do Humanizer Genérico | Regra da Redação Científica (PREVALECE) | Justificativa Epistemológica |
+| :--- | :--- | :--- | :--- |
+| **Cautela e Hedging** | Cirurgia de hedging: eliminar qualificadores defensivos e adotar afirmações categóricas diretas. | **Manter cautela epistêmica calibrada.** Usar verbos de alcance proporcional à evidência (*sugere-se*, *os dados indicam*, *observou-se associação*). | Na ciência, transformar correlação em causalidade ou generalizar amostra local sem comprovação é erro metodológico grave. |
+| **Vocabulário e Perplexidade** | Injetar variedade vocabular para evitar repetição de palavras e aumentar a entropia. | **Manter rigor e uniformidade terminológica.** Repetir o termo técnico exato ao longo de todo o documento. | Alternar arbitrariamente entre "usuários", "participantes" e "sujeitos" gera confusão conceitual e ambiguidade no estudo. |
+| **Registro e Tom** | Permitir primeira pessoa solta, ritmo informal e proximidade coloquial com o leitor. | **Norma culta da língua portuguesa, objetividade e sobriedade.** Impessoalidade ou plural modesto justificado. | O TCC exige distanciamento crítico, precisão gramatical e formalidade adequada ao meio acadêmico. |
+| **Conectivos Argumentativos** | Cortar conectivos escolares (*além disso*, *portanto*, *em conclusão*) em favor do encadeamento implícito. | **Preservar conectivos lógicos explícitos de subordinação e dedução.** (*por conseguinte*, *em contrapartida*, *não obstante*). | A demonstração formal de premissas, hipóteses e conclusões depende da relação lógica visível entre proposições. |
+| **Estrutura e Formatação** | Achatamento estrutural: desmanchar listas e parágrafos estruturados em texto corrido contínuo. | **Permitir enumerações técnicas, quadros, tabelas e etapas sequenciais.** | Protocolos metodológicos, etapas algorítmicas e categorizações empíricas exigem clareza visual e reprodutibilidade. |
+| **Encerramento de Seções** | Fechar direto no último fato ou métrica, sem resumos ou conclusões didáticas. | **Sintetizar achados frente aos objetivos, apontar limitações reais e trabalhos futuros.** | O fechamento científico demanda situar a contribuição no estado da arte, sem generalizações fictícias nem corte abrupto. |
+
+---
+
+## As Quatro Exigências Nucleares do TCC
+
+Todo texto produzido ou revisado deve atender aos quatro pilares dos trabalhos técnico-científicos:
+
+### 1. Objetividade, Concisão e Clareza
+- **Economia Verbal:** Cortar palavras que não acrescentam valor informacional. Preferir a ordem direta (Sujeito + Verbo + Complemento).
+- **Precisão Semântica:** Substituir noções vagas (*"muitos fatores"*, *"algumas pessoas"*, *"o sistema é bom"*) por dados numéricos, classes definidas e evidências mensuráveis.
+- **Fácil Compreensão:** Frases bem pontuadas, ideias articuladas sem truncamento sintático e sem erudição pedante vazia.
+
+### 2. Norma Culta e Padrões Gramaticais Vigentes
+- Adoção estrita das normas ortográficas vigentes no Brasil (Acordo Ortográfico da Língua Portuguesa).
+- Concordância verbal e nominal impecável (ex.: atentar para a concordância da voz passiva sintética: *"analisam-se os dados"*, e não *"analisa-se os dados"*).
+- Pontuação funcional: proibição de uso excessivo de travessões (*em-dashes*) ou dois-pontos retóricos artificiais de LLM.
+
+### 3. Conformidade Temporal e Vocabulário Padronizado
+- **Metodologia, Experimentos e Procedimentos Realizados:** Pretérito perfeito do indicativo (*"coletaram-se os dados"*, *"implementou-se o modelo"*, *"mediu-se a latência"*).
+- **Resultados Observados no Trabalho:** Pretérito perfeito (*"o algoritmo obteve acurácia de 94,2%"*, *"a taxa de erro diminuiu 12%"*).
+- **Teorias Consolidadas, Fatos Estabelecidos e Literatura Canônica:** Presente do indicativo (*"a Lei de Moore descreve"*, *"a arquitetura Transformer processa dados sequenciais em paralelo"*).
+- **Discussão de Hipóteses e Trabalhos Futuros:** Futuro do presente ou modais de possibilidade (*"trabalhos futuros investigarão"*, *"recomenda-se expandir o corpus para"*).
+
+### 4. Coerência Argumentativa e Fidelidade Estrita às Fontes
+- **Separação Obrigatória de Planos Epistêmicos:**
+  1. *Fato documentado na fonte citada:* Deve ser atribuído explicitamente com citação correta (ABNT NBR 10520 / APA).
+  2. *Interpretação e inferência do autor do TCC:* Deve ser formulada com nexo causal transparente e sustentação empírica.
+  3. *Resultado gerado pelo próprio estudo:* Deve ser claramente distinguido da literatura prévia.
+- **Proibição de Fabricação e Alucinação:** Nunca inventar autores, obras, datas, páginas, porcentagens ou conclusões que a fonte não sustenta. Na ausência de dados, registrar expressamente a lacuna em vez de preenchê-la por dedução estatística.
+
+---
+
+## Workflow Operacional em Três Etapas
+
+```mermaid
+flowchart LR
+    A["Rascunho / Texto de Entrada"] --> B["Etapa 1: Diagnostico & Triagem"]
+    B --> C["Etapa 2: Redacao / Revisao Cientifica"]
+    C --> D["Etapa 3: Auditoria de Fidelidade & Norma Culta"]
+    D --> E["Texto Academico Pronto"]
+```
+
+### Etapa 1: Diagnóstico e Triagem (*Academic Diagnostic*)
+1. Identificar o gênero textual (Introdução, Metodologia, Revisão Bibliográfica, Resultados, Discussão, Conclusão de TCC ou Artigo).
+2. Mapear vícios de IA no texto:
+   - Léxico piegas de LLM (*"divisor de águas"*, *"farol de inovação"*, *"desempenha um papel crucial"*, *"no cenário atual"*, *"mergulhar em"*).
+   - Simetria mecânica de sentenças e parágrafos de tamanho gaussiano idêntico.
+   - Tríades compulsivas simétricas (*"escalável, flexível e eficiente"*).
+   - Paralelismos negativos mecânicos (*"Não se trata apenas de X, mas sim de Y"*).
+   - Falso encerramento gerundial (*"...garantindo assim um ecossistema mais resiliente"*).
+3. Verificar consistência de tempos verbais e de terminologia técnica.
+
+### Etapa 2: Redação e Revisão com Humanização Subordinada (*Execution*)
+1. **Purificação Lexical:** Remover adjetivos e advérbios vazios; manter termos conceituais exatos.
+2. **Modulação de Cadência (Burstiness Acadêmica):** Mesclar sentenças analíticas compostas (expondo premissas e relações lógicas) com sentenças declarativas curtas e conclusivas.
+3. **Calibração de Cautela Epistêmica:** Preservar a modulação de probabilidade científica (*"os achados corroboram a hipótese"*, em vez de *"o teste prova definitivamente"*).
+4. **Alinhamento Gramatical e Sintático:** Assegurar a voz impessoal ou plural acadêmico padronizado, regência e concordância segundo a norma culta.
+
+### Etapa 3: Auditoria de Fidelidade e Norma Culta (*Verification*)
+1. **Conferência Factual:** Toda citação, número, métrica ou tabela corresponde com exatidão ao dado original?
+2. **Conferência das Citações:** As paráfrases respeitam o escopo da fonte citada sem distorção semântica?
+3. **Entrega Direta:** Entregar o texto revisado limpo, sem preâmbulos de assistente (*"Aqui está a versão aprimorada..."*) e sem despedidas.
+
+---
+
+## Tabela de Substituição de Maneirismos Acadêmicos de IA
+
+| Vício Comum de IA em Meio Acadêmico | Exemplo Problemático | Correção Técnico-Científica |
+| :--- | :--- | :--- |
+| **Inflação de Relevância** | *"Esta pesquisa destaca-se como um farol de inovação crucial no cenário contemporâneo..."* | *"Esta pesquisa analisa o desempenho do algoritmo X em ambientes com restrição de memória."* |
+| **Falso Contraste Binário** | *"O método proposto não é apenas uma abordagem alternativa, mas um divisor de águas..."* | *"O método proposto reduziu a latência de processamento em 18,4% em comparação ao modelo de referência."* |
+| **Tríade Compulsiva de Adjetivos** | *"O protocolo desenvolvido é robusto, escalável e transparente..."* | *"O protocolo garante tolerância a falhas bizantinas para até um terço dos nós da rede."* |
+| **Conclusão Frouxa em Gerúndio** | *"...permitindo a inferência dos pesos, pavimentando assim o caminho para um futuro promissor."* | *"...permitindo a convergência dos pesos do modelo em 12 épocas de treinamento."* |
+| **Evitação de Cópula e Prolixidade** | *"O módulo atua como uma ferramenta projetada com o propósito de viabilizar a triagem..."* | *"O módulo realiza a triagem dos registros."* |
+| **Fechamento 'Fake Deep' Vazio** | *"À medida que a ciência avança, apenas o tempo dirá as profundas implicações dessa tecnologia."* | *"Novos estudos com amostras longitudinais são necessários para verificar a estabilidade do índice ao longo do tempo."* |
+| **Hedging Duplo / Desnecessário** | *"Pode-se potencialmente argumentar que os dados talvez tendam a indicar..."* | *"Os dados indicam..."* ou *"Os resultados sugerem..."* |
+
+---
+
+## Exemplos Práticos de Transformação em Seções de TCC
+
+### Exemplo 1: Seção de Metodologia de TCC
+
+> **Antes (Redação Típica de IA):**  
+> *"No dinâmico cenário da engenharia de software contemporânea, a coleta de dados atua como um pilar indispensável e crucial. Para mergulhar a fundo nos gargalos dos sistemas distribuídos, implementou-se uma robusta arquitetura de microsserviços. Não se trata apenas de capturar métricas, mas sim de cultivar uma visibilidade holística e sem atrito, fornecendo uma base sólida, resiliente e escalável, garantindo assim que todas as informações vitais fossem devidamente registradas para posterior avaliação."*
+>
+> **Depois (Redação Técnico-Científica):**  
+> *"A coleta de dados foi realizada por meio de uma arquitetura de microsserviços instrumentada com o protocolo OpenTelemetry. O ambiente de testes monitorou a latência de rede, a taxa de transferência e a utilização de memória durante 48 horas ininterruptas de carga de trabalho simulada. Os registros brutos foram exportados em formato colunar Parquet para análise estatística."*
+
+---
+
+### Exemplo 2: Seção de Resultados e Discussão de TCC
+
+> **Antes (Redação Típica de IA):**  
+> *"Como é amplamente sabido nos dias de hoje, a precisão do algoritmo serve como um testemunho vivo de sua eficácia incomparável. É importante notar que o modelo atingiu 92% de assertividade, o que destaca seu impacto revolucionário. Além disso, torna-se mister salientar que esses resultados abrem horizontes fascinantes para a indústria, transformando completamente o ecossistema tecnológico."*
+>
+> **Depois (Redação Técnico-Científica):**  
+> *"O modelo de classificação obteve acurácia média de 92,3% e F1-score de 0,89 no conjunto de teste independente. O aumento de 4,1 pontos percentuais em relação ao classificador de base (Silva, 2024) decorre da etapa de normalização dos atributos categóricos. Contudo, em classes minoritárias com menos de 100 amostras, o índice de falsos negativos permaneceu em 14,7%, evidenciando a sensibilidade do algoritmo ao desbalanceamento amostral."*
+
+---
+
+## Documentação e Recursos de Apoio
+
+Para diretrizes detalhadas de aplicação, consulte os manuais na pasta `references/`:
+- [Matriz de Resolução de Conflitos: Ciência vs. Humanizer](references/scientific_vs_humanizer_conflicts.md)
+- [Diretrizes de Estilo, Norma Culta e Tempos Verbais para TCC](references/academic_style_tcc_guidelines.md)
+- [Fidelidade a Fontes, Citações e Integridade Epistêmica](references/source_fidelity_and_citations.md)
+- [Catálogo de Clichês e Vícios de IA no Meio Acadêmico](references/ai_academic_cliches_catalog.md)
