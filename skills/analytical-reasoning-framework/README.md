@@ -10,7 +10,7 @@ Ela foi desenhada integrando as disciplinas mais sólidas da consultoria estrat�
 
 ---
 
-## 🎯 Objetivos Centrais
+## Objetivos Centrais
 
 - **Decomposição MECE Algébrica e Lógica:** Desmembrar métricas complexas e anomalias de negócio em subcomponentes mutuamente exclusivos e coletivamente exaustivos, evitando contagens duplas ou pontos cegos.
 - **Primado da Refutação sobre a Confirmação (ACH):** Adotar a postura da CIA (*Analysis of Competing Hypotheses*) de testar e descartar ativamente hipóteses concorrentes com base em evidências inconsistentes, superando vícios cognitivos de confirmação.
@@ -20,7 +20,7 @@ Ela foi desenhada integrando as disciplinas mais sólidas da consultoria estrat�
 
 ---
 
-## 🏛️ Topologia da Skill
+## Topologia da Skill
 
 Seguindo o padrão plano e modular do repositório:
 
@@ -41,7 +41,7 @@ skills/analytical-reasoning-framework/
 
 ---
 
-## 🔬 Referências Metodológicas Integradas
+## Referências Metodológicas Integradas
 
 1. **McKinsey 7-Step Problem Solving & Barbara Minto's Pyramid Principle:**
    - Enquadramento inicial estruturado via narrativa SCQA (*Situation, Complication, Question, Answer*).
@@ -62,7 +62,7 @@ skills/analytical-reasoning-framework/
 
 ---
 
-## 🚀 Uso Programático dos Scripts
+## Uso Programático dos Scripts
 
 A skill disponibiliza modelos robustos em **Pydantic v2** para instanciação, auditoria de métricas e geração de pareceres:
 
@@ -160,7 +160,7 @@ print(markdown_output)
 
 ---
 
-## 🧪 Testes Automatizados e Auditoria de Segurança
+## Testes Automatizados e Auditoria de Segurança
 
 Para executar a suíte completa de testes de conformidade, topologia e cálculos de modelo:
 

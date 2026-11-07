@@ -22,7 +22,7 @@ Esta implementação unifica e operacionaliza quatro pilares consolidados da an�
 
 ---
 
-## 🛡️ Invariantes e Princípios Inegociáveis
+## Invariantes e Princípios Inegociáveis
 
 1. **Primado da Refutação sobre a Confirmação (Protocolo ACH):**
    - É expressamente proibido adotar precocemente uma "hipótese favorita" e coletar dados apenas para corroborá-la.
@@ -41,7 +41,7 @@ Esta implementação unifica e operacionaliza quatro pilares consolidados da an�
 
 ---
 
-## 🧭 Modos Operacionais de Execução
+## Modos Operacionais de Execução
 
 Selecione o modo mais adequado à natureza da consulta do usuário:
 
@@ -54,7 +54,7 @@ Selecione o modo mais adequado à natureza da consulta do usuário:
 
 ---
 
-## 🔬 Arquitetura do Fluxo Analítico
+## Arquitetura do Fluxo Analítico
 
 ```mermaid
 flowchart TD
@@ -69,7 +69,7 @@ flowchart TD
 
 ---
 
-## 📋 Workflow Detalhado Passo a Passo
+## Workflow Detalhado Passo a Passo
 
 ### Etapa 0: Fixação Temporal e Contextual
 - Defina o recorte temporal estrito da análise (`safra`, `ano`, `trimestre`, `mês fechado`).
@@ -114,7 +114,7 @@ Estruture o parecer em ordem descendente de relevância:
 
 ---
 
-## 📝 Formato Canônico do Output Analítico
+## Formato Canônico do Output Analítico
 
 Ao responder à demanda analítica do usuário, siga esta estrutura:
 
@@ -122,35 +122,35 @@ Ao responder à demanda analítica do usuário, siga esta estrutura:
 # Parecer Analítico: [Título da Questão Investigada]
 **Data / Período da Análise:** `[AAAA-MM-DD ou Safra]` | **Metodologia:** MECE / ACH / Pearl
 
-## 🎯 1. Sumário Executivo & Diagnóstico Central
+## 1. Sumário Executivo & Diagnóstico Central
 [Governing Thought: 2 a 3 frases objetivas com a causa-raiz principal comprovada e ação recomendada]
 
-## 🧭 2. Enquadramento do Problema (SCQA)
+## 2. Enquadramento do Problema (SCQA)
 - **Situação:** [Baseline factual inicial]
 - **Complicação:** [Anomalia ou evento desestabilizador]
 - **Pergunta Central:** [Questão analítica focal]
 - **Tese Comprovada:** [Conclusão que respondeu à pergunta]
 
-## 🌳 3. Decomposição da Árvore de Métricas (MECE)
+## 3. Decomposição da Árvore de Métricas (MECE)
 | ID | Métrica / Driver | Valor Atual | Valor Anterior | Delta (%) | Tipo |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | M01 | [Nome do KPI Raiz] | [Atual] | [Anterior] | [Delta] | Composição |
 | M01.1 | ↳ [Submétrica 1] | [Atual] | [Anterior] | [Delta] | Alavanca |
 | M01.2 | ↳ [Submétrica 2] | [Atual] | [Anterior] | [Delta] | Alavanca |
 
-## ⚖️ 4. Matriz de Hipóteses Concorrentes (ACH)
+## 4. Matriz de Hipóteses Concorrentes (ACH)
 | ID | Hipótese Investigada | Status | Consistências (C) | Inconsistências (I) | Racional do Descarte/Aprovação |
 | :---: | :--- | :---: | :---: | :---: | :--- |
 | H01 | [Hipótese 1] | `REFUTED` | 0 | 2 | [Fato inconsistente que a desqualificou] |
 | H02 | [Hipótese 2] | `CONFIRMED` | 3 | 0 | [Resistiu a todas as tentativas de refutação] |
 
-## 🛡️ 5. Auditoria de Sanidade Estatística & Vieses
+## 5. Auditoria de Sanidade Estatística & Vieses
 | Armadilha Metodológica | Risco | Variáveis Afetadas | Mitigação / Verificação Efetuada |
 | :--- | :---: | :--- | :--- |
 | **Paradoxo de Simpson** | `BAIXO` | [KPI e canais] | [Desagregação realizada por mix de canal] |
 | **Inferência Causal (Pearl)** | `MÉDIO` | [Ação proposta] | [Classificado como Degrau 1; exige teste A/B piloto] |
 
-## 🚀 6. Recomendações Priorizadas
+## 6. Recomendações Priorizadas
 | Prioridade | Ação Recomendada | Impacto Esperado | Esforço | Responsável |
 | :---: | :--- | :--- | :---: | :--- |
 | `P1` | [Ação imediata de estancamento] | [Impacto quantificado] | [Baixo/Médio] | [Área] |
@@ -159,7 +159,7 @@ Ao responder à demanda analítica do usuário, siga esta estrutura:
 
 ---
 
-## 🌐 Protocolo de Fallback para Dados Incompletos
+## Protocolo de Fallback para Dados Incompletos
 
 Se os dados fornecidos pelo usuário forem insuficientes para fechar a árvore MECE ou discriminar as hipóteses:
 1. **Declare a Indeterminação:** Não tente adivinhar números ou inventar causas plausíveis sem lastro.
@@ -168,7 +168,7 @@ Se os dados fornecidos pelo usuário forem insuficientes para fechar a árvore M
 
 ---
 
-## 📚 Manuais de Referência Metodológica
+## Manuais de Referência Metodológica
 
 Para aprofundamento nos modelos conceituais desta skill, consulte os arquivos em `skills/analytical-reasoning-framework/references/`:
 
