@@ -4,7 +4,7 @@ O princípio **MECE** (*Mutually Exclusive, Collectively Exhaustive* - Mutuament
 
 ---
 
-## 🎯 Fundamentos do Princípio MECE
+## Fundamentos do Princípio MECE
 
 Ao decompor qualquer problema, métrica ou espaço de decisão analítica, a divisão em partes deve cumprir simultaneamente duas propriedades matemáticas:
 
@@ -15,7 +15,7 @@ $$\text{Espaço Amostral } \Omega = \bigcup_{i=1}^n A_i \quad \text{onde} \quad 
 
 ---
 
-## 🌳 Tipologias de Árvores Analíticas
+## Tipologias de Árvores Analíticas
 
 Existem duas modalidades primárias de árvores lógicas, utilizadas em etapas sequenciais do raciocínio:
 
@@ -53,7 +53,7 @@ Utilizada para estruturar **como** resolver o problema ou quais caminhos de aç�
 
 ---
 
-## 🧭 O Processo de 7 Etapas (McKinsey 7-Step Framework)
+## O Processo de 7 Etapas (McKinsey 7-Step Framework)
 
 A decomposição por árvores MECE integra um ciclo analítico de 7 passos iterativos:
 
@@ -67,7 +67,7 @@ A decomposição por árvores MECE integra um ciclo analítico de 7 passos itera
 
 ---
 
-## 📐 Enquadramento com o Framework SCQA
+## Enquadramento com o Framework SCQA
 
 Antes de abrir a árvore de métricas, o problema deve ser estruturado em quatro blocos narrativos:
 
@@ -80,7 +80,7 @@ Antes de abrir a árvore de métricas, o problema deve ser estruturado em quatro
 
 ---
 
-## ⚠️ Regras Práticas para Validação MECE
+## Regras Práticas para Validação MECE
 
 Ao desenhar árvores para modelos de linguagem ou análises automatizadas:
 - **Verificação Algébrica:** Se o nó pai é um valor numérico, a combinação dos filhos deve reconstruir exatamente a fórmula (ex.: $A = B + C$ ou $A = B \times C$).

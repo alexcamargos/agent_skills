@@ -6,7 +6,7 @@ Este catálogo consolida as principais armadilhas metodológicas enfrentadas por
 
 ---
 
-## 🧭 Visão Comparativa das Armadilhas
+## Visão Comparativa das Armadilhas
 
 | Armadilha Metodológica | Mecanismo Central | Risco Principal no Negócio / Decisão | Protocolo de Mitigação |
 | :--- | :--- | :--- | :--- |
@@ -19,7 +19,7 @@ Este catálogo consolida as principais armadilhas metodológicas enfrentadas por
 
 ---
 
-## 🔬 Análise Detalhada dos Mecanismos
+## Análise Detalhada dos Mecanismos
 
 ### 1. Paradoxo de Simpson (*Simpson's Paradox*)
 - **Definição:** Fenômeno estatístico no qual uma tendência ou correlação observada em múltiplos subgrupos individuais desaparece ou **se inverte completamente** quando esses grupos são combinados no agregado.
@@ -49,7 +49,7 @@ Este catálogo consolida as principais armadilhas metodológicas enfrentadas por
 
 ---
 
-## 🛡️ Checklist de Verificação de Sanidade para Agentes
+## Checklist de Verificação de Sanidade para Agentes
 
 Ao concluir qualquer parecer analítico, o modelo deve responder internamente às seguintes perguntas de guarda:
 1. *Esta conclusão se mantém se eu quebrar os dados pelos três maiores segmentos operacionais?* (Teste anti-Simpson)
