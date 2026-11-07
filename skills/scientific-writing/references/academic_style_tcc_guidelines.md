@@ -74,3 +74,43 @@ A escrita técnica de qualidade equilibra densidade e legibilidade:
 2. **Desenvolvimento com Evidência:** As frases intermediárias devem conter os dados, equações, tabelas citadas, citações bibliográficas ou o raciocínio dedutivo que sustenta a proposição.
 3. **Conclusão do Parágrafo:** Fechamento amarrando a evidência ao problema em discussão, evitando frases grandiosas de efeito.
 4. **Variação Frasal Controlada (Burstiness Acadêmica):** Evite períodos longos demais (com mais de 4 ou 5 orações subordinadas consecutivas que fazem o leitor perder o sujeito). Alterne períodos compostos de 20 a 30 palavras com sentenças analíticas curtas de 10 a 15 palavras que fixam o resultado obtido.
+
+---
+
+## 5. Regras Qualitativas e Deformações (Camargo et al. / UFRGS e Cervo & Bervian)
+
+O padrão clássico universitário sintetizado pelas normas de pós-graduação da UFRGS e Cervo & Bervian estabelece três regras qualitativas essenciais e contrasta rigorosamente as exigências com as deformações da linguagem acadêmica:
+
+### 5.1. As Três Regras Qualitativas
+1. **Impessoalidade Estrita:** Redação obrigatória na terceira pessoa. É vedado o uso de referências pessoais e pronomes possessivos (*"meu trabalho"*, *"minha pesquisa"*, *"minha tese"*, *"julgamos que"*, *"deduzimos"*, *"chegamos à conclusão"*).
+2. **Objetividade:** Redação ancorada exclusivamente em dados empíricos obtidos, banindo o raciocínio subjetivo (*"eu penso"*, *"parece-me"*, *"parece ser"*).
+3. **Modéstia e Cortesia:** Os resultados de uma pesquisa bem conduzida se impõem por si mesmos. A linguagem científica visa **expressar e não impressionar**. Não se deve transmitir resultados com tom arrogante, dogmático ou autoritário, nem insinuar leviandade em trabalhos prévios de outros autores, pois nenhum estudo é isento de limitações.
+
+### 5.2. Matriz de Exigências vs. Deformações da Linguagem Científica
+
+| Exigência Científica | Deformação a Evitar | Ação Prática no Texto |
+| :--- | :--- | :--- |
+| **Impessoal** | Pessoal | Usar *"analisou-se"*, *"obteve-se"* em vez de *"analisei"*, *"meus resultados"*. |
+| **Objetiva** | Subjetiva e ambígua | Reportar valores exatos em vez de opiniões individuais. |
+| **Modesta e cortês** | Arrogante, dogmática e autoritária | Apresentar evidências sem pregação de superioridade intelectual. |
+| **Informativa (Cognitiva)** | Persuasiva e expressiva | Focar na transmissão do conhecimento factual, não no convencimento retórico. |
+| **Clara e distinta** | Confusa e equívoca | Frases simples com encadeamento lógico direto, evitando intercalações em excesso. |
+| **Própria ou concreta** | Figurada | Banir metáforas, hipérboles e termos poéticos. |
+| **Técnica** | Comum ou vulgar | Usar a terminologia exata da área, sem jargões coloquiais. |
+| **Frases simples e curtas** | Longas e complexas | Frases que desenvolvam uma ideia central por vez, sem truncar a leitura. |
+
+---
+
+## 6. Precisão de Medições e Sistema Internacional de Unidades (SI)
+
+### 6.1. Banimento de Termos Quantitativos Imprecisos
+Afirmações que envolvem variáveis numéricas não admitem qualificadores qualitativos vagos:
+- Incorreto: *"Observou-se uma boa correlação entre o teor no tecido e no solo."*
+- Correto: *"Observou-se correlação linear significativa entre os teores ($r = 0,87$; $p < 0,01$)."*
+- Incorreto: *"O rendimento do milho foi alto."*
+- Correto: *"A produtividade média do milho alcançou 9,4 t/ha."*
+
+### 6.2. Uso do Sistema Internacional de Unidades (SI) e Símbolos
+- **Símbolos Invariáveis:** Símbolos de unidades não são abreviaturas; não levam ponto abreviativo nem letra "s" de plural (*10 kg*, e nunca *10 kgs* ou *10 kg.*).
+- **Espaçamento Obrigatório:** Deve haver um espaço não separável entre o valor numérico e o símbolo da unidade (*25 °C*, *100 m*, *50 mL*), exceto para símbolos de graus de ângulo plano (*45°*).
+- **Padronização de Tempo:** Utilizar *h*, *min*, *s* (e nunca *hrs*, *mins*, *segs*).

@@ -55,13 +55,15 @@ flowchart TD
 Todo texto produzido ou revisado deve atender aos quatro pilares dos trabalhos técnico-científicos:
 
 ### 1. Objetividade, Concisão e Clareza
-- **Economia Verbal:** Cortar palavras que não acrescentam valor informacional. Preferir a ordem direta (Sujeito + Verbo + Complemento).
-- **Precisão Semântica:** Substituir noções vagas (*"muitos fatores"*, *"algumas pessoas"*, *"o sistema é bom"*) por dados numéricos, classes definidas e evidências mensuráveis.
-- **Fácil Compreensão:** Frases bem pontuadas, ideias articuladas sem truncamento sintático e sem erudição pedante vazia.
+- **Economia Verbal e Fraseologia Simples:** Cortar palavras que não acrescentam valor informacional. Frases simples com encadeamento lógico direto, contendo uma ideia central por vez para evitar períodos truncados ou excessivamente intercalados.
+- **Precisão Semântica e Mensuração Exata:** Substituir noções vagas (*"muitos fatores"*, *"algumas pessoas"*, *"boa correlação"*, *"rendimento alto"*) por dados numéricos, coeficientes e métricas mensuráveis (ex.: *$r = 0,87$*, *$8,2\text{ t/ha}$*). O texto acadêmico deve **expressar e não impressionar**.
+- **Função Informativa:** Foco cognitivo e racional na transmissão do conhecimento empírico, banindo linguagem persuasiva, retórica ou em sentido figurado.
 
 ### 2. Norma Culta e Padrões Gramaticais Vigentes
 - Adoção estrita das normas ortográficas vigentes no Brasil (Acordo Ortográfico da Língua Portuguesa).
 - Concordância verbal e nominal impecável (ex.: atentar para a concordância da voz passiva sintética: *"analisam-se os dados"*, e não *"analisa-se os dados"*).
+- **Impessoalidade Estrita e Modéstia:** Redação na terceira pessoa (*"conclui-se"*, *"observou-se"*), banindo pronomes possessivos e referências pessoais (*"meu trabalho"*, *"minha tese"*, *"julgamos que"*). Manter cortesia acadêmica sem arrogância contra a literatura anterior.
+- **Sistema Internacional de Unidades (SI):** Emprego correto de símbolos invariáveis e sem pluralização (*10 kg*, *5 h*, *20 mL*, e nunca *10 kgs* ou *5 hrs*), com espaço obrigatório entre número e unidade.
 - Pontuação funcional: proibição de uso excessivo de travessões (*em-dashes*) ou dois-pontos retóricos artificiais de LLM.
 
 ### 3. Conformidade Temporal e Vocabulário Padronizado
