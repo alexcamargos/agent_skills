@@ -4,7 +4,7 @@ Repositório pessoal para criação, curadoria e organização de **skills para 
 
 ---
 
-## 🏛️ Topologia e Regra de Estrutura
+## Topologia e Regra de Estrutura
 
 Este repositório adota estritamente uma arquitetura plana (**Flat**):
 
@@ -24,7 +24,7 @@ skills/
 
 ---
 
-## 📋 Especificação do `SKILL.md`
+## Especificação do `SKILL.md`
 
 Todo arquivo `SKILL.md` deve iniciar com um bloco YAML delimitado:
 
@@ -47,7 +47,7 @@ description: >-
 
 ---
 
-## 🚀 Ferramental e Testes de Validação
+## Ferramental e Testes de Validação
 
 O projeto utiliza **Astral `uv`** e **pytest** para validar a conformidade de todas as skills.
 

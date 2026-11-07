@@ -16,18 +16,18 @@ Instrucoes gerais e premissas operacionais da skill.
 
 ---
 
-## 🎯 Quando Usar
+## Quando Usar
 - Situacao 1...
 - Situacao 2...
 
-## 🧭 Metodologia Passo a Passo
+## Metodologia Passo a Passo
 1. **Passo 1:** Descricao...
 2. **Passo 2:** Descricao...
 
-## 📊 Regras e Boas Praticas
+## Regras e Boas Praticas
 - Diretriz 1
 - Diretriz 2
 
-## 📝 Formato de Saida
+## Formato de Saida
 - Estrutura recomendada da resposta do modelo ao aplicar esta skill.
 ```
