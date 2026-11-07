@@ -4,7 +4,7 @@ Na obra *The Book of Why* (2018), o cientista da computação e laureado com o P
 
 ---
 
-## 🪜 A Hierarquia dos Três Degraus Causais
+## A Hierarquia dos Três Degraus Causais
 
 ```mermaid
 flowchart BT
@@ -27,7 +27,7 @@ flowchart BT
 
 ---
 
-## ⛔ O Teorema da Impossibilidade Inter-Degraus
+## O Teorema da Impossibilidade Inter-Degraus
 
 O princípio matemático mais relevante da teoria de causalidade moderna determina:
 
@@ -41,7 +41,7 @@ Consequências práticas para agentes analíticos:
 
 ---
 
-## 🕸️ Grafo Acíclico Direcionado (DAG) e Estruturas Fundamentais
+## Grafo Acíclico Direcionado (DAG) e Estruturas Fundamentais
 
 A modelagem causal utiliza grafos causais (DAGs) para mapear o fluxo de influência entre variáveis:
 
@@ -63,7 +63,7 @@ $$X \rightarrow C \leftarrow Y$$
 
 ---
 
-## 📋 Diretrizes para Agentes na Emissão de Laudos Analíticos
+## Diretrizes para Agentes na Emissão de Laudos Analíticos
 
 Ao analisar dados empíricos, os agentes devem seguir rigorosamente:
 

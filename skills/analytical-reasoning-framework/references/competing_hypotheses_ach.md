@@ -6,7 +6,7 @@ O método foi projetado para mitigar vícios cognitivos severos — sobretudo o 
 
 ---
 
-## 🧠 Filosofia Central: O Primado da Refutação
+## Filosofia Central: O Primado da Refutação
 
 O cérebro humano intuitivo (Pensamento Rápido / Sistema 1) tende a formular precocemente uma hipótese favorita e subsequentemente procurar e valorizar apenas evidências que confirmem essa teoria inicial, descartando sinais contrários.
 
@@ -20,7 +20,7 @@ Do ponto de vista lógico e probabilístico:
 
 ---
 
-## 🧭 O Protocolo ACH em 8 Etapas
+## O Protocolo ACH em 8 Etapas
 
 ```mermaid
 flowchart TD
@@ -71,7 +71,7 @@ Para cada célula, determinar a relação entre a evidência e a hipótese:
 
 ---
 
-## 📊 Exemplo Prático de Matriz ACH
+## Exemplo Prático de Matriz ACH
 
 Cenário: Queda abrupta de conversão de novos usuários em uma plataforma SaaS no início do trimestre.
 
@@ -85,7 +85,7 @@ Cenário: Queda abrupta de conversão de novos usuários em uma plataforma SaaS 
 
 ---
 
-## 🛡️ Benefícios para Agentes Autônomos de IA
+## Benefícios para Agentes Autônomos de IA
 
 1. **Rastreabilidade e Auditabilidade Total:** O processo decisório do agente fica explícito em uma tabela auditável, eliminando caixas-pretas de raciocínio.
 2. **Blindagem contra Respostas Precipitadas:** Impede que o modelo selecione a resposta mais frequente em seu pré-treinamento e rationalize argumentos fictícios em torno dela.
