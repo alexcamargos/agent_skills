@@ -18,7 +18,7 @@ Esta implementação sintetiza e unifica as melhores práticas de três referên
 
 ---
 
-## 🛡️ Invariantes e Princípios Inegociáveis
+## Invariantes e Princípios Inegociáveis
 
 1. **Blindagem de Opiniões e Estilo do Autor:**
    - Opiniões, conclusões valorativas, ironia, sarcasmo ou estilo pessoal do autor são intocáveis sem aprovação explícita.
@@ -34,7 +34,7 @@ Esta implementação sintetiza e unifica as melhores práticas de três referên
 
 ---
 
-## 🧭 Modos Operacionais de Execução
+## Modos Operacionais de Execução
 
 Selecione o modo mais enxuto e adequado à intenção do usuário:
 
@@ -48,7 +48,7 @@ Selecione o modo mais enxuto e adequado à intenção do usuário:
 
 ---
 
-## 🔬 Arquitetura do Fluxo de Verificação
+## Arquitetura do Fluxo de Verificação
 
 ```mermaid
 flowchart TD
@@ -65,7 +65,7 @@ flowchart TD
 
 ---
 
-## 📋 Workflow Detalhado Passo a Passo
+## Workflow Detalhado Passo a Passo
 
 ### Etapa 0: Fixação da Data de Análise
 Antes de realizar qualquer busca temporal ou avaliar atualidade de notícias, fixe a data de hoje (`AAAA-MM-DD`). Nunca presuma atualidade com base no conhecimento de treinamento.
@@ -113,7 +113,7 @@ Na auditoria de peças do próprio autor:
 
 ---
 
-## 📊 Escala de Severidade (S1 a S6)
+## Escala de Severidade (S1 a S6)
 
 | Código | Nível | Descrição Resumida | Ação do Agente |
 | :---: | :--- | :--- | :--- |
@@ -126,7 +126,7 @@ Na auditoria de peças do próprio autor:
 
 ---
 
-## 🌐 Fallback em Caso de Ausência de Acesso Web
+## Fallback em Caso de Ausência de Acesso Web
 
 Se a execução estiver em ambiente desconectado ou sem ferramentas de busca ativa:
 1. Declare explicitamente no cabeçalho do relatório que a análise é **provisória e não verificada em tempo real**.
@@ -135,7 +135,7 @@ Se a execução estiver em ambiente desconectado ou sem ferramentas de busca ati
 
 ---
 
-## 📚 Referências Complementares
+## Referências Complementares
 
 Para aprofundamento metodológico, consulte os manuais especializados em `skills/fact-check/references/`:
 

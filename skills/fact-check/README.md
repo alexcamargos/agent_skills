@@ -10,7 +10,7 @@ Ela foi projetada com base nas melhores práticas do jornalismo investigativo pr
 
 ---
 
-## 🎯 Objetivos Centrais
+## Objetivos Centrais
 
 - **Conformidade Factual Estrita:** Identificar e verificar todas as declarações atômicas de um texto contra fontes primárias confiáveis.
 - **Leitura Lateral e Escrutínio de Fontes:** Julgar a autoridade de uma publicação não pela sua aparência visual, mas pela sua reputação externa, independência e aderência a padrões metodológicos consolidados.
@@ -19,7 +19,7 @@ Ela foi projetada com base nas melhores práticas do jornalismo investigativo pr
 
 ---
 
-## 🏛️ Topologia da Skill
+## Topologia da Skill
 
 Seguindo o padrão plano e modular do repositório:
 
@@ -40,7 +40,7 @@ skills/fact-check/
 
 ---
 
-## 🔬 Referências Metodológicas Integradas
+## Referências Metodológicas Integradas
 
 1. **[fdaudens/claude-fact-checker-skill](https://github.com/fdaudens/claude-fact-checker-skill):**
    - Abordagem acadêmica e governamental sistemática.
@@ -59,7 +59,7 @@ skills/fact-check/
 
 ---
 
-## 🚀 Uso Programático dos Scripts
+## Uso Programático dos Scripts
 
 A skill inclui modelos fortemente tipados em **Pydantic v2** para validação estruturada dos relatórios:
 
@@ -113,7 +113,7 @@ print(markdown_output)
 
 ---
 
-## 🧪 Testes Automatizados
+## Testes Automatizados
 
 Para executar os testes de conformidade, estrutura e integridade de scripts:
 
