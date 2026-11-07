@@ -133,6 +133,24 @@ def test_diagnostic_scanner_detects_ai_cliches() -> None:
     assert report.ai_cliche_density > 0.0
 
 
+def test_diagnostic_scanner_detects_imprecise_measurements_and_si_errors() -> None:
+    """Testa detecção de termos imprecisos e unidades fora do SI."""
+    models_mod, scanner_mod = _load_scientific_writing_scripts()
+    scanner = scanner_mod.AcademicDiagnosticScanner
+    issue_cat = models_mod.IssueCategory
+
+    imprecise_text = (
+        "Observou-se uma boa correlação nos testes com amostras de 50 kgs e "
+        "duração de 30 mins, indicando rendimento alto na safra."
+    )
+
+    report = scanner.scan_text(imprecise_text)
+    categories = [i.category for i in report.issues]
+
+    assert issue_cat.IMPRECISE_MEASUREMENT in categories
+    assert issue_cat.SI_UNIT_ERROR in categories
+
+
 def test_diagnostic_scanner_empty_text_raises_error() -> None:
     """Garante que texto vazio levanta ValueError com mensagem descritiva."""
     _, scanner_mod = _load_scientific_writing_scripts()
