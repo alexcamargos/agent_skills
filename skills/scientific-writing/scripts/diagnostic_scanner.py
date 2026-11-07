@@ -58,10 +58,7 @@ class AcademicDiagnosticScanner:
                 re.IGNORECASE,
             ),
             "Falso contraste binário retórico gerado por LLMs.",
-            (
-                "Afirme diretamente o resultado ou característica sem a "
-                "negação prévia."
-            ),
+            ("Afirme diretamente o resultado ou característica sem a negação prévia."),
         ),
         (
             "SCI-003",
@@ -133,6 +130,42 @@ class AcademicDiagnosticScanner:
             ),
             "Inadequação ao registro culto da língua portuguesa e formalidade do TCC.",
             "Reescreva em norma culta com sobriedade e distanciamento acadêmico.",
+        ),
+        (
+            "SCI-009",
+            IssueCategory.IMPRECISE_MEASUREMENT,
+            IssueSeverity.MEDIUM,
+            re.compile(
+                r"\b(boa correlação|ótima correlação|fraca correlação|"
+                r"rendimento alto|produtividade alta|temperatura alta|"
+                r"resultado muito bom|tempo muito longo)\b",
+                re.IGNORECASE,
+            ),
+            (
+                "Ausência de especificação quantitativa objetiva "
+                "(exigência UFRGS/Camargo et al.)."
+            ),
+            (
+                "Substitua o adjetivo impreciso pelo valor numérico ou "
+                "coeficiente estatístico correspondente (ex.: 'r = 0,85', '8,2 t/ha')."
+            ),
+        ),
+        (
+            "SCI-010",
+            IssueCategory.SI_UNIT_ERROR,
+            IssueSeverity.HIGH,
+            re.compile(
+                r"\b\d+\s*(?:kgs|kilos|mins|segs|hrs|mts)\b",
+                re.IGNORECASE,
+            ),
+            (
+                "Símbolo de unidade em desconformidade com o Sistema "
+                "Internacional de Unidades (SI)."
+            ),
+            (
+                "Utilize os símbolos canônicos e invariáveis do SI com espaço "
+                "(ex.: 'kg', 'min', 's', 'h', 'm'), sem pluralização."
+            ),
         ),
     ]
 

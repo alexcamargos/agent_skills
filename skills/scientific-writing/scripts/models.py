@@ -17,6 +17,8 @@ class IssueCategory(str, Enum):
     EXCESSIVE_HEDGING = "excessive_hedging"
     INFORMAL_REGISTER = "informal_register"
     UNVERIFIED_GENERALIZATION = "unverified_generalization"
+    IMPRECISE_MEASUREMENT = "imprecise_measurement"
+    SI_UNIT_ERROR = "si_unit_error"
 
 
 class IssueSeverity(str, Enum):
