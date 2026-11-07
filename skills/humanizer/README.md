@@ -10,7 +10,7 @@ Esta skill tem como base fundamental e referência direta a skill de base [human
 
 ---
 
-## 🎯 Propósito e Princípios Inegociáveis
+## Propósito e Princípios Inegociáveis
 
 1. **Preservação Factual Estrita (Zero Loss, Zero Hallucination):**  
    Nenhum número, citação, alegação empírica, data ou argumento pode ser alterado, omitido ou inventado. O que muda é exclusivamente a embalagem retórica e a cadência sintática.
@@ -21,7 +21,7 @@ Esta skill tem como base fundamental e referência direta a skill de base [human
 
 ---
 
-## ⚙️ Principais Processos da Skill
+## Principais Processos da Skill
 
 O fluxo operacional do **Humanizer** é executado em três processos encadeados:
 
@@ -60,7 +60,7 @@ A intervenção de reescrita aplica os seguintes mecanismos sobre o texto diagno
 
 ---
 
-## 🚀 Como Utilizar
+## Como Utilizar
 
 ### Invocação Direta em Ambientes de Agentes
 Para utilizar a skill, invoque-a explicitamente no contexto do seu agente ou ferramenta:
@@ -83,7 +83,7 @@ Texto a ser humanizado:
 
 ---
 
-## 📁 Estrutura de Arquivos da Skill
+## Estrutura de Arquivos da Skill
 
 - [`SKILL.md`](SKILL.md): Instrução mestra e diretrizes operacionais consumidas pelos agentes.
 - [`references/wikipedia_signs_catalog.md`](references/wikipedia_signs_catalog.md): Catálogo detalhado de padrões e substituições baseado na Wikipédia.
@@ -91,6 +91,6 @@ Texto a ser humanizado:
 
 ---
 
-## 🔗 Referência Canônica de Origem
+## Referência Canônica de Origem
 
 - [humanizer — blader/humanizer](https://www.skills.sh/blader/humanizer/humanizer)

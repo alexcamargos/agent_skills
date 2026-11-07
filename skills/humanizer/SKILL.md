@@ -19,7 +19,7 @@ Esta implementação consolida e sintetiza as melhores práticas de referências
 
 ---
 
-## 🛡️ Invariantes e Regra de Ouro da Humanização
+## Invariantes e Regra de Ouro da Humanização
 
 1. **Preservação Factual Estrita (Zero Hallucination / Zero Loss):**
    - Todo dado quantitativo, métrica, data, nome próprio, citação ou alegação factual do texto original deve permanecer intocado.
@@ -32,7 +32,7 @@ Esta implementação consolida e sintetiza as melhores práticas de referências
 
 ---
 
-## 🧭 Workflow de Execução em Três Etapas
+## Workflow de Execução em Três Etapas
 
 ```mermaid
 flowchart LR
@@ -69,7 +69,7 @@ Aplique ativamente os nove princípios para reestruturar a cadência e o estilo:
 
 ---
 
-## 📑 Tabela Rápida de Substituição de Vícios (Wikipedia Signs)
+## Tabela Rápida de Substituição de Vícios (Wikipedia Signs)
 
 | Vício de Escrita de IA | Sintoma Típico | Correção Recomendada |
 | :--- | :--- | :--- |
@@ -82,7 +82,7 @@ Aplique ativamente os nove princípios para reestruturar a cadência e o estilo:
 
 ---
 
-## 🎯 Exemplos Práticos de Transformação
+## Exemplos Práticos de Transformação
 
 ### Exemplo 1: Texto Corporativo / Produto
 
@@ -104,7 +104,7 @@ Aplique ativamente os nove princípios para reestruturar a cadência e o estilo:
 
 ---
 
-## 📚 Documentação e Referências Aprofundadas
+## Documentação e Referências Aprofundadas
 
 Para consultar os catálogos completos e fundamentos de pesquisa:
 - [Catálogo de Sinais da Wikipédia](references/wikipedia_signs_catalog.md)
