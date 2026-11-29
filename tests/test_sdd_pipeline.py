@@ -335,3 +335,98 @@ def test_python_health_detects_long_function_and_deep_nesting(tmp_path: Path) ->
     rule_ids = {item.rule_id for item in findings}
     assert "SDD-HLTH-002" in rule_ids
     assert "SDD-HLTH-003" in rule_ids
+
+
+def test_diff_guard_untracked_subdir_staged_index_legacy_and_broad_except(
+    tmp_path: Path,
+) -> None:
+    """Valida -uall, leitura do index em --staged, escopo do diff e SDD-HLTH-001."""
+    repo = tmp_path / "edge-git"
+    _init_git_repo(repo)
+
+    # Arquivo legado ja commitado com except Exception que NAO sera tocado na fatia
+    (repo / "legacy.py").write_text(
+        '"""Legado."""\n\n'
+        "def old_fn() -> None:\n"
+        "    try:\n"
+        "        int('1')\n"
+        "    except Exception:\n"
+        "        return\n\n"
+        "def new_fn() -> int:\n"
+        "    return 1\n",
+        encoding="utf-8",
+    )
+    subprocess.run(["git", "-C", str(repo), "add", "legacy.py"], check=True)
+    subprocess.run(
+        ["git", "-C", str(repo), "commit", "-m", "chore: legado"],
+        check=True,
+        capture_output=True,
+    )
+
+    # Edicao limpa em new_fn nao deve ser bloqueada por except Exception legado
+    (repo / "legacy.py").write_text(
+        '"""Legado."""\n\n'
+        "def old_fn() -> None:\n"
+        "    try:\n"
+        "        int('1')\n"
+        "    except Exception:\n"
+        "        return\n\n"
+        "def new_fn() -> int:\n"
+        "    return 2\n",
+        encoding="utf-8",
+    )
+    clean_edit = _run_cli("diff-guard", str(repo), "--json")
+    assert clean_edit.returncode == 0
+    assert json.loads(clean_edit.stdout)["approved"] is True
+
+    # Stage limpo, mas working tree sujo: --staged deve ler o index (aprovado)
+    subprocess.run(["git", "-C", str(repo), "add", "legacy.py"], check=True)
+    (repo / "legacy.py").write_text(
+        '"""Sujo no worktree."""\n\n'
+        "def new_fn() -> int:\n"
+        "    try:\n"
+        "        return int('2')\n"
+        "    except (ValueError, Exception):\n"
+        "        return 0\n",
+        encoding="utf-8",
+    )
+    staged_clean = _run_cli("diff-guard", str(repo), "--staged", "--json")
+    assert staged_clean.returncode == 0
+    assert json.loads(staged_clean.stdout)["approved"] is True
+
+    # Novo subdiretorio untracked com .env e .py com tupla/silenciamento
+    new_dir = repo / "novo_pacote"
+    new_dir.mkdir()
+    (new_dir / ".env").write_text("TOKEN=abc\n", encoding="utf-8")
+    (new_dir / "mod.py").write_text(
+        "import builtins\n\n"
+        "def f1() -> None:\n"
+        "    try:\n"
+        "        int('x')\n"
+        "    except (ValueError, Exception):\n"
+        "        return\n\n"
+        "def f2() -> None:\n"
+        "    try:\n"
+        "        int('x')\n"
+        "    except builtins.BaseException:\n"
+        "        return\n\n"
+        "def f3() -> None:\n"
+        "    try:\n"
+        "        int('x')\n"
+        "    except ValueError:\n"
+        "        pass\n",
+        encoding="utf-8",
+    )
+    untracked_res = _run_cli("diff-guard", str(repo), "--json")
+    assert untracked_res.returncode == 1
+    payload = json.loads(untracked_res.stdout)
+    sec_paths = {
+        f["path"] for f in payload["findings"] if f["rule_id"] == "SDD-SEC-001"
+    }
+    assert "novo_pacote/.env" in sec_paths
+    hlth_in_mod = [
+        f
+        for f in payload["findings"]
+        if f["rule_id"] == "SDD-HLTH-001" and f["path"] == "novo_pacote/mod.py"
+    ]
+    assert len(hlth_in_mod) == 3
