@@ -1,10 +1,12 @@
 ---
 name: fact-check
 description: >-
-  A comprehensive fact-checking and verification skill that enables to analyze
-  text, articles, and web content for factual accuracy using academic and
-  journalistic approaches. Combines adversarial verification, source tiering,
-  lateral reading, CRAAP criteria, evidence ledgers, and manipulation detection.
+  Realiza fact-checking e verificação factual rigorosa de textos, notícias,
+  artigos e páginas web com leitura lateral, hierarquia de fontes, critérios
+  CRAAP, ledger de evidências, auditoria adversarial e detecção de red flags.
+  Use quando o usuário pedir para checar fatos, validar alegações, conferir
+  fontes, auditar um rascunho antes da publicação ou comparar reportagens
+  conflitantes.
 ---
 
 # Fact-Check: Academic, Journalistic & Adversarial Verification
@@ -135,13 +137,29 @@ Se a execução estiver em ambiente desconectado ou sem ferramentas de busca ati
 
 ---
 
+## Geração Determinística de Relatórios (Opcional)
+
+Para auditorias formais extensas ou exportação de artefatos em disco (`.md` / `.json`) com cálculo automático de pontuação ponderada e separação de `auto-fix` vs. `deal breakers`, execute a CLI (requer Python 3.10+ e `pydantic>=2.6`, resolvidos automaticamente via `uv run`; não leia `scripts/models.py`):
+
+```bash
+# Inspecionar o contrato JSON esperado
+uv run skills/fact-check/scripts/report_generator.py --schema
+
+# Validar o JSON da auditoria e renderizar Markdown ou JSON
+uv run skills/fact-check/scripts/report_generator.py --input auditoria.json --format markdown --output relatorio.md
+```
+
+Em verificações rápidas no chat, responda diretamente sem gerar arquivos intermediários.
+
+---
+
 ## Referências Complementares
 
-Para aprofundamento metodológico, consulte os manuais especializados em `skills/fact-check/references/`:
+Para aprofundamento metodológico, consulte os manuais especializados em `references/`:
 
 | Arquivo | Finalidade e Conteúdo |
 | :--- | :--- |
-| [`academic_journalistic_framework.md`](file:///c:/WorkspaceHub/SourceHub/agent_skills/skills/fact-check/references/academic_journalistic_framework.md) | Hierarquia de Tiers 1-8, teste CRAAP, protocolo de leitura lateral e fórmula ponderada de credibilidade. |
-| [`adversarial_verification_protocol.md`](file:///c:/WorkspaceHub/SourceHub/agent_skills/skills/fact-check/references/adversarial_verification_protocol.md) | Escala de severidade S1-S6, matriz de alegações estruturais, governança de auto-fix vs deal breakers e fluxo em 2 passes. |
-| [`red_flags_taxonomy.md`](file:///c:/WorkspaceHub/SourceHub/agent_skills/skills/fact-check/references/red_flags_taxonomy.md) | Catálogo completo de marcadores de manipulação retórica e desinformação (Categorias A a F). |
-| [`trusted_sources_directory.md`](file:///c:/WorkspaceHub/SourceHub/agent_skills/skills/fact-check/references/trusted_sources_directory.md) | Diretório curado de bases científicas, bancos de dados estatísticos e agências de checagem (Brasil e Global). |
+| [`references/academic_journalistic_framework.md`](references/academic_journalistic_framework.md) | Hierarquia de Tiers 1-8, teste CRAAP, protocolo de leitura lateral e fórmula ponderada de credibilidade. |
+| [`references/adversarial_verification_protocol.md`](references/adversarial_verification_protocol.md) | Escala de severidade S1-S6, matriz de alegações estruturais, governança de auto-fix vs deal breakers e fluxo em 2 passes. |
+| [`references/red_flags_taxonomy.md`](references/red_flags_taxonomy.md) | Catálogo completo de marcadores de manipulação retórica e desinformação (Categorias A a F). |
+| [`references/trusted_sources_directory.md`](references/trusted_sources_directory.md) | Diretório curado de bases científicas, bancos de dados estatísticos e agências de checagem (Brasil e Global). |
