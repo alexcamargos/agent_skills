@@ -444,7 +444,20 @@ def _audit_python_file(file_path: Path, repo_dir: Path) -> list[QualityFinding]:
         Lista de apontamentos encontrados no arquivo.
     """
     rel_path = file_path.relative_to(repo_dir).as_posix()
-    source = file_path.read_text(encoding="utf-8")
+    try:
+        source = file_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError as err:
+        return [
+            QualityFinding(
+                rule_id="PQA-008",
+                severity="critical",
+                message=(
+                    f"Arquivo Python fora do encoding UTF-8 valido: {err.reason}"
+                ),
+                path=rel_path,
+                line=None,
+            )
+        ]
 
     try:
         tree = ast.parse(source, filename=rel_path)
