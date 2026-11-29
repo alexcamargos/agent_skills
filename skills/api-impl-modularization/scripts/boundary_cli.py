@@ -239,13 +239,11 @@ def _collect_python_modules(
             dedicated_by_pkg[pkg] = True
 
     roots_by_pkg: dict[str, frozenset[str]] = {}
-    for pkg, has_dedicated in dedicated_by_pkg.items():
+    for pkg in dedicated_by_pkg:
         if custom_roots is not None:
             roots_by_pkg[pkg] = custom_roots
-        elif has_dedicated:
-            roots_by_pkg[pkg] = DEDICATED_ROOT_STEMS
         else:
-            roots_by_pkg[pkg] = DEDICATED_ROOT_STEMS | ENTRYPOINT_ROOT_STEMS
+            roots_by_pkg[pkg] = DEDICATED_ROOT_STEMS
 
     modules: list[_ModuleInfo] = []
     for py_file, rel_repo, parts, is_init in raw_entries:
@@ -562,8 +560,9 @@ def audit_boundaries(
                 rule_id="MOD-006",
                 severity="warning",
                 message=(
-                    "Modulos em impl/ detectados sem Composition Root identificavel "
-                    "(bootstrap.py, wiring.py, container.py, cli.py ou main.py)."
+                    "Modulos em impl/ detectados sem Composition Root dedicado "
+                    "(bootstrap.py, wiring.py, container.py, di.py ou "
+                    "composition_root.py)."
                 ),
                 path=".",
             )
@@ -702,7 +701,7 @@ def generate_enforcer_config(tool: str, package_name: str) -> str:
             "    {\n"
             '      name: "only-composition-root-imports-impl",\n'
             '      severity: "error",\n'
-            '      from: { pathNot: "^src/(bootstrap|main|index|impl)/" },\n'
+            '      from: { pathNot: "^src/((bootstrap|main|index)(\\\\.|/)|impl/)" },\n'
             '      to: { path: "^src/impl/" },\n'
             "    },\n"
             "  ],\n"
