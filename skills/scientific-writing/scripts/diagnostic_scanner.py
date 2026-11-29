@@ -1,6 +1,13 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pydantic>=2.6.0"]
+# ///
 """Scanner heurístico e determinístico para diagnóstico de redação científica."""
 
+import argparse
 import re
+import sys
+from pathlib import Path
 from typing import ClassVar
 
 try:
@@ -271,3 +278,101 @@ class AcademicDiagnosticScanner:
         )
         report.calculate_density()
         return report
+
+
+def _format_text_report(report: AcademicReviewReport) -> str:
+    """Formata um AcademicReviewReport para exibicao legivel no terminal.
+
+    Args:
+        report: Relatorio retornado por `AcademicDiagnosticScanner.scan_text`.
+
+    Returns:
+        Resumo textual com status, densidade e lista de apontamentos.
+    """
+    lines = [
+        report.summary,
+        f"Secao: {report.section_type.value} | "
+        f"Densidade: {report.density_per_100_words:.2f} apontamentos / 100 palavras",
+    ]
+    for issue in report.issues:
+        lines.append(
+            f"- L{issue.line_number} [{issue.rule_id} | {issue.severity.value}] "
+            f'"{issue.snippet}": {issue.explanation} -> {issue.suggestion}'
+        )
+    return "\n".join(lines)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Cria o parser de argumentos da CLI do scanner academico.
+
+    Returns:
+        Instancia configurada de ArgumentParser.
+    """
+    parser = argparse.ArgumentParser(
+        prog="diagnostic_scanner",
+        description=(
+            "Audita textos tecnico-cientificos contra vicios de IA, "
+            "unidades SI invalidas e imprecisao quantitativa."
+        ),
+    )
+    parser.add_argument(
+        "input_file",
+        nargs="?",
+        default="-",
+        help="Caminho do arquivo de texto/Markdown ou '-' para ler da entrada padrao.",
+    )
+    parser.add_argument(
+        "--section",
+        choices=[section.value for section in AcademicSectionType],
+        default=AcademicSectionType.GENERAL.value,
+        help="Secao academica avaliada (padrao: geral).",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        dest="as_json",
+        help="Emite o relatorio completo em JSON estruturado.",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Ponto de entrada CLI do scanner diagnostico de redacao cientifica.
+
+    Args:
+        argv: Lista opcional de argumentos (usa sys.argv[1:] se omitida).
+
+    Returns:
+        Codigo de saida: 0 se aprovado, 1 se requer revisao, 2 em erro de entrada.
+    """
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    try:
+        if args.input_file == "-":
+            text = sys.stdin.read()
+        else:
+            text = Path(args.input_file).read_text(encoding="utf-8")
+    except OSError as err:
+        print(f"Erro ao ler entrada '{args.input_file}': {err}", file=sys.stderr)
+        return 2
+
+    try:
+        report = AcademicDiagnosticScanner.scan_text(
+            text=text,
+            section_type=AcademicSectionType(args.section),
+        )
+    except ValueError as err:
+        print(f"Erro de validacao da entrada: {err}", file=sys.stderr)
+        return 2
+
+    if args.as_json:
+        print(report.model_dump_json(indent=2))
+    else:
+        print(_format_text_report(report))
+
+    return 0 if report.is_approved else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

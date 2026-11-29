@@ -1,11 +1,11 @@
 ---
 name: scientific-writing
 description: >-
-  Especialista em redação técnico-científica e acadêmica (TCCs, dissertações, teses
-  e artigos). Integra os princípios de humanização textual e entropia para eliminar
-  maneirismos de IA, subordinando-os rigorosamente às normas técnico-científicas:
-  norma culta, concisão, tempos verbais padronizados, cautela epistêmica e fidelidade
-  estrita às fontes citadas.
+  Atua na redação técnico-científica e acadêmica (TCCs, dissertações, teses e
+  artigos) eliminando maneirismos de IA sob rigor metodológico: norma culta,
+  concisão, tempos verbais padronizados, cautela epistêmica e fidelidade às
+  fontes. Use quando o usuário pedir redação, revisão ou auditoria estilística
+  de TCC, monografia, dissertação, tese ou artigo científico.
 ---
 
 # Scientific Writing: Redação Técnico-Científica e Acadêmica
@@ -93,13 +93,18 @@ flowchart LR
 
 ### Etapa 1: Diagnóstico e Triagem (*Academic Diagnostic*)
 1. Identificar o gênero textual (Introdução, Metodologia, Revisão Bibliográfica, Resultados, Discussão, Conclusão de TCC ou Artigo).
-2. Mapear vícios de IA no texto:
+2. Quando houver acesso ao terminal, execute o scanner determinístico sobre o rascunho (requer Python 3.10+ e `pydantic>=2.6`, resolvidos automaticamente via `uv run`):
+   ```bash
+   uv run skills/scientific-writing/scripts/diagnostic_scanner.py rascunho.md --section metodologia --json
+   ```
+   (Use `-` no lugar do caminho para ler da entrada padrão. Códigos de saída: `0` aprovado, `1` requer revisão, `2` erro de entrada.)
+3. Complementar a varredura manual verificando:
    - Léxico piegas de LLM (*"divisor de águas"*, *"farol de inovação"*, *"desempenha um papel crucial"*, *"no cenário atual"*, *"mergulhar em"*).
    - Simetria mecânica de sentenças e parágrafos de tamanho gaussiano idêntico.
    - Tríades compulsivas simétricas (*"escalável, flexível e eficiente"*).
    - Paralelismos negativos mecânicos (*"Não se trata apenas de X, mas sim de Y"*).
    - Falso encerramento gerundial (*"...garantindo assim um ecossistema mais resiliente"*).
-3. Verificar consistência de tempos verbais e de terminologia técnica.
+   - Consistência de tempos verbais e de terminologia técnica.
 
 ### Etapa 2: Redação e Revisão com Humanização Subordinada (*Execution*)
 1. **Purificação Lexical:** Remover adjetivos e advérbios vazios; manter termos conceituais exatos.
@@ -108,9 +113,10 @@ flowchart LR
 4. **Alinhamento Gramatical e Sintático:** Assegurar a voz impessoal ou plural acadêmico padronizado, regência e concordância segundo a norma culta.
 
 ### Etapa 3: Auditoria de Fidelidade e Norma Culta (*Verification*)
-1. **Conferência Factual:** Toda citação, número, métrica ou tabela corresponde com exatidão ao dado original?
-2. **Conferência das Citações:** As paráfrases respeitam o escopo da fonte citada sem distorção semântica?
-3. **Entrega Direta:** Entregar o texto revisado limpo, sem preâmbulos de assistente (*"Aqui está a versão aprimorada..."*) e sem despedidas.
+1. **Reexecução do Scanner (quando em ambiente local):** rode novamente `uv run skills/scientific-writing/scripts/diagnostic_scanner.py texto_revisado.md --section <secao>` para confirmar status `Aprovado` (código de saída `0`).
+2. **Conferência Factual:** Toda citação, número, métrica ou tabela corresponde com exatidão ao dado original?
+3. **Conferência das Citações:** As paráfrases respeitam o escopo da fonte citada sem distorção semântica?
+4. **Entrega Direta:** Entregar o texto revisado limpo, sem preâmbulos de assistente (*"Aqui está a versão aprimorada..."*) e sem despedidas.
 
 ---
 
@@ -157,3 +163,6 @@ Para diretrizes detalhadas de aplicação, consulte os manuais na pasta `referen
 - [Diretrizes de Estilo, Norma Culta e Tempos Verbais para TCC](references/academic_style_tcc_guidelines.md)
 - [Fidelidade a Fontes, Citações e Integridade Epistêmica](references/source_fidelity_and_citations.md)
 - [Catálogo de Clichês e Vícios de IA no Meio Acadêmico](references/ai_academic_cliches_catalog.md)
+
+Script executável (rode via CLI; não carregue `scripts/models.py` no contexto):
+- [`scripts/diagnostic_scanner.py`](scripts/diagnostic_scanner.py): scanner CLI determinístico (regras `SCI-001` a `SCI-010`, requer `pydantic>=2.6`, resolvido via `uv run`).
