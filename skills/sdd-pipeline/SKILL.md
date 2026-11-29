@@ -2,9 +2,10 @@
 name: sdd-pipeline
 description: >-
   Orquestra o ciclo de desenvolvimento orientado por especificações (Plan,
-  Test, Implement, Review, Verify, Remember, Improve) em fatias verticais.
-  Integra práticas de Agent Spec-Driven Development (SDD), TDD estrito e
-  padrões ECC (Everything Claude Code) para entrega determinística.
+  Test, Implement, Review, Verify, Remember, Improve) em fatias verticais com
+  TDD estrito e portões determinísticos. Use quando o usuário pedir para
+  implementar funcionalidades guiadas por spec, executar tarefas de docs/tasks.md
+  ou conduzir entregas incrementais com especificação viva.
 ---
 
 # Agent Spec-Driven Development (SDD Pipeline)
