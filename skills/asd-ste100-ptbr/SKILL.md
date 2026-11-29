@@ -123,9 +123,8 @@ Os padrões abaixo não criam ambiguidade gramatical, mas atrasam a leitura e es
 
 ## Precedência frente a outras skills do repositório
 
-Quando esta skill estiver ativa, suas regras prevalecem sobre diretrizes conflitantes de `humanizer` e `scientific-writing`:
-- **Contra `humanizer`:** prevalecem o teto rígido de 22/28 palavras (sobre *burstiness* com períodos longos), a repetição controlada de termos técnicos (sobre variação vocabular), o uso de listas para 3+ itens (sobre achatamento estrutural) e a preservação integral da modalidade epistêmica (sobre afirmações categóricas). Ambos convergem na eliminação de ruído de IA e clichês.
-- **Contra `scientific-writing`:** use `scientific-writing` para TCCs, dissertações e artigos acadêmicos que exigem registro impessoal acadêmico e conectivos dedutivos formais; use `asd-ste100-ptbr` para respostas diretas de IA, procedimentos, diagnósticos e documentação operacional.
+- **Contra `humanizer` (precedência quando ativa):** prevalecem o teto rígido de 22/28 palavras (sobre *burstiness* com períodos longos), a repetição controlada de termos técnicos (sobre variação vocabular), o uso de listas para 3+ itens (sobre achatamento estrutural) e a preservação integral da modalidade epistêmica (sobre afirmações categóricas). Ambos convergem na eliminação de ruído de IA e clichês.
+- **Contra `scientific-writing` (seleção por gênero textual):** use `scientific-writing` para TCCs, dissertações e artigos acadêmicos que exigem registro impessoal acadêmico e conectivos dedutivos formais; use `asd-ste100-ptbr` para respostas diretas de IA, procedimentos, diagnósticos e documentação operacional.
 
 A matriz completa está em [`references/matriz-conflitos-skills.md`](references/matriz-conflitos-skills.md).
 
