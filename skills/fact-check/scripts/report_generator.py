@@ -28,6 +28,7 @@ def generate_markdown_report(report: FactCheckReport) -> str:
     """
     summary = report.to_summary_dict()
     credibility = summary["credibility_score"]
+    evidence_quality = summary["evidence_quality_score"]
 
     status_str = ", ".join(f"`{k}: {v}`" for k, v in summary["status_counts"].items())
     severity_str = (
@@ -41,7 +42,11 @@ def generate_markdown_report(report: FactCheckReport) -> str:
         "",
         f"- **Data da Análise:** {report.analysis_date}",
         f"- **Modo Operacional:** {report.mode}",
-        f"- **Pontuação de Credibilidade Ponderada:** `{credibility:.3f} / 1.000`",
+        (
+            "- **Pontuação de Credibilidade Factual do Conteúdo:** "
+            f"`{credibility:.3f} / 1.000`"
+        ),
+        f"- **Qualidade das Fontes da Auditoria:** `{evidence_quality:.3f} / 1.000`",
         "",
         "---",
         "",

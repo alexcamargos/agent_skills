@@ -148,6 +148,34 @@ class FactCheckClaim(BaseModel):
     proposed_fix: str | None = None
 
 
+_DEPENDENT_SOURCE_MARKERS = (
+    "dependent",
+    "derivad",
+    "secund",
+    "reprodu",
+    "syndicated",
+    "mirror",
+    "copy",
+)
+
+
+def _is_independent_source(independence: str) -> bool:
+    """Indica se o marcador textual de independencia representa fonte desvinculada.
+
+    Args:
+        independence: Descricao de independencia registrada em EvidenceSource.
+
+    Returns:
+        True quando a fonte nao for marcada como dependente, derivada ou reproducao.
+    """
+    lowered = independence.strip().lower()
+    if not lowered:
+        return True
+    if "independent" in lowered and "non-independent" not in lowered:
+        return True
+    return not any(marker in lowered for marker in _DEPENDENT_SOURCE_MARKERS)
+
+
 class FactCheckReport(BaseModel):
     """Relatório consolidado de auditoria e verificação factual.
 
@@ -155,6 +183,8 @@ class FactCheckReport(BaseModel):
         title: Título do documento ou matéria auditada.
         analysis_date: Data de realização da auditoria (AAAA-MM-DD).
         mode: Modo operacional de verificação utilizado.
+        methodology_score: Transparência metodológica das evidências (0.0 a 1.0).
+        recency_score: Adequação cronológica das evidências (0.0 a 1.0).
         claims: Lista de alegações processadas individualmente.
         sources: Conjunto estruturado de fontes no Ledger de Evidências.
         red_flags: Marcadores de manipulação ou viés identificados.
@@ -163,16 +193,18 @@ class FactCheckReport(BaseModel):
     title: str
     analysis_date: str
     mode: str = "Standard Fact-Check"
+    methodology_score: float = Field(default=0.85, ge=0.0, le=1.0)
+    recency_score: float = Field(default=0.90, ge=0.0, le=1.0)
     claims: list[FactCheckClaim] = Field(default_factory=list)
     sources: list[EvidenceSource] = Field(default_factory=list)
     red_flags: list[RedFlag] = Field(default_factory=list)
 
-    def calculate_credibility_score(
+    def calculate_evidence_quality_score(
         self,
-        methodology_score: float = 0.85,
-        recency_score: float = 0.90,
+        methodology_score: float | None = None,
+        recency_score: float | None = None,
     ) -> float:
-        """Calcula a pontuação de credibilidade ponderada do conteúdo.
+        """Calcula a qualidade do dossiê de fontes utilizadas na auditoria.
 
         Aplica a fórmula canônica:
         Score = (Fonte * 0.40) + (Metodologia * 0.30) +
@@ -188,20 +220,81 @@ class FactCheckReport(BaseModel):
         if not self.sources:
             return 0.0
 
+        eff_methodology = (
+            self.methodology_score if methodology_score is None else methodology_score
+        )
+        eff_recency = self.recency_score if recency_score is None else recency_score
+
         avg_source_weight = sum(s.tier.base_weight for s in self.sources) / len(
             self.sources
         )
 
-        unique_sources = len({s.name.lower() for s in self.sources})
-        corroboration_score = min(1.0, 0.4 + (unique_sources * 0.2))
+        independent_sources = {
+            s.name.strip().lower()
+            for s in self.sources
+            if _is_independent_source(s.independence)
+        }
+        if independent_sources:
+            corroboration_score = min(1.0, 0.4 + (len(independent_sources) * 0.2))
+        else:
+            corroboration_score = 0.2
 
         total_score = (
             (avg_source_weight * 0.40)
-            + (methodology_score * 0.30)
-            + (recency_score * 0.15)
+            + (eff_methodology * 0.30)
+            + (eff_recency * 0.15)
             + (corroboration_score * 0.15)
         )
         return round(total_score, 3)
+
+    def calculate_credibility_score(
+        self,
+        methodology_score: float | None = None,
+        recency_score: float | None = None,
+    ) -> float:
+        """Calcula a credibilidade factual ponderada do conteúdo auditado.
+
+        Quando o relatório contém alegações factuais verificadas, combina a
+        qualidade do dossiê de fontes com a taxa de veracidade factual das
+        alegações (penalizando falsidades e deal breakers). Quando não há
+        alegações verificáveis cadastradas, retorna a qualidade das fontes.
+
+        Args:
+            methodology_score: Nota opcional de transparência metodológica (0.0 a 1.0).
+            recency_score: Nota opcional de adequação cronológica (0.0 a 1.0).
+
+        Returns:
+            Pontuação ponderada normalizada entre 0.00 e 1.00.
+        """
+        evidence_quality = self.calculate_evidence_quality_score(
+            methodology_score=methodology_score,
+            recency_score=recency_score,
+        )
+        if evidence_quality == 0.0:
+            return 0.0
+
+        verdict_weights = {
+            VerificationStatus.TRUE: 1.0,
+            VerificationStatus.PARTIALLY_TRUE: 0.5,
+            VerificationStatus.FALSE: 0.0,
+        }
+        verifiable_claims = [
+            c for c in self.claims if c.status in verdict_weights
+        ]
+        if not verifiable_claims:
+            return evidence_quality
+
+        accuracy_ratio = sum(
+            verdict_weights[c.status] for c in verifiable_claims
+        ) / len(verifiable_claims)
+        critical_penalties = sum(
+            1
+            for c in verifiable_claims
+            if c.is_deal_breaker
+            or c.severity == SeverityLevel.S1_BLATANT_FALSEHOOD
+        )
+        adjusted_accuracy = max(0.0, accuracy_ratio - (critical_penalties * 0.15))
+        return round(evidence_quality * adjusted_accuracy, 3)
 
     def get_auto_fixable_items(self) -> list[FactCheckClaim]:
         """Filtra alegações que podem receber correções automáticas e seguras.
@@ -254,6 +347,7 @@ class FactCheckReport(BaseModel):
             "status_counts": status_counts,
             "severity_counts": severity_counts,
             "credibility_score": self.calculate_credibility_score(),
+            "evidence_quality_score": self.calculate_evidence_quality_score(),
             "auto_fixable_count": len(self.get_auto_fixable_items()),
             "deal_breaker_count": len(self.get_deal_breaker_items()),
             "red_flags_count": len(self.red_flags),
