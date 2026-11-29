@@ -52,30 +52,30 @@ Monte um plano de migracao para organizar nossos notebooks e scripts soltos em s
 
 ### Ferramenta determinística via CLI
 
-O script [`scripts/data_arch_cli.py`](scripts/data_arch_cli.py) usa apenas a biblioteca padrão do Python 3.10+ e pode ser executado diretamente com `uv run`:
+O script [`scripts/data_arch_cli.py`](scripts/data_arch_cli.py) usa apenas a biblioteca padrão do Python 3.10+ e pode ser executado diretamente com `uv run` (substitua `<skill_dir>` pelo diretório onde a skill está instalada, como `~/.agents/skills/data-project-architecture` ou `skills/data-project-architecture` na raiz deste repositório):
 
 ```bash
 # 1. Pre-visualizar scaffolding de um novo projeto
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py scaffold \
+uv run python <skill_dir>/scripts/data_arch_cli.py scaffold \
   --name "meu-projeto-dados" \
   --output "./meu-projeto-dados" \
   --dry-run
 
 # 2. Criar o projeto completo no layout canonico Medallion + src/ + uv
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py scaffold \
+uv run python <skill_dir>/scripts/data_arch_cli.py scaffold \
   --name "meu-projeto-dados" \
   --description "Pipeline analitico Medallion" \
   --output "./meu-projeto-dados"
 
 # 3. Auditar um repositorio existente (saida humana ou JSON)
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py audit /caminho/do/repo
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py audit /caminho/do/repo --json
+uv run python <skill_dir>/scripts/data_arch_cli.py audit /caminho/do/repo
+uv run python <skill_dir>/scripts/data_arch_cli.py audit /caminho/do/repo --json
 
 # 4. Gerar e verificar manifesto SHA-256 da camada Bronze (data/raw/)
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py manifest create \
+uv run python <skill_dir>/scripts/data_arch_cli.py manifest create \
   data/raw --output data/raw/manifest.sha256.json
 
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py manifest verify \
+uv run python <skill_dir>/scripts/data_arch_cli.py manifest verify \
   data/raw --manifest data/raw/manifest.sha256.json
 ```
 

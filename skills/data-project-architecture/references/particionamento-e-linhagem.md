@@ -68,15 +68,15 @@ data/
 
 Toda coleta gravada em `data/raw/` deve permanecer intacta. Se a fonte primária publicar uma retificação, grave uma nova versão em subpasta datada (ex.: `data/raw/ibge/2026-11-29/` e `data/raw/ibge/2026-12-05/`) em vez de sobrescrever a captura anterior.
 
-Use a CLI da skill para criar e verificar manifestos de integridade:
+Use a CLI da skill (resolvendo `<skill_dir>` para o diretório onde a skill foi carregada, ex.: `~/.agents/skills/data-project-architecture`) para criar e verificar manifestos de integridade:
 
 ```bash
 # Criar manifesto SHA-256 de todos os arquivos brutos
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py manifest create \
+uv run python <skill_dir>/scripts/data_arch_cli.py manifest create \
   data/raw --output data/raw/manifest.sha256.json
 
 # Verificar antes de rodar uma reprocessamento critico
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py manifest verify \
+uv run python <skill_dir>/scripts/data_arch_cli.py manifest verify \
   data/raw --manifest data/raw/manifest.sha256.json
 ```
 

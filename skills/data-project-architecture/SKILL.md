@@ -113,10 +113,12 @@ flowchart LR
 
 ### Cenário A: Criar novo projeto (Scaffolding)
 
+> **Resolução de caminho da CLI:** nos comandos abaixo, resolva `<skill_dir>` a partir do diretório onde este `SKILL.md` foi carregado (ex.: `~/.agents/skills/data-project-architecture`), sem depender do diretório de trabalho atual (CWD) do projeto alvo.
+
 1. Colete apenas o essencial (`project_name`, `package_name`, `description` e diretório de saída). Não interrogue o usuário sobre parâmetros com padrão definido.
 2. Gere a estrutura canônica diretamente via CLI determinística da skill:
    ```bash
-   uv run python skills/data-project-architecture/scripts/data_arch_cli.py scaffold \
+   uv run python <skill_dir>/scripts/data_arch_cli.py scaffold \
      --name "meu-projeto-dados" \
      --output "./meu-projeto-dados"
    ```
@@ -133,8 +135,8 @@ flowchart LR
 
 1. Execute o auditor determinístico sobre o diretório alvo:
    ```bash
-   uv run python skills/data-project-architecture/scripts/data_arch_cli.py audit /caminho/do/repo
-   uv run python skills/data-project-architecture/scripts/data_arch_cli.py audit /caminho/do/repo --json
+   uv run python <skill_dir>/scripts/data_arch_cli.py audit /caminho/do/repo
+   uv run python <skill_dir>/scripts/data_arch_cli.py audit /caminho/do/repo --json
    ```
 2. Classifique os achados por severidade:
    - **Bloqueante (`error`):** `.gitignore` sem `data/`/`scratch/`/`.env`, scripts de negócio soltos na raiz, ausência de `pyproject.toml` ou layout `src/`, caminhos absolutos locais ou `sys.path` no código, escrita/sobrescrita em `data/raw/`, leitura de `data/raw/` em módulos de dashboard/API.
@@ -153,10 +155,10 @@ flowchart LR
 
 ```bash
 # Gerar manifesto SHA-256 da coleta bruta
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py manifest create data/raw --output data/raw/manifest.sha256.json
+uv run python <skill_dir>/scripts/data_arch_cli.py manifest create data/raw --output data/raw/manifest.sha256.json
 
 # Verificar integridade posteriormente (codigo 0 = integro, 1 = adulterado/ausente)
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py manifest verify data/raw --manifest data/raw/manifest.sha256.json
+uv run python <skill_dir>/scripts/data_arch_cli.py manifest verify data/raw --manifest data/raw/manifest.sha256.json
 ```
 
 ---

@@ -52,10 +52,10 @@ Do Cookiecutter Data Science v2, incorporamos integralmente os princípios compa
 
 ### Caminho preferencial (compatível com o Nível 1 desde o primeiro segundo)
 
-Use a CLI interna desta skill para criar o projeto já no layout `src/<package_name>/`, `uv`, `scratch/` e camadas Medallion:
+Use a CLI interna desta skill (resolvendo `<skill_dir>` para o diretório onde a skill foi carregada, ex.: `~/.agents/skills/data-project-architecture`) para criar o projeto já no layout `src/<package_name>/`, `uv`, `scratch/` e camadas Medallion:
 
 ```bash
-uv run python skills/data-project-architecture/scripts/data_arch_cli.py scaffold \
+uv run python <skill_dir>/scripts/data_arch_cli.py scaffold \
   --name "analise-credito-2026" \
   --description "Pipeline analitico de risco de credito" \
   --output "./analise-credito-2026"
@@ -86,7 +86,7 @@ Logo após rodar o gerador oficial, execute os quatro ajustes de normalização 
 1. Mova `<module_name>/` para `src/<module_name>/` e configure `packages = ["src/<module_name>"]` (ou `[tool.hatch.build.targets.wheel]`) e `pythonpath = ["src"]` no `pyproject.toml`.
 2. Crie `src/<module_name>/ingestion/` e mova/expanda `dataset.py` para comandos CLI declarados em `[project.scripts]`.
 3. Crie `scratch/` e confirme que `.gitignore` inclui `data/`, `scratch/`, `.env`, `models/*.pkl`, `models/*.pt` e caches.
-4. Execute `uv run python skills/data-project-architecture/scripts/data_arch_cli.py audit .` para validar conformidade integral.
+4. Execute `uv run python <skill_dir>/scripts/data_arch_cli.py audit .` para validar conformidade integral.
 
 ---
 
