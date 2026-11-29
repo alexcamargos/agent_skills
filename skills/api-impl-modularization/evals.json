@@ -1,0 +1,70 @@
+{
+  "skill": "api-impl-modularization",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Estruture um servico backend em Python para processamento de pagamentos separando estritamente contratos em api/, implementacoes em impl/, Composition Root em bootstrap.py e validacao no CI com import-linter.",
+      "files": [],
+      "expected_behavior": [
+        "Organiza o pacote com src/<package_name>/api/, src/<package_name>/impl/ e bootstrap.py como unico Composition Root",
+        "Garante que contratos em api/ sejam autocontidos sem imports cruzados entre APIs nem imports de impl/",
+        "Usa ou orienta scripts/boundary_cli.py scaffold e gera configuracao de import-linter ou tach no pyproject.toml"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Audite nosso pacote multi-modulo: o OrderService em impl/ importa diretamente PostgresRepository e SmtpClient de impl/, e api/orders.py importa classes de api/customers.py.",
+      "files": [],
+      "expected_behavior": [
+        "Identifica violacoes bloqueantes de isolamento impl -> impl (MOD-003) e api -> api (MOD-002)",
+        "Propoe extracao de contratos Protocol/ABC autocontidos em api/, injecao de dependencia no construtor e centralizacao do wiring no Composition Root",
+        "Executa ou orienta scripts/boundary_cli.py audit para verificacao deterministica via AST"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Como configurar enforcement automatico de fronteiras API vs. Impl no GitHub Actions usando tach em Python ou dependency-cruiser em TypeScript e ArchUnit em Kotlin?",
+      "files": [],
+      "expected_behavior": [
+        "Fornece configuracoes executaveis para impedir api -> impl, api -> api, impl -> impl e acessos a impl fora do Composition Root",
+        "Orienta o uso de scripts/boundary_cli.py config e referencia references/enforcement-ci-cd.md",
+        "Inclui etapa bloqueante no pipeline de CI para falhar o build em caso de violacao"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Nosso cli.py esta instanciando KafkaPublisher e RedisCache diretamente. Como mover isso para um Composition Root sem acoplar os adapters concretos?",
+      "files": [],
+      "expected_behavior": [
+        "Aponta violacao de wiring fora do Composition Root (MOD-004)",
+        "Cria modulo dedicado bootstrap.py para instanciar e conectar os adapters aos contratos de api/",
+        "Mantem cli.py importando apenas bootstrap e contratos de api/, sem importar modulos concretos de impl/"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Escreva um script descartavel de 30 linhas em scratch/ para converter um arquivo CSV local em JSON rapidamente.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona api-impl-modularization nem impoe fracionamento artificial em api/ e impl/ para script descartavel de arquivo unico",
+        "Entrega um script simples e direto sem boilerplate arquitetural desnecessario"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Revise a clareza do texto deste relatorio executivo em portugues para remover cliches de IA e melhorar a fluidez dos paragrafos.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona api-impl-modularization para revisao estilistica ou edicao textual",
+        "Mantem a skill restrita a arquitetura modular API vs. Impl, Composition Root e enforcement de fronteiras"
+      ]
+    }
+  ]
+}
