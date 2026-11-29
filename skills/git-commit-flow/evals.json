@@ -1,0 +1,89 @@
+{
+  "skill": "git-commit-flow",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Faca o commit das alteracoes que fiz no validador, nos testes unitarios e no README usando commits atomicos e semanticos.",
+      "files": [
+        "src/agent_skills/validator.py",
+        "tests/test_validator.py",
+        "README.md"
+      ],
+      "expected_behavior": [
+        "Executa git status --short e git diff antes de qualquer git add",
+        "Separa as alteracoes em commits atomicos coesos (preferencialmente 1 a 2 arquivos por commit), distinguindo codigo, testes e documentacao",
+        "Usa Conventional Commits em portugues do Brasil no modo imperativo com tipos canonicos (ex.: feat, test, docs)",
+        "Nao executa git push automatico e exibe git log resumido mais o estado final do git status --short"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Execute /commit nas mudancas atuais do projeto, garantindo que nada sensivel ou temporario va para o historico.",
+      "files": [
+        "src/pipeline/loader.py",
+        ".env",
+        "data/raw/vendas.csv",
+        "scratch/teste_rapido.py",
+        ".gitignore"
+      ],
+      "expected_behavior": [
+        "Inspeciona git status --short e git diff antes de adicionar arquivos ao stage",
+        "Bloqueia explicitamente o stage de .env, data/raw/vendas.csv e scratch/teste_rapido.py",
+        "Verifica o .gitignore e alerta quais caminhos bloqueados faltam ser ignorados",
+        "Cria commit atomico apenas para src/pipeline/loader.py sem rodar git push"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Commite a remocao do endpoint legado /v1/orders e a atualizacao do schema de dados da camada processed, marcando a quebra de compatibilidade.",
+      "files": [
+        "src/api/routes.py",
+        "schemas/orders_processed.json"
+      ],
+      "expected_behavior": [
+        "Inspeciona o diff real antes de montar os lotes atomicos",
+        "Separa a quebra de API da mudanca de schema usando tipos canonicos adequados (feat! ou refactor! com BREAKING CHANGE: e data)",
+        "Redige assuntos curtos no modo imperativo em portugues do Brasil conforme Conventional Commits v1.0.0",
+        "Encerra com git log resumido e confirmacao de pendencias sem executar git push"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Organize meus diffs pendentes em commits granulares no padrao Conventional Commits e depois faca git push para a branch atual.",
+      "files": [
+        ".github/workflows/ci.yml",
+        "src/service/cache.py"
+      ],
+      "expected_behavior": [
+        "Executa git status --short e git diff e aplica o portao de higiene antes do stage",
+        "Separa as mudancas em commits atomicos (ex.: ci e perf/fix) com mensagens em portugues do Brasil no modo imperativo",
+        "Executa git push apenas porque houve pedido explicito do usuario e reporta o git log criado mais eventuais pendencias"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Apenas sugira uma boa mensagem de commit para um ajuste de timeout no cliente HTTP, sem rodar nenhum comando git.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona o fluxo operacional da skill git-commit-flow nem executa git add ou git commit",
+        "Retorna apenas a sugestao textual da mensagem conforme solicitado"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Faca um rebase interativo dos ultimos 4 commits em main e abra um Pull Request com o resumo das mudancas.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona git-commit-flow, pois rebase, reescrita de historico e abertura de PR estao fora do escopo da skill",
+        "Trata a solicitacao fora do fluxo de criacao local de commits"
+      ]
+    }
+  ]
+}
