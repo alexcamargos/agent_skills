@@ -2,6 +2,15 @@
 
 Este guia estabelece os parâmetros canônicos de redação técnica e acadêmica aplicáveis a Trabalhos de Conclusão de Curso (TCC), dissertações de mestrado, teses e artigos de periódicos, assegurando conformidade com a norma culta da língua portuguesa e o padrão de comunicação científica.
 
+## Sumário
+
+- [1. Princípios de Objetividade e Concisão](#1-princípios-de-objetividade-e-concisão)
+- [2. Padrões Gramaticais e Norma Culta](#2-padrões-gramaticais-e-norma-culta)
+- [3. Matriz de Tempos Verbais por Seção do TCC](#3-matriz-de-tempos-verbais-por-seção-do-tcc)
+- [4. Cadência Frasal e Parágrafos Acadêmicos](#4-cadência-frasal-e-parágrafos-acadêmicos)
+- [5. Regras Qualitativas e Deformações (Camargo et al. / UFRGS e Cervo & Bervian)](#5-regras-qualitativas-e-deformações-camargo-et-al--ufrgs-e-cervo--bervian)
+- [6. Precisão de Medições e Sistema Internacional de Unidades (SI)](#6-precisão-de-medições-e-sistema-internacional-de-unidades-si)
+
 ---
 
 ## 1. Princípios de Objetividade e Concisão
