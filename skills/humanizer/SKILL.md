@@ -1,11 +1,11 @@
 ---
 name: humanizer
 description: >-
-  Transforma textos gerados por inteligencia artificial em prosa autentica e
-  naturalmente humana, sem alterar dados, fatos ou intencoes. Consolida os sinais
-  de escrita de IA catalogados pela Wikipedia e o framework de nove alavancas
-  fundamentado na literatura academica de deteccao e linguistica computacional.
-  Agnostico de modelo, framework ou harness de execucao.
+  Transforma textos gerados por inteligência artificial em prosa autêntica e
+  natural sem alterar dados, fatos ou intenções, consolidando sinais da
+  Wikipédia e o framework de nove alavancas (perplexidade e burstiness).
+  Use quando o usuário pedir para humanizar texto, remover cara de IA, eliminar
+  clichês de LLM ou melhorar a naturalidade de rascunhos, artigos e e-mails.
 ---
 
 # Humanizer: AI-to-Human Text Refiner
