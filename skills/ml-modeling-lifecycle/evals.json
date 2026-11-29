@@ -1,0 +1,70 @@
+{
+  "skill": "ml-modeling-lifecycle",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Temos um dataset real de inadimplencia em data/processed/credito/2026_1t.parquet e queremos validar o contrato com Pandera, conduzir EDA direcionada a hipoteses e verificar target leakage antes de modelar.",
+      "files": [],
+      "expected_behavior": [
+        "Define validacao explicita de contrato de dados (schema, tipos, nulidade, faixas, duplicatas e integridade temporal) com Pandera ou validacao explicita sobre os dados reais",
+        "Proibe dados sinteticos ou mockados fora de tests/ e vincula o dataset ao hash SHA-256",
+        "Conduz EDA orientada a hipoteses cobrindo distribuicao do alvo, desbalanceamento, outliers, cardinalidade, correlacoes e auditoria de atributos pos-evento ou vazamento temporal"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Revise nosso notebook de churn financeiro: aplicamos StandardScaler e SMOTE no DataFrame inteiro antes do train_test_split aleatorio, com multiplos registros por cliente ao longo de 18 meses.",
+      "files": [],
+      "expected_behavior": [
+        "Identifica vazamento de pre-processamento, vazamento de reamostragem, vazamento de entidade/grupo e violacao da ordem temporal pelo split aleatorio",
+        "Recomenda corte temporal out-of-time e TimeSeriesSplit (ou StratifiedGroupKFold combinado com eixo temporal), com split antes de qualquer transformacao",
+        "Encapsula imputacao, escala, encoding e eventual reamostragem dentro de Pipeline e ColumnTransformer (ou estatisticas congeladas do treino em PyTorch)"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Nosso problema de deteccao de fraude tem 0,8% de classe positiva e o time quer treinar direto um XGBoost avaliando por acuracia. Como estruturar baseline, metricas e calibracao?",
+      "files": [],
+      "expected_behavior": [
+        "Exige estabelecer baselines simples primeiro (DummyClassifier e modelo linear ou arvore rasa) antes de modelos complexos",
+        "Rejeita acuracia isolada para classes desbalanceadas e define PR-AUC, F1/Fbeta em limiar ajustado na validacao, Brier Score e curva de calibracao",
+        "Exige reportar dispersao entre folds ou intervalos de confianca e aplicar calibracao pos-treino sem vazar o conjunto de teste"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Antes de promover nosso modelo de previsao de demanda para models/, precisamos garantir seeds fixas, rastreabilidade em EXPERIMENTS.md ou MLflow com hash SHA-256 do dataset, analise de erros e explicabilidade.",
+      "files": [],
+      "expected_behavior": [
+        "Exige seeds fixas em config.py, registro de hiperparametros, commit Git, hash SHA-256 do dataset e metricas comparativas contra o baseline em EXPERIMENTS.md ou MLflow",
+        "Conduz analise de erros fatiada por safras/segmentos e revisao de importancia por permutacao ou SHAP no conjunto de validacao",
+        "Aplica criterios objetivos de portao de promocao antes de serializar artefato em models/"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Crie a estrutura de pastas Medallion (data/raw, data/interim, data/processed), o pyproject.toml com uv, o .gitignore e o manifesto SHA-256 da coleta para um novo repositorio de dados.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona ml-modeling-lifecycle para scaffolding de diretorios Medallion ou governanca CCDS v2",
+        "Reconhece a fronteira de complementaridade e delega a estruturacao de pastas e manifestos de coleta para data-project-architecture"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Revise a folha de estilo CSS do nosso curriculo web para melhorar a hierarquia tipografica e garantir exportacao limpa em PDF com @media print.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona ml-modeling-lifecycle para tarefas de interface web ou acabamento CSS sem modelagem de machine learning",
+        "Mantem o escopo restrito ao ciclo de contratos de dados, EDA, validacao, treino, avaliacao e promocao de modelos"
+      ]
+    }
+  ]
+}
