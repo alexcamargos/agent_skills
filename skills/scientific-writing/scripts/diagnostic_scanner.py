@@ -292,7 +292,7 @@ def _format_text_report(report: AcademicReviewReport) -> str:
     lines = [
         report.summary,
         f"Secao: {report.section_type.value} | "
-        f"Densidade: {report.density_per_100_words:.2f} apontamentos / 100 palavras",
+        f"Densidade: {report.ai_cliche_density:.2f} apontamentos / 100 palavras",
     ]
     for issue in report.issues:
         lines.append(
