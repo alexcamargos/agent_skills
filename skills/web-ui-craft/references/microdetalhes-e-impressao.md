@@ -31,8 +31,8 @@ Referência técnica de acabamento fino para criação e auditoria de interfaces
 ## 2. Contraste e Camadas de Superfície
 
 - **Piso mínimo de contraste (WCAG AA):**
-  - Texto normal (`< 18px` ou `< 14px` negrito): mínimo `4.5:1`.
-  - Texto grande (`>= 18px` normal ou `>= 14px` negrito): mínimo `3:1`.
+  - Texto normal (`< 18pt` / `24px` normal ou `< 14pt` / `~18.66px` negrito): mínimo `4.5:1`.
+  - Texto grande (`>= 18pt` / `24px` normal ou `>= 14pt` / `~18.66px` negrito): mínimo `3:1`.
   - Bordas de inputs, ícones funcionais e anéis de foco: mínimo `3:1` contra o fundo adjacente.
 - **Hierarquia por superfície:** prefira degraus sutis de luminosidade entre canvas, card e superfície aninhada com borda `1px solid var(--border-subtle)`. Em tema escuro, superfícies mais próximas do usuário ficam ligeiramente mais claras, nunca mais escuras.
 - **Texto sobre cor de destaque ou imagem:** valide o contraste no pior ponto do fundo; aplique scrim/overlay quando houver texto sobre mídia.

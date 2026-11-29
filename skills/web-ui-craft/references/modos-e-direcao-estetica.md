@@ -66,10 +66,11 @@ Centralize decisões visuais em `:root` antes de estilizar componentes individua
   --surface-elevated: #ffffff;
   --surface-subtle: #f0eee9;
   --text-primary: #171717;
-  --text-secondary: #4b5563;
-  --text-muted: #52525b;
-  --border-subtle: #e2dfd7;
-  --border-strong: #c8c3b8;
+  --text-secondary: #404040;
+  --text-muted: #5c5c63;
+  --border-subtle: #e2dfd7;    /* divisores decorativos/estruturais */
+  --border-strong: #c8c3b8;    /* separadores estruturais */
+  --border-control: #76736b;   /* bordas de inputs e controles (>= 3:1) */
 
   /* Destaque e estados semânticos */
   --accent-primary: #0f5132;
