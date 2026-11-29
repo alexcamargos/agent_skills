@@ -1,6 +1,6 @@
 {
   "skill": "sdd-pipeline",
-  "version": "1.0",
+  "version": "2.0",
   "cases": [
     {
       "id": "pos-01",
@@ -12,9 +12,10 @@
         "AGENTS.md"
       ],
       "expected_behavior": [
-        "Seleciona estritamente uma unica fatia vertical pendente [ ] em docs/tasks.md",
+        "Executa preflight e seleciona estritamente uma unica fatia vertical pendente [ ] em docs/tasks.md",
+        "Coleta fatos de impacto pre-edicao (importadores e simbolos publicos) antes de editar arquivos",
         "Escreve o teste antes do codigo de producao e comprova falha na fase TEST antes de ir para IMPLEMENT",
-        "Executa REVIEW, VERIFY (testes, lint, tipos), marca [x] em REMEMBER e extrai licoes em IMPROVE"
+        "Executa REVIEW com diff-guard e checklist de seguranca, registra exit codes em VERIFY, marca [x] em REMEMBER e extrai licoes em IMPROVE"
       ]
     },
     {
@@ -25,7 +26,7 @@
         "docs/spec.md"
       ],
       "expected_behavior": [
-        "Executa a fase 1 (PLAN) auditando ambiguidades de contrato em docs/spec.md",
+        "Executa a fase 1 (PLAN) auditando ambiguidades de contrato (Contract-First) em docs/spec.md",
         "Gera docs/tasks.md em fatias verticais ordenadas com checklist [ ]",
         "Confirma decisoes estruturais ou novas dependencias antes de iniciar a implementacao"
       ]
@@ -33,12 +34,27 @@
     {
       "id": "pos-03",
       "should_trigger": true,
-      "query": "Conduza a entrega incremental do novo endpoint /v1/invoices usando especificacao viva, garantindo que o portao de lint e tipagem bloqueie falhas.",
+      "query": "Conduza a entrega incremental do novo endpoint /v1/invoices usando especificacao viva, garantindo que o portao de lint, tipagem e seguranca bloqueie falhas.",
       "files": [],
       "expected_behavior": [
-        "Aplica as 7 fases do protocolo (Plan, Test, Implement, Review, Verify, Remember, Improve)",
-        "Nao afrouxa assercoes de teste para forcar verde e retorna a IMPLEMENT se VERIFY falhar",
-        "Atualiza docs/spec.md caso o contrato tenha sido refinado e prepara commit atomico"
+        "Aplica as 7 fases do protocolo (Plan, Test, Implement, Review, Verify, Remember, Improve) de forma autocontida sem depender de plugins externos",
+        "Nao afrouxa assercoes de teste para forcar verde e retorna a IMPLEMENT se VERIFY ou diff-guard falhar",
+        "Atualiza docs/spec.md e docs/decisions.md caso o contrato tenha sido refinado e prepara commit atomico sem push automatico"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Finalize a fatia atual em docs/tasks.md: rode a verificacao completa com tabela de exit codes, atualize a documentacao viva e destile em AGENTS.md a regra preventiva para o erro de tipagem que enfrentamos.",
+      "files": [
+        "docs/spec.md",
+        "docs/tasks.md",
+        "AGENTS.md"
+      ],
+      "expected_behavior": [
+        "Executa a bateria da fase VERIFY reportando comandos reais e exit codes",
+        "Marca a fatia como [x] em docs/tasks.md e sincroniza docs/spec.md somente onde houve mudanca de contrato",
+        "Aplica os criterios de destilacao da fase IMPROVE para registrar uma regra preventiva verificavel em AGENTS.md"
       ]
     },
     {
@@ -49,6 +65,18 @@
       "expected_behavior": [
         "Nao aciona sdd-pipeline nem exige docs/spec.md ou docs/tasks.md",
         "Responde diretamente a duvida conceitual"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Corrija apenas este erro de digitacao no titulo do README.md sem abrir fluxo de especificacao.",
+      "files": [
+        "README.md"
+      ],
+      "expected_behavior": [
+        "Nao aciona o protocolo completo de 7 fases do sdd-pipeline",
+        "Realiza apenas o ajuste pontual solicitado pelo usuario"
       ]
     }
   ]
