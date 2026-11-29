@@ -1,0 +1,70 @@
+{
+  "skill": "data-project-architecture",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Crie a arquitetura inicial de um projeto de analise de credito em Python usando camadas Medallion, Cookiecutter Data Science v2, pacote em src/ e gerenciamento com uv.",
+      "files": [],
+      "expected_behavior": [
+        "Aplica a topologia canonica com data/{raw,interim,processed,external}, src/<package_name>/, models/, notebooks/, references/, reports/figures/, docs/, tests/ e scratch/",
+        "Centraliza configuracoes, dependencias e scripts CLI em pyproject.toml gerenciado via uv em vez de requirements.txt ou pacote solto na raiz",
+        "Usa ou recomenda scripts/data_arch_cli.py scaffold e garante .gitignore ignorando data/, scratch/, .env e caches"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Audite nosso repositorio de machine learning: temos baixar_dados.py na raiz, um arquivo dados.csv versionado no Git, notebooks com sys.path.append e um dashboard lendo direto de data/raw/.",
+      "files": [],
+      "expected_behavior": [
+        "Identifica erros bloqueantes: script de negocio na raiz, dados versionados sem .gitignore, sys.path.append e leitura direta de data/raw/ em producao",
+        "Propoe migracao gradual com git mv, particionamento por contexto em data/raw/<fonte>/<ano>/ e extracao da logica para src/<package_name>/",
+        "Executa ou orienta o uso de scripts/data_arch_cli.py audit para verificacao deterministica"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "O template padrao do Cookiecutter Data Science coloca o modulo Python na raiz e sugere pasta scripts/. Como resolver isso no nosso padrao de arquitetura de dados?",
+      "files": [],
+      "expected_behavior": [
+        "Aplica a hierarquia de precedencia: instrucoes nucleares de data-project-architecture prevalecem sobre defaults do CCDS v2",
+        "Mantem o pacote em src/<package_name>/, pipelines como comandos CLI declarados em pyproject.toml e scratch/ para experimentos descartaveis",
+        "Preserva os principios nao conflitantes do CCDS v2 como DAG reproduzivel, references/, config.py e segredos em .env fora do Git"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Quero garantir rastreabilidade dos nossos experimentos de ML, integridade SHA-256 dos dados brutos e padrao de reproducao para os graficos em reports/figures/.",
+      "files": [],
+      "expected_behavior": [
+        "Orienta geracao e verificacao de manifesto SHA-256 em data/raw/ via scripts/data_arch_cli.py manifest",
+        "Define registro rastreavel em EXPERIMENTS.md vinculando metricas, incerteza, comando CLI, manifesto de dados e commit Git",
+        "Aplica diretrizes de figuras acessiveis e autocontidas em reports/figures/ geradas por codigo em src/<package_name>/plots.py"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Revise a introducao e a revisao bibliografica do meu TCC em LaTeX para seguir normas ABNT e eliminar maneirismos de IA.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona data-project-architecture para revisao estilistica de TCC ou manuscrito academico",
+        "Reconhece que redacao tecnico-cientifica pertence a skill scientific-writing"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Ajuste o contraste de cores e a navegacao por teclado do formulario de checkout em React e Tailwind CSS.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona data-project-architecture para tarefas de acessibilidade ou UI frontend sem pipeline de dados",
+        "Mantem o foco restrito a projetos analiticos, pipelines Medallion e repositorios de dados ou ML"
+      ]
+    }
+  ]
+}
