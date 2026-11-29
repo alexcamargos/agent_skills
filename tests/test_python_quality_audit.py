@@ -335,3 +335,25 @@ def test_format_report_markdown_renders_clean_and_violation_states(
     dirty_md = cli.format_report_markdown(dirty_report)
     assert "REPROVADO" in dirty_md
     assert "| critical | `PQA-003` | `src/app.py:15` |" in dirty_md
+
+
+def test_audit_project_handles_non_utf8_python_file_without_crashing(
+    tmp_path: Path,
+) -> None:
+    """Garante que arquivo .py fora de UTF-8 gera PQA-008 sem abortar auditoria."""
+    cli = _load_cli_module()
+    repo = tmp_path / "latin1-repo"
+    (repo / "src").mkdir(parents=True)
+    (repo / "pyproject.toml").write_text(
+        cli.generate_pyproject_snippet("py310"), encoding="utf-8"
+    )
+    (repo / "src" / "latin1.py").write_bytes(b"# coment\xe1rio latin-1\nx = 1\n")
+    (repo / "src" / "ok.py").write_text('"""Valido."""\n', encoding="utf-8")
+
+    report = cli.audit_project(repo)
+    assert report.approved is False
+    assert report.scanned_files == 2
+    pqa_008 = [f for f in report.findings if f.rule_id == "PQA-008"]
+    assert len(pqa_008) == 1
+    assert pqa_008[0].path == "src/latin1.py"
+    assert "UTF-8" in pqa_008[0].message
