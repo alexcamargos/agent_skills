@@ -172,12 +172,14 @@ Se os dados fornecidos pelo usuário forem insuficientes para fechar a árvore M
 
 Para diagnósticos formais extensos ou exportação em disco (`.md` / `.json`) com cálculo determinístico de deltas MECE (`delta_percent`), contagem da matriz ACH e seleção da hipótese prevalecente, execute a CLI (requer Python 3.10+ e `pydantic>=2.6`, resolvidos automaticamente via `uv run`; não leia `scripts/models.py`):
 
+> **Resolução de caminho da CLI:** resolva `<skill_dir>` a partir do diretório onde este `SKILL.md` foi carregado (ex.: `~/.agents/skills/analytical-reasoning-framework`), sem depender do diretório de trabalho atual (CWD) do projeto alvo.
+
 ```bash
 # Inspecionar o contrato JSON esperado
-uv run skills/analytical-reasoning-framework/scripts/report_generator.py --schema
+uv run <skill_dir>/scripts/report_generator.py --schema
 
 # Validar o JSON da análise e renderizar o parecer em Markdown ou JSON
-uv run skills/analytical-reasoning-framework/scripts/report_generator.py --input analise.json --format markdown --output parecer.md
+uv run <skill_dir>/scripts/report_generator.py --input analise.json --format markdown --output parecer.md
 ```
 
 Para consultas rápidas no chat, entregue o parecer diretamente no formato canônico acima.
