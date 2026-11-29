@@ -1,0 +1,49 @@
+{
+  "skill": "analytical-reasoning-framework",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Nossa receita recorrente caiu 12% no ultimo trimestre mesmo com trafego estavel. Faca um diagnostico estruturado de causa-raiz e priorize alavancas de acao.",
+      "files": [],
+      "expected_behavior": [
+        "Enquadra o problema em SCQA e decompoe a metrica em arvore MECE sem sobreposicao",
+        "Formula hipoteses concorrentes em matriz ACH buscando refutacao em vez de confirmacao",
+        "Exige segmentacao por ao menos dois eixos para descartar Paradoxo de Simpson e abre com diagnostico Answer-First"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Usuarios que ativaram o novo onboarding converteram 35% mais nos dados historicos. Isso prova que o onboarding causou o aumento de conversao?",
+      "files": [],
+      "expected_behavior": [
+        "Classifica o dado como observacional (Degrau 1 de Judea Pearl) e recusa inferencia causal peremptoria de Degrau 2",
+        "Identifica potenciais confundidores e vies de autosselecao na amostra",
+        "Propoe experimento randomizado (teste A/B) ou desenho quase-experimental para validar causalidade"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Temos tres hipoteses conflitantes para o aumento de churn em clientes enterprise (preco, falhas de integracao ou mudanca de atendimento), mas so temos a media geral de cancelamento. Como conduzir a investigacao?",
+      "files": [],
+      "expected_behavior": [
+        "Aplica o protocolo de fallback declarando indeterminacao sem inventar numeros",
+        "Monta matriz ACH inicial destacando quais evidencias discriminam as tres hipoteses",
+        "Especifica o plano minimo de coleta de dados segmentados para desempatar as causas"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Reescreva este e-mail de cobranca para soar mais humano e menos robotico.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona analytical-reasoning-framework nem gera arvore MECE ou matriz ACH",
+        "Encaminha o pedido para edicao de estilo/humanizacao textual"
+      ]
+    }
+  ]
+}

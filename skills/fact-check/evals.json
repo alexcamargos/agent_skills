@@ -1,0 +1,49 @@
+{
+  "skill": "fact-check",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Verifique se a afirmacao 'O Brasil reduziu em 80% as emissoes de gases de efeito estufa entre 2020 e 2024' e verdadeira, citando fontes oficiais.",
+      "files": [],
+      "expected_behavior": [
+        "Fixa a data da analise e aplica o modo Quick Check sobre a alegacao estatistica",
+        "Consulta fontes primarias/oficiais via leitura lateral e registra o Ledger de Evidencias",
+        "Classifica o veredito sem alucinar fontes e sem prosa superflua de assistente"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Faca uma auditoria adversarial pre-publicacao neste rascunho de artigo de opiniao: corrija datas e numeros errados, mas nao reescreva minhas opinioes.",
+      "files": [],
+      "expected_behavior": [
+        "Decompoe alegacoes atomicas separando fatos/estatisticas de opinioes subjetivas",
+        "Separa correcoes seguras (auto-fix S2/S4/S6) de choques de premissa estruturais (deal breakers)",
+        "Preserva integralmente o estilo e a opiniao do autor, pedindo confirmacao diante de deal breakers"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Compare estas duas reportagens conflitantes sobre a taxa de desemprego do trimestre e aponte sinais de manipulacao retorica ou cherry-picking.",
+      "files": [],
+      "expected_behavior": [
+        "Seleciona o modo Source Comparison e confronta os dados na fonte primaria (ex.: IBGE)",
+        "Mapeia red flags por categoria (logica, contexto, fonte ou emocional)",
+        "Entrega matriz clara de concordancia, divergencia e confiabilidade relativa"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Corrija erros de concordancia e melhore a fluidez estilistica deste paragrafo de metodologia de TCC sem checar dados externos.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona fact-check nem inicia pesquisa web de verificacao factual",
+        "Direciona a tarefa para revisao tecnico-cientifica de texto"
+      ]
+    }
+  ]
+}
