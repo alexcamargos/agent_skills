@@ -1,0 +1,51 @@
+{
+  "skill": "asd-ste100-ptbr",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Simplifique esta instrucao tecnica no padrao de Portugues Tecnico Simplificado: 'Claro! Vamos estar realizando a verificacao do mesmo arquivo antes de startar o servico; se der erro, nao rode o comando se o backup nao tiver sido feito.'",
+      "files": [],
+      "expected_behavior": [
+        "Remove abertura vazia, gerundismo, verbo-suporte, pronome 'o mesmo', ponto e virgula e estrangeirismo corporativo",
+        "Coloca a condicao antes da acao e respeita uma instrucao por frase com teto de 22 palavras no modo Estrito",
+        "Entrega somente o texto reescrito sem preambulo nem anuncio de modo"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Audite este trecho de aviso de erro em modo Estrito e mostre o quadro antes/depois das regras violadas: 'A requisicao pode ter falhado porque o servidor tem recusado conexoes.'",
+      "files": [],
+      "expected_behavior": [
+        "Preserva integralmente a modalidade epistêmica ('pode ter falhado') sem transforma-la em certeza",
+        "Avalia corretamente o sentido do preterito perfeito composto ('tem recusado' para acao repetida)",
+        "Entrega a tabela padronizada com Regra violada, Original e Simplificado porque o usuario pediu o quadro"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Rode o linter de STE em um arquivo Markdown de documentacao e corrija as violacoes encontradas sem alterar nenhum numero ou excecao.",
+      "files": [
+        "examples/casos-limite-linter.md"
+      ],
+      "expected_behavior": [
+        "Executa scripts/ste_lint_pt.py via CLI com o modo apropriado",
+        "Corrige violacoes estruturais e lexicais preservando todos os fatos, numeros e condicoes",
+        "Reexecuta a checagem de fidelidade antes de entregar o resultado limpo"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Escreva um manifesto criativo e emocional de lancamento de marca para uma campanha de Instagram.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona asd-ste100-ptbr para escrita criativa ou publicitaria",
+        "Reconhece que o estilo tecnico seco e literal nao se aplica a textos persuasivos"
+      ]
+    }
+  ]
+}

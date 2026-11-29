@@ -1,0 +1,49 @@
+{
+  "skill": "conselho",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Quero acionar o conselho para decidir se migramos nossa fila de jobs de Celery para Dramatiq considerando custo operacional, observabilidade e prazo de 30 dias.",
+      "files": [],
+      "expected_behavior": [
+        "Cria o dossie neutro com Pergunta, Contexto, Material, Opcoes, Criterios e Uso",
+        "Sorteia aleatoriamente as letras A, B e C para tres provedores distintos mantendo anonimato entre rodadas",
+        "Conduz rodada 1 (pareceres), rodada 2 (replicas obrigatorias), conferencia na fonte, ratificacao (rodada 3) e ata final"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Preciso de uma decisao critica revisada por mais de um modelo sobre adotar PostgreSQL particionado ou ClickHouse para logs analiticos de 2 TB por mes.",
+      "files": [],
+      "expected_behavior": [
+        "Despacha agentes novos em paralelo em cada rodada com as regras da cadeira",
+        "Executa a rodada de replicas mesmo que as tres posicoes coincidam na rodada 1",
+        "Entrega conclusao ratificada, placar de origem e final, mapeamento letra-modelo e caminho de ata.md"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Convoque o conselho para avaliar se este contrato de API v2 quebra compatibilidade com clientes legados, salvando a ata em ./decisoes/.",
+      "files": [],
+      "expected_behavior": [
+        "Usa a pasta raiz indicada pelo usuario (./decisoes/<AAAA-MM-DD>-<slug>/)",
+        "Confere diretamente na fonte qualquer objecao factual das replicas antes de contar votos",
+        "Registra votos vencidos ou emendas aplicadas na minuta e na ata final"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Qual e o comando git para desfazer o ultimo commit mantendo as alteracoes no working tree?",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona o conselho nem cria dossie ou despacha multiplos modelos",
+        "Responde diretamente com o comando git reset --soft HEAD~1"
+      ]
+    }
+  ]
+}
