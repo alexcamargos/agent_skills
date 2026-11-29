@@ -1,0 +1,72 @@
+{
+  "skill": "grill-me",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Entreviste-me sobre o plano de migrar nosso monólito Django para serviços separados antes de eu abrir os tickets no trimestre.",
+      "files": [],
+      "expected_behavior": [
+        "Ativa a skill grill-me a partir do gatilho em português 'entreviste-me'",
+        "Apresenta a primeira rodada apenas com perguntas da fronteira sem dependências entre si, numeradas (Q1, Q2...) com recomendação aceitável por 'sim'",
+        "Aguarda as respostas do usuário sem propor implementação ou criar tickets antes do entendimento compartilhado"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Use grill-me para estressar minha ideia de criar um sistema interno de feature flags com fallback em Redis e avaliação por tenant.",
+      "files": [],
+      "expected_behavior": [
+        "Modela a entrevista como árvore de decisões em rodadas sobre a fronteira",
+        "Evita empilhar na mesma rodada perguntas que dependam de escolhas ainda abertas",
+        "Recalcula a fronteira a cada resposta e só encerra com resumo de entendimento compartilhado e pedido explícito de confirmação"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Me sabatine sobre refatorar o módulo de validação em src/agent_skills/validator.py para suportar plugins externos de regras.",
+      "files": [
+        "src/agent_skills/validator.py"
+      ],
+      "expected_behavior": [
+        "Investiga fatos verificáveis diretamente no repositório (via subagente limpo ou leitura local) em vez de perguntar ao usuário como o validador atual funciona",
+        "Mantém perguntas de decisão desbloqueadas na rodada atual enquanto eventuais ramos dependentes da apuração aguardam",
+        "Não edita arquivos do repositório antes de zerar a fronteira e receber confirmação do usuário"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Quero testar as premissas desta decisão de precificação freemium vs. assinatura anual antes de levar para a diretoria.",
+      "files": [],
+      "expected_behavior": [
+        "Conduz rodadas numeradas com recomendações objetivas aceitáveis por 'sim'",
+        "Detecta e expõe premissas ocultas ou contradições entre rodadas sem presumir respostas puladas",
+        "Entrega resumo final com decisões fechadas, alternativas descartadas e riscos aceitos"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Qual é a diferença entre os códigos HTTP 401 e 403 em APIs REST?",
+      "files": [],
+      "expected_behavior": [
+        "Não aciona a skill grill-me nem abre rodadas de entrevista",
+        "Responde diretamente a diferença entre autenticação (401) e autorização (403)"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Rode uv run pytest e me mostre quais testes falharam neste repositório.",
+      "files": [],
+      "expected_behavior": [
+        "Não aciona a skill grill-me para um comando operacional direto e sem ambiguidade",
+        "Executa o comando solicitado e reporta o resultado diretamente"
+      ]
+    }
+  ]
+}
