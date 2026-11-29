@@ -416,3 +416,70 @@ def test_api_impl_modularization_cli_subcommands(tmp_path: Path) -> None:
     )
     assert missing.returncode == 2
     assert "Erro:" in missing.stderr
+
+
+def test_python_quality_audit_cli_subcommands(tmp_path: Path) -> None:
+    """Valida subcomandos config e audit do quality_audit_cli."""
+    cfg_res = _run_script(
+        "skills/python-quality-audit/scripts/quality_audit_cli.py",
+        "config",
+        "--target-version",
+        "py312",
+    )
+    assert cfg_res.returncode == 0
+    assert "BLE001" in cfg_res.stdout
+    assert "B014" in cfg_res.stdout
+    assert 'target-version = "py312"' in cfg_res.stdout
+
+    project_dir = tmp_path / "sample-py"
+    (project_dir / "src").mkdir(parents=True)
+    (project_dir / "pyproject.toml").write_text(cfg_res.stdout, encoding="utf-8")
+    (project_dir / "src" / "ok.py").write_text(
+        '"""Modulo valido."""\n\n\n'
+        "def add(a: int, b: int) -> int:\n"
+        '    """Soma dois inteiros."""\n'
+        "    return a + b\n",
+        encoding="utf-8",
+    )
+
+    audit_ok = _run_script(
+        "skills/python-quality-audit/scripts/quality_audit_cli.py",
+        "audit",
+        str(project_dir),
+        "--json",
+    )
+    assert audit_ok.returncode == 0
+    ok_payload = json.loads(audit_ok.stdout)
+    assert ok_payload["approved"] is True
+    assert ok_payload["findings"] == []
+
+    (project_dir / "src" / "bad.py").write_text(
+        '"""Modulo irregular."""\n\n'
+        "import unittest\n\n\n"
+        "def risky() -> None:\n"
+        '    """Captura generica silenciada."""\n'
+        "    try:\n"
+        "        int('x')\n"
+        "    except Exception:\n"
+        "        pass\n",
+        encoding="utf-8",
+    )
+    audit_fail = _run_script(
+        "skills/python-quality-audit/scripts/quality_audit_cli.py",
+        "audit",
+        str(project_dir),
+        "--json",
+    )
+    assert audit_fail.returncode == 1
+    fail_payload = json.loads(audit_fail.stdout)
+    assert fail_payload["approved"] is False
+    found_rules = {item["rule_id"] for item in fail_payload["findings"]}
+    assert {"PQA-003", "PQA-004", "PQA-005"}.issubset(found_rules)
+
+    missing = _run_script(
+        "skills/python-quality-audit/scripts/quality_audit_cli.py",
+        "audit",
+        str(tmp_path / "inexistente"),
+    )
+    assert missing.returncode == 2
+    assert "Erro:" in missing.stderr
