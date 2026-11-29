@@ -2,6 +2,15 @@
 
 Este guia oferece substituições diretas para os vícios mais comuns em textos técnicos e respostas de IA em português do Brasil. Ele não reproduz o dicionário oficial em inglês da ASD-STE100; funciona como referência prática para aplicar o princípio de vocabulário simples e consistente.
 
+## Sumário
+
+- [1. Nominalizações com verbo-suporte](#1-nominalizações-com-verbo-suporte)
+- [2. Jargão corporativo e estrangeirismos desnecessários](#2-jargão-corporativo-e-estrangeirismos-desnecessários)
+- [3. Adjetivos de marketing e intensificadores vazios](#3-adjetivos-de-marketing-e-intensificadores-vazios)
+- [4. Rodeios vazios vs. modalidade epistêmica](#4-rodeios-vazios-vs-modalidade-epistêmica)
+- [5. Desambiguação de `deve` e `pode`](#5-desambiguação-de-deve-e-pode)
+- [6. Pronomes, relativas e gerundismo](#6-pronomes-relativas-e-gerundismo)
+
 ---
 
 ## 1. Nominalizações com verbo-suporte

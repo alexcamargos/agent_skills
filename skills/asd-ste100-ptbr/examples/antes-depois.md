@@ -1,5 +1,11 @@
 # Exemplos antes e depois
 
+## Sumário
+
+- [Parte 1: regras centrais adaptadas ao português do Brasil](#parte-1-regras-centrais-adaptadas-ao-português-do-brasil)
+- [Parte 2: textos técnicos e saídas de agentes](#parte-2-textos-técnicos-e-saídas-de-agentes)
+- [Parte 3: remoção de ruído em respostas conversacionais de IA](#parte-3-remoção-de-ruído-em-respostas-conversacionais-de-ia)
+
 ## Parte 1: regras centrais adaptadas ao português do Brasil
 
 Estes exemplos ilustram a aplicação prática das regras estruturais e lexicais em português. São ilustrações parafraseadas dos princípios da linguagem controlada, sem reprodução do dicionário oficial em inglês da ASD.
