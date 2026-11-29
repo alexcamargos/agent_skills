@@ -423,3 +423,61 @@ def test_report_generation_and_workspace_artifacts(tmp_path: Path) -> None:
     remote_report = report.model_copy(update={"is_local_env": False})
     remote_md = rep_gen.generate_study_guide_markdown(remote_report)
     assert "## Opcao de Download Local" not in remote_md
+
+
+def test_enum_aliases_and_custom_destination_dir(tmp_path: Path) -> None:
+    """Valida aliases de StudyRole/AuthorityTier e destination_dir customizado."""
+    models, _, rep_gen = _load_youtube_study_scripts()
+
+    cand = models.StudyVideoCandidate(
+        video_id="vid_alias_01",
+        title="Sistemas Distribuidos - Aula 1",
+        url="https://www.youtube.com/watch?v=vid_alias_01",
+        channel_name="MIT PDOS",
+        authority_tier="Tier 1 (Institucional e Oficial)",
+        authority_evidence="Pagina oficial do curso MIT 6.824.",
+        language="en",
+        duration_seconds=3600,
+        study_role="base_conceitual",
+        depth_score=0.95,
+        structure_score=0.90,
+    )
+    assert cand.authority_tier == models.AuthorityTier.TIER_1
+    assert cand.study_role == models.StudyRole.BASE_CONCEITUAL
+
+    cand_short = models.StudyVideoCandidate(
+        video_id="vid_alias_02",
+        title="Consenso Raft na pratica",
+        url="https://www.youtube.com/watch?v=vid_alias_02",
+        channel_name="Prof. Sistemas",
+        authority_tier="Tier 2",
+        authority_evidence="Curriculo Lattes verificado.",
+        language="pt",
+        duration_seconds=1800,
+        study_role="aplicacao_pratica",
+        depth_score=0.85,
+        structure_score=0.85,
+    )
+    assert cand_short.authority_tier == models.AuthorityTier.TIER_2
+    assert cand_short.study_role == models.StudyRole.APLICACAO_PRATICA
+
+    report = models.StudySessionReport(
+        topic="Bancos de Dados Distribuidos",
+        analysis_date="2026-11-29",
+        destination_dir="./bd-distribuidos",
+        candidates=[cand],
+    )
+    guide_path, manifest_path = rep_gen.write_study_artifacts(
+        report, base_dir=tmp_path
+    )
+    assert guide_path.parent == (tmp_path / "bd-distribuidos").resolve()
+    assert manifest_path.parent == (tmp_path / "bd-distribuidos").resolve()
+
+    slug_report = models.StudySessionReport(
+        topic="Bancos de Dados Distribuidos",
+        topic_slug="meu-slug-estudo",
+        analysis_date="2026-11-29",
+        candidates=[cand],
+    )
+    slug_guide, _ = rep_gen.write_study_artifacts(slug_report, base_dir=tmp_path)
+    assert slug_guide.parent == (tmp_path / "meu-slug-estudo").resolve()
