@@ -55,23 +55,23 @@ Simplifique esta explicacao e mostre a tabela antes/depois com as regras violada
 
 ### Auditoria determinística via CLI
 
-O linter em [`scripts/ste_lint_pt.py`](scripts/ste_lint_pt.py) não exige dependências externas e pode ser executado diretamente sobre arquivos Markdown ou `stdin`:
+O linter em [`scripts/ste_lint_pt.py`](scripts/ste_lint_pt.py) não exige dependências externas e pode ser executado diretamente sobre arquivos Markdown ou `stdin` (substitua `<skill_dir>` pelo diretório onde a skill está instalada, como `~/.agents/skills/asd-ste100-ptbr` ou `skills/asd-ste100-ptbr` na raiz deste repositório):
 
 ```bash
 # Modo padrao (estilo: teto de 28 palavras, rotacao de sinônimos como recomendacao)
-uv run python skills/asd-ste100-ptbr/scripts/ste_lint_pt.py ARQUIVO.md
+uv run python <skill_dir>/scripts/ste_lint_pt.py ARQUIVO.md
 
 # Modo estrito (teto de 22 palavras, rotacao de sinonimos como violacao grave)
-uv run python skills/asd-ste100-ptbr/scripts/ste_lint_pt.py --mode estrito ARQUIVO.md
+uv run python <skill_dir>/scripts/ste_lint_pt.py --mode estrito ARQUIVO.md
 
 # Leitura via stdin com saida JSON
-echo "Otima pergunta! Vou estar enviando o relatorio; fico a disposicao." | uv run python skills/asd-ste100-ptbr/scripts/ste_lint_pt.py --json
+echo "Otima pergunta! Vou estar enviando o relatorio; fico a disposicao." | uv run python <skill_dir>/scripts/ste_lint_pt.py --json
 
 # Adocao gradual com baseline e regras silenciadas
-uv run python skills/asd-ste100-ptbr/scripts/ste_lint_pt.py --baseline 5 --disable voz-passiva --disable tempo-composto ARQUIVO.md
+uv run python <skill_dir>/scripts/ste_lint_pt.py --baseline 5 --disable voz-passiva --disable tempo-composto ARQUIVO.md
 
 # Verificacao da fixture de casos-limite (deve acusar 2 violacoes graves)
-uv run python skills/asd-ste100-ptbr/scripts/ste_lint_pt.py skills/asd-ste100-ptbr/examples/casos-limite-linter.md
+uv run python <skill_dir>/scripts/ste_lint_pt.py <skill_dir>/examples/casos-limite-linter.md
 ```
 
 ### Regras verificadas pelo linter

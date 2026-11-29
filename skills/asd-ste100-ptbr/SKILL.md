@@ -145,10 +145,10 @@ flowchart LR
 
 1. **Defina o modo:** Estrito (22 palavras, regras lexicais rígidas) ou Estilo STE (28 palavras, regras lexicais como recomendação). Não anuncie o modo, salvo se pedido.
 2. **Compreenda o sentido integral:** leia toda a entrada antes de cortar ou reescrever qualquer frase.
-3. **Faça a varredura:** identifique violações estruturais, hábitos do checklist e ruído de IA. Para auditoria mecânica de arquivos ou trechos já escritos, execute o linter determinístico:
+3. **Faça a varredura:** identifique violações estruturais, hábitos do checklist e ruído de IA. Para auditoria mecânica de arquivos ou trechos já escritos, execute o linter determinístico (resolva `<skill_dir>` a partir do diretório onde este `SKILL.md` foi carregado, ex.: `~/.agents/skills/asd-ste100-ptbr`, sem depender do CWD do projeto alvo):
    ```bash
-   uv run python skills/asd-ste100-ptbr/scripts/ste_lint_pt.py --mode estilo ARQUIVO.md
-   uv run python skills/asd-ste100-ptbr/scripts/ste_lint_pt.py --mode estrito --json ARQUIVO.md
+   uv run python <skill_dir>/scripts/ste_lint_pt.py --mode estilo ARQUIVO.md
+   uv run python <skill_dir>/scripts/ste_lint_pt.py --mode estrito --json ARQUIVO.md
    ```
 4. **Redija ou reescreva mantendo precisão:** se encurtar uma frase remover uma condição de segurança, limite de escopo ou número, mantenha a forma mais longa e sinalize o motivo na linha `Mantido:`.
 5. **Execute a auditoria de fidelidade (3 invariantes):**
