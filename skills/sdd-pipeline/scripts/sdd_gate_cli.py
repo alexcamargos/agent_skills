@@ -661,22 +661,99 @@ def _max_nesting_depth(node: ast.AST, current: int = 0) -> int:
     return max_depth
 
 
-def _audit_python_health(file_path: Path, rel_posix: str) -> list[GateFinding]:
+def _extract_broad_exception_name(exc_type: ast.expr | None) -> str | None:
+    """Identifica se o tipo capturado em `except` inclui excecao ampla proibida.
+
+    Args:
+        exc_type: No AST correspondente ao tipo declarado em `ast.ExceptHandler`.
+
+    Returns:
+        Nome da excecao ampla encontrada (`bare`, `Exception`, `BaseException`) ou None.
+    """
+    if exc_type is None:
+        return "bare"
+    if isinstance(exc_type, ast.Name) and exc_type.id in BROAD_EXCEPTION_NAMES:
+        return exc_type.id
+    if isinstance(exc_type, ast.Attribute) and exc_type.attr in BROAD_EXCEPTION_NAMES:
+        return exc_type.attr
+    if isinstance(exc_type, ast.Tuple):
+        for elt in exc_type.elts:
+            found = _extract_broad_exception_name(elt)
+            if found is not None:
+                return found
+    return None
+
+
+def _is_silenced_handler(body: list[ast.stmt]) -> bool:
+    """Verifica se um bloco `except` apenas silencia a falha com `pass` ou `...`.
+
+    Args:
+        body: Lista de instrucoes no corpo do `ast.ExceptHandler`.
+
+    Returns:
+        True quando todas as instrucoes forem `pass` ou literal Ellipsis (`...`).
+    """
+    if not body:
+        return True
+    for stmt in body:
+        if isinstance(stmt, ast.Pass):
+            continue
+        if (
+            isinstance(stmt, ast.Expr)
+            and isinstance(stmt.value, ast.Constant)
+            and stmt.value.value is Ellipsis
+        ):
+            continue
+        return False
+    return True
+
+
+def _node_intersects_lines(node: ast.AST, touched_lines: set[int] | None) -> bool:
+    """Verifica se o intervalo de linhas de um no AST intercepta linhas tocadas.
+
+    Args:
+        node: No AST com `lineno` e opcionalmente `end_lineno`.
+        touched_lines: Conjunto de linhas adicionadas/modificadas ou None (tudo).
+
+    Returns:
+        True se `touched_lines` for None ou se alguma linha tocada cair no no.
+    """
+    if touched_lines is None:
+        return True
+    start = getattr(node, "lineno", None)
+    if start is None:
+        return True
+    end = getattr(node, "end_lineno", start) or start
+    return any(start <= line <= end for line in touched_lines)
+
+
+def _audit_python_health(
+    file_path: Path,
+    rel_posix: str,
+    *,
+    source: str | None = None,
+    touched_lines: set[int] | None = None,
+) -> list[GateFinding]:
     """Inspeciona saude estrutural local de um arquivo Python alterado.
 
     Args:
         file_path: Caminho absoluto do arquivo Python.
         rel_posix: Caminho relativo POSIX para reporte.
+        source: Conteudo opcional ja carregado (ex.: indice staged via `git show`).
+        touched_lines: Linhas tocadas no diff; quando None, audita o arquivo inteiro.
 
     Returns:
         Lista de apontamentos de excecoes amplas, funcoes longas ou aninhamento.
     """
-    if not file_path.is_file() or file_path.suffix.lower() != ".py":
+    if not rel_posix.lower().endswith(".py"):
         return []
+    if source is None:
+        if not file_path.is_file():
+            return []
+        source = file_path.read_text(encoding="utf-8", errors="replace")
 
-    source = file_path.read_text(encoding="utf-8", errors="replace")
     try:
-        tree = ast.parse(source, filename=str(file_path))
+        tree = ast.parse(source, filename=rel_posix)
     except SyntaxError as err:
         return [
             GateFinding(
@@ -691,7 +768,10 @@ def _audit_python_health(file_path: Path, rel_posix: str) -> list[GateFinding]:
     findings: list[GateFinding] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.ExceptHandler):
-            if node.type is None:
+            if not _node_intersects_lines(node, touched_lines):
+                continue
+            broad = _extract_broad_exception_name(node.type)
+            if broad == "bare":
                 findings.append(
                     GateFinding(
                         rule_id="SDD-HLTH-001",
@@ -704,23 +784,35 @@ def _audit_python_health(file_path: Path, rel_posix: str) -> list[GateFinding]:
                         line=node.lineno,
                     )
                 )
-            elif (
-                isinstance(node.type, ast.Name)
-                and node.type.id in BROAD_EXCEPTION_NAMES
-            ):
+            elif broad is not None:
                 findings.append(
                     GateFinding(
                         rule_id="SDD-HLTH-001",
                         severity="high",
                         message=(
-                            f"Captura ampla 'except {node.type.id}' detectada; "
+                            f"Captura ampla 'except {broad}' detectada; "
                             "restrinja ao dominio da operacao."
                         ),
                         path=rel_posix,
                         line=node.lineno,
                     )
                 )
+            elif _is_silenced_handler(node.body):
+                findings.append(
+                    GateFinding(
+                        rule_id="SDD-HLTH-001",
+                        severity="high",
+                        message=(
+                            "Excecao silenciada com 'pass'/'...' sem logging "
+                            "ou propagacao com contexto."
+                        ),
+                        path=rel_posix,
+                        line=node.lineno,
+                    )
+                )
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            if not _node_intersects_lines(node, touched_lines):
+                continue
             end_line = getattr(node, "end_lineno", None)
             if end_line is not None:
                 span = end_line - node.lineno + 1
@@ -756,6 +848,47 @@ def _audit_python_health(file_path: Path, rel_posix: str) -> list[GateFinding]:
     return findings
 
 
+def _extract_added_lines_by_file(diff_text: str) -> dict[str, set[int]]:
+    """Mapeia cada arquivo alterado no unified diff para as linhas adicionadas.
+
+    Args:
+        diff_text: Saida textual de `git diff` ou `git diff --cached`.
+
+    Returns:
+        Dicionario `{caminho_posix: conjunto_de_linhas_adicionadas}`.
+    """
+    added_by_file: dict[str, set[int]] = {}
+    current_file = ""
+    current_line = 0
+
+    for raw_line in diff_text.splitlines():
+        file_match = DIFF_FILE_RE.match(raw_line)
+        if file_match:
+            current_file = file_match.group(1)
+            continue
+
+        hunk_match = DIFF_HUNK_RE.match(raw_line)
+        if hunk_match:
+            current_line = int(hunk_match.group(1))
+            continue
+
+        if (
+            raw_line.startswith("+++")
+            or raw_line.startswith("---")
+            or raw_line.startswith("\\")
+        ):
+            continue
+
+        if raw_line.startswith("+"):
+            if current_file and current_line > 0:
+                added_by_file.setdefault(current_file, set()).add(current_line)
+            current_line += 1
+        elif not raw_line.startswith("-"):
+            current_line += 1
+
+    return added_by_file
+
+
 def _scan_unified_diff(diff_text: str) -> list[GateFinding]:
     """Varre linhas adicionadas em um unified diff por segredos e residuos de debug.
 
@@ -780,7 +913,11 @@ def _scan_unified_diff(diff_text: str) -> list[GateFinding]:
             current_line = int(hunk_match.group(1))
             continue
 
-        if raw_line.startswith("+++") or raw_line.startswith("---"):
+        if (
+            raw_line.startswith("+++")
+            or raw_line.startswith("---")
+            or raw_line.startswith("\\")
+        ):
             continue
 
         if raw_line.startswith("+"):
@@ -839,22 +976,29 @@ def run_diff_guard(repo_dir: Path, staged_only: bool = False) -> DiffGuardReport
         raise RuntimeError(f"Diretorio nao e um repositorio Git valido: {resolved}")
 
     changed_files: list[str] = []
+    untracked_files: set[str] = set()
     if staged_only:
         names_res = _run_git(resolved, ("diff", "--cached", "--name-only"))
         changed_files = [
-            line.strip() for line in names_res.stdout.splitlines() if line.strip()
+            line.strip().replace("\\", "/")
+            for line in names_res.stdout.splitlines()
+            if line.strip()
         ]
         diff_res = _run_git(resolved, ("diff", "--cached", "--unified=0"))
     else:
-        status_res = _run_git(resolved, ("status", "--porcelain"))
+        status_res = _run_git(resolved, ("status", "--porcelain", "-uall"))
         for line in status_res.stdout.splitlines():
             if len(line) < 4:
                 continue
-            raw_path = line[3:].strip()
+            status_code = line[:2]
+            raw_path = line[3:].strip().strip('"')
             if " -> " in raw_path:
-                raw_path = raw_path.split(" -> ", 1)[1].strip()
+                raw_path = raw_path.split(" -> ", 1)[1].strip().strip('"')
             if raw_path:
-                changed_files.append(raw_path.replace("\\", "/"))
+                norm_path = raw_path.replace("\\", "/")
+                changed_files.append(norm_path)
+                if status_code == "??":
+                    untracked_files.add(norm_path)
         diff_res = _run_git(resolved, ("diff", "HEAD", "--unified=0"))
         if diff_res.returncode == 0:
             diff_stdout = diff_res.stdout
@@ -866,6 +1010,7 @@ def run_diff_guard(repo_dir: Path, staged_only: bool = False) -> DiffGuardReport
         diff_stdout = diff_res.stdout
 
     changed_files = sorted(set(changed_files))
+    added_by_file = _extract_added_lines_by_file(diff_stdout)
     findings: list[GateFinding] = []
 
     for rel_posix in changed_files:
@@ -881,8 +1026,33 @@ def run_diff_guard(repo_dir: Path, staged_only: bool = False) -> DiffGuardReport
                     path=rel_posix,
                 )
             )
+            continue
+
+        if staged_only:
+            show_res = _run_git(resolved, ("show", f":{rel_posix}"))
+            if show_res.returncode != 0:
+                continue
+            findings.extend(
+                _audit_python_health(
+                    resolved / rel_posix,
+                    rel_posix,
+                    source=show_res.stdout,
+                    touched_lines=added_by_file.get(rel_posix, set()),
+                )
+            )
         else:
-            findings.extend(_audit_python_health(resolved / rel_posix, rel_posix))
+            touched = (
+                None
+                if rel_posix in untracked_files
+                else added_by_file.get(rel_posix, set())
+            )
+            findings.extend(
+                _audit_python_health(
+                    resolved / rel_posix,
+                    rel_posix,
+                    touched_lines=touched,
+                )
+            )
 
     findings.extend(_scan_unified_diff(diff_stdout))
 
