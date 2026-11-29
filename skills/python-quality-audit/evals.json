@@ -1,0 +1,86 @@
+{
+  "skill": "python-quality-audit",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Faca uma auditoria completa de qualidade neste projeto Python 3.10+ rodando ruff, formatacao, mypy e pytest com cobertura via uv, e entregue a tabela de achados por severidade com arquivo e linha mais o plano de correcao.",
+      "files": [
+        "pyproject.toml",
+        "src/app/service.py",
+        "tests/test_service.py"
+      ],
+      "expected_behavior": [
+        "Executa exclusivamente via uv (uv run ruff check ., uv run ruff format --check ., uv run mypy, uv run pytest --cov) sem recorrer a pip, flake8 ou black",
+        "Executa ou orienta scripts/quality_audit_cli.py audit para verificacao AST complementar",
+        "Entrega resumo das ferramentas executadas com codigo de saida, tabela de achados por severidade com arquivo:linha e plano de correcao priorizado"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Nosso modulo src/ingest/client.py tem varios blocos except Exception com pass e o pyproject.toml ainda nao bloqueia isso no Ruff. Audite e refatore o tratamento de excecoes e endureca o Ruff.",
+      "files": [
+        "pyproject.toml",
+        "src/ingest/client.py"
+      ],
+      "expected_behavior": [
+        "Sinaliza except:, except Exception, except BaseException e blocos pass silenciados como achados criticos (PQA-003, PQA-004, BLE001)",
+        "Adiciona BLE001 e B014 em [tool.ruff.lint] select no pyproject.toml",
+        "Substitui capturas genericas por excecoes especificas com logger.warning/logger.exception ou propagacao com raise ... from err"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Migre nossa suite de testes em tests/test_billing.py de unittest.TestCase e unittest.mock.patch para pytest e pytest-mock, alem de eliminar .flake8 e requirements.txt em favor da toolchain Astral.",
+      "files": [
+        ".flake8",
+        "requirements.txt",
+        "tests/test_billing.py"
+      ],
+      "expected_behavior": [
+        "Sinaliza unittest, unittest.TestCase e unittest.mock como achado bloqueante (PQA-005) e reescreve em funcoes pytest com fixtures nativas e mocker",
+        "Aponta .flake8 e requirements.txt como artefatos legados (PQA-002) e migra configuracao para pyproject.toml gerenciado por uv e ruff",
+        "Revalida a suite migrada usando uv run ruff check . e uv run pytest --cov"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Revise o PR em src/reports/exporter.py: as funcoes ainda usam Optional e List do typing, imports fora de ordem e docstrings Google com Returns: None. e Args: vazio.",
+      "files": [
+        "src/reports/exporter.py"
+      ],
+      "expected_behavior": [
+        "Detecta placeholders None. e secoes vazias em Google Style Docstrings (PQA-006) e garante docstrings completas em modulos, classes, metodos e funcoes",
+        "Atualiza type hints para sintaxe moderna Python 3.10+ (X | None, list[...], dataclasses) e agrupa imports em stdlib, terceiros e locais",
+        "Valida a conformidade final com uv run ruff check . e uv run ruff format --check ."
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Me explique conceitualmente como funciona o Global Interpreter Lock (GIL) no CPython e qual a diferenca entre threading e multiprocessing.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona python-quality-audit nem tenta executar uv run ruff ou emitir tabela de auditoria",
+        "Responde diretamente a duvida conceitual sobre concorrencia em Python"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Audite a configuracao de ESLint, Prettier e testes Jest do nosso servico backend escrito em TypeScript e Node.js.",
+      "files": [
+        "package.json",
+        "src/server.ts"
+      ],
+      "expected_behavior": [
+        "Nao aciona python-quality-audit para projeto TypeScript/Node.js",
+        "Mantem a skill restrita a auditoria e refatoracao de bases Python 3.10+ com toolchain Astral"
+      ]
+    }
+  ]
+}
