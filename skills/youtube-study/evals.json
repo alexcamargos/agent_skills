@@ -1,0 +1,49 @@
+{
+  "skill": "youtube-study",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Procure ate 5 aulas confiaveis no YouTube para estudar transformada de Fourier (preferencialmente em portugues, mas pode incluir referencias classicas em ingles) e aponte os trechos mais importantes com timestamps.",
+      "files": [],
+      "expected_behavior": [
+        "Verifica disponibilidade de yt-dlp/ffmpeg no ambiente antes de pesquisar e nao baixa midia sem autorizacao",
+        "Valida autoria dos canais nos 3 Tiers, extrai metadados e legendas via scripts/study_cli.py sem inventar timestamps",
+        "Entrega ranking de ate 5 opcoes com links de timestamp e oferece download local organizado em ./transformada-de-fourier/"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Pode baixar localmente os videos #1 e #2 do ranking anterior sobre bancos de dados distribuidos na pasta ./bd-distribuidos/ com legendas em PT/EN e gerar o guia offline.",
+      "files": [],
+      "expected_behavior": [
+        "Executa o download somente apos a autorizacao explicita usando area temporaria .work/ e nomes estaveis",
+        "Verifica integridade dos arquivos baixados (com ffprobe ou checagem transparente de fallback)",
+        "Executa scripts/study_cli.py render para salvar study-guide.md e study-manifest.json e limpa temporarios de .work/"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Busque aulas universitarias no YouTube sobre inferencia causal de Judea Pearl; se menos de 5 videos atingirem a qualidade minima, me diga a lacuna em vez de completar com videos fracos.",
+      "files": [],
+      "expected_behavior": [
+        "Descarta Shorts, cortes sem contexto, lives desestruturadas e funis de curso pago",
+        "Aplica rank_candidates via scripts/study_cli.py rank sem preencher posicoes com candidatos abaixo do corte",
+        "Informa explicitamente a lacuna caso menos de 5 aulas sejam aprovadas"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Resuma o PDF deste artigo cientifico que salvei na pasta local e extraia todas as tabelas para CSV.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona youtube-study nem executa buscas no YouTube ou yt-dlp",
+        "Trata apenas o arquivo PDF local solicitado"
+      ]
+    }
+  ]
+}

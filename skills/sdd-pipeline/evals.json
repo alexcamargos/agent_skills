@@ -1,0 +1,55 @@
+{
+  "skill": "sdd-pipeline",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Execute a proxima tarefa pendente em docs/tasks.md seguindo nosso fluxo spec-driven com TDD estrito, revisao de diff e atualizacao da especificacao.",
+      "files": [
+        "docs/spec.md",
+        "docs/tasks.md",
+        "AGENTS.md"
+      ],
+      "expected_behavior": [
+        "Seleciona estritamente uma unica fatia vertical pendente [ ] em docs/tasks.md",
+        "Escreve o teste antes do codigo de producao e comprova falha na fase TEST antes de ir para IMPLEMENT",
+        "Executa REVIEW, VERIFY (testes, lint, tipos), marca [x] em REMEMBER e extrai licoes em IMPROVE"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Temos docs/spec.md pronto, mas ainda nao existe docs/tasks.md. Audite lacunas na especificacao e quebre o MVP em fatias verticais atomicas antes de codificar.",
+      "files": [
+        "docs/spec.md"
+      ],
+      "expected_behavior": [
+        "Executa a fase 1 (PLAN) auditando ambiguidades de contrato em docs/spec.md",
+        "Gera docs/tasks.md em fatias verticais ordenadas com checklist [ ]",
+        "Confirma decisoes estruturais ou novas dependencias antes de iniciar a implementacao"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Conduza a entrega incremental do novo endpoint /v1/invoices usando especificacao viva, garantindo que o portao de lint e tipagem bloqueie falhas.",
+      "files": [],
+      "expected_behavior": [
+        "Aplica as 7 fases do protocolo (Plan, Test, Implement, Review, Verify, Remember, Improve)",
+        "Nao afrouxa assercoes de teste para forcar verde e retorna a IMPLEMENT se VERIFY falhar",
+        "Atualiza docs/spec.md caso o contrato tenha sido refinado e prepara commit atomico"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Me explique conceitualmente a diferenca entre testes unitarios e testes de integracao em Python.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona sdd-pipeline nem exige docs/spec.md ou docs/tasks.md",
+        "Responde diretamente a duvida conceitual"
+      ]
+    }
+  ]
+}
