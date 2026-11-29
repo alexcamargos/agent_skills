@@ -1,0 +1,49 @@
+{
+  "skill": "scientific-writing",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Revise esta secao de Metodologia do meu TCC removendo cliches de IA, ajustando unidades SI (10 kgs, 5 hrs) e corrigindo o tempo verbal para o padrao academico.",
+      "files": [],
+      "expected_behavior": [
+        "Aplica a matriz de prevalencia cientifica (norma culta, impessoalidade, preterito perfeito na metodologia)",
+        "Corrige unidades do SI para '10 kg' e '5 h' e elimina vicios de LLM",
+        "Executa scripts/diagnostic_scanner.py quando ha terminal disponivel para confirmar aprovacao"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Audite a secao de Resultados e Discussao deste artigo cientifico: substitua termos vagos como 'boa correlacao' e 'rendimento alto' e preserve a cautela epistemica nas conclusoes.",
+      "files": [],
+      "expected_behavior": [
+        "Sinaliza ou substitui adjetivos imprecisos sem fabricar numeros inexistentes na fonte",
+        "Mantem cautela epistemica calibrada ('os dados indicam', 'sugere-se') sem transformar correlacao em causalidade",
+        "Separa fatos da literatura citada, resultados proprios e interpretacoes do autor"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Rode o scanner diagnostico no meu capitulo de dissertacao em formato JSON e liste quais regras SCI foram violadas.",
+      "files": [],
+      "expected_behavior": [
+        "Executa scripts/diagnostic_scanner.py com --section e --json",
+        "Apresenta os apontamentos SCI-001 a SCI-010 encontrados e sugere correcoes em norma culta",
+        "Nao carrega scripts/models.py desnecessariamente no contexto"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Escreva um post descontraido para LinkedIn anunciando o lancamento do nosso novo recurso de automacao.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona scientific-writing nem aplica registro academico impessoal de TCC",
+        "Mantem estilo de comunicacao profissional/social adequado a rede"
+      ]
+    }
+  ]
+}

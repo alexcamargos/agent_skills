@@ -1,0 +1,49 @@
+{
+  "skill": "humanizer",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Humanize este paragrafo que parece escrito por IA sem alterar os numeros: 'No cenario dinamico atual, nossa plataforma nao e apenas uma ferramenta, mas um divisor de aguas robusto, escalavel e seguro, reduzindo o tempo de deploy em 42%, garantindo assim excelencia operacional.'",
+      "files": [],
+      "expected_behavior": [
+        "Remove inflacao de relevancia, falso contraste binario, triade forcada e fechamento gerundial vazio",
+        "Preserva integralmente o dado factual (reducao de 42% no tempo de deploy) sem inventar fatos novos",
+        "Entrega o texto revisado diretamente sem saudacao nem despedida de assistente"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Melhore a naturalidade deste resumo executivo para e-mail de diretoria tirando cliches de LLM e excesso de travessoes, mantendo todas as metricas de Q3.",
+      "files": [],
+      "expected_behavior": [
+        "Modula o ritmo sintatico (burstiness) alternando frases curtas e medias",
+        "Elimina hedging defensivo, conectivos escolares mecanicos e excesso de travessoes",
+        "Mantem 100% das metricas, nomes e datas do texto original"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Reescreva este rascunho de post tecnico para o meu blog seguindo o tom da minha amostra pessoal abaixo, removendo cara de ChatGPT.",
+      "files": [],
+      "expected_behavior": [
+        "Aplica calibracao por amostra pessoal (Personal Voice Override) respeitando extensao media de frase e nivel de formalidade",
+        "Substitui lexico mecanico de IA por vocabulario natural adequado ao dominio tecnico",
+        "Verifica integridade factual na auditoria reversa final"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Revise a secao de Metodologia do meu TCC de mestrado garantindo impessoalidade academica, norma culta, tempos verbais no preterito perfeito e unidades do SI.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona humanizer generico em detrimento das normas academicas",
+        "Encaminha para scientific-writing, onde o rigor cientifico prevalece sobre coloquialismo"
+      ]
+    }
+  ]
+}
