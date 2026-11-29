@@ -75,10 +75,12 @@ flowchart LR
 
 ### Cenário A: Estruturar serviço ou pacote multi-módulo (Scaffolding)
 
+> **Resolução de caminho da CLI:** nos comandos abaixo, resolva `<skill_dir>` a partir do diretório onde este `SKILL.md` foi carregado (ex.: `~/.agents/skills/api-impl-modularization`), sem depender do diretório de trabalho atual (CWD) do projeto alvo.
+
 1. Confirme o escopo: aplique o padrão a serviços, pacotes internos e pipelines multi-módulo; não fraccione scripts descartáveis em `scratch/` ou utilitários de arquivo único.
 2. Gere a estrutura inicial via CLI determinística da skill:
    ```bash
-   uv run python skills/api-impl-modularization/scripts/boundary_cli.py scaffold \
+   uv run python <skill_dir>/scripts/boundary_cli.py scaffold \
      --name "billing-service" \
      --output "./billing-service" \
      --enforcer import-linter
@@ -91,8 +93,8 @@ flowchart LR
 
 1. Execute o auditor AST determinístico sobre o diretório alvo:
    ```bash
-   uv run python skills/api-impl-modularization/scripts/boundary_cli.py audit /caminho/do/repo
-   uv run python skills/api-impl-modularization/scripts/boundary_cli.py audit /caminho/do/repo --json
+   uv run python <skill_dir>/scripts/boundary_cli.py audit /caminho/do/repo
+   uv run python <skill_dir>/scripts/boundary_cli.py audit /caminho/do/repo --json
    ```
 2. Classifique os achados por regra:
    - **`MOD-001` (`error`):** módulo em `api/` importa módulo em `impl/`.
@@ -120,16 +122,16 @@ flowchart LR
 1. Gere o bloco pronto para a stack do projeto via CLI:
    ```bash
    # Python (import-linter ou tach)
-   uv run python skills/api-impl-modularization/scripts/boundary_cli.py config \
+   uv run python <skill_dir>/scripts/boundary_cli.py config \
      --tool import-linter --package billing_service
 
-   uv run python skills/api-impl-modularization/scripts/boundary_cli.py config \
+   uv run python <skill_dir>/scripts/boundary_cli.py config \
      --tool tach --package billing_service
 
    # JS/TS (dependency-cruiser ou eslint-boundaries) e JVM (archunit)
-   uv run python skills/api-impl-modularization/scripts/boundary_cli.py config \
+   uv run python <skill_dir>/scripts/boundary_cli.py config \
      --tool dependency-cruiser --package billing
-   uv run python skills/api-impl-modularization/scripts/boundary_cli.py config \
+   uv run python <skill_dir>/scripts/boundary_cli.py config \
      --tool archunit --package com.acme.billing
    ```
 2. Inclua o comando de validação no workflow de CI para falhar o build em qualquer PR que quebre uma fronteira. Veja o guia completo de pipelines em [`references/enforcement-ci-cd.md`](references/enforcement-ci-cd.md).

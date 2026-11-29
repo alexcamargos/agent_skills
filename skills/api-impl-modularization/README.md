@@ -51,28 +51,28 @@ Gere a configuracao de tach ou dependency-cruiser para bloquear violacoes no CI.
 
 ### Ferramenta determinística via CLI
 
-O script [`scripts/boundary_cli.py`](scripts/boundary_cli.py) usa apenas a biblioteca padrão do Python 3.10+ e pode ser executado diretamente com `uv run`:
+O script [`scripts/boundary_cli.py`](scripts/boundary_cli.py) usa apenas a biblioteca padrão do Python 3.10+ e pode ser executado diretamente com `uv run` (substitua `<skill_dir>` pelo diretório onde a skill está instalada, como `~/.agents/skills/api-impl-modularization` ou `skills/api-impl-modularization` na raiz deste repositório):
 
 ```bash
 # 1. Pre-visualizar scaffolding de um novo servico modular
-uv run python skills/api-impl-modularization/scripts/boundary_cli.py scaffold \
+uv run python <skill_dir>/scripts/boundary_cli.py scaffold \
   --name "billing-service" \
   --output "./billing-service" \
   --enforcer import-linter \
   --dry-run
 
 # 2. Criar o projeto completo com api/, impl/, bootstrap.py e import-linter
-uv run python skills/api-impl-modularization/scripts/boundary_cli.py scaffold \
+uv run python <skill_dir>/scripts/boundary_cli.py scaffold \
   --name "billing-service" \
   --output "./billing-service" \
   --enforcer import-linter
 
 # 3. Auditar fronteiras AST de um repositorio existente (saida humana ou JSON)
-uv run python skills/api-impl-modularization/scripts/boundary_cli.py audit /caminho/do/repo
-uv run python skills/api-impl-modularization/scripts/boundary_cli.py audit /caminho/do/repo --json
+uv run python <skill_dir>/scripts/boundary_cli.py audit /caminho/do/repo
+uv run python <skill_dir>/scripts/boundary_cli.py audit /caminho/do/repo --json
 
 # 4. Gerar configuracao de enforcement para Python, JS/TS ou JVM
-uv run python skills/api-impl-modularization/scripts/boundary_cli.py config \
+uv run python <skill_dir>/scripts/boundary_cli.py config \
   --tool tach --package billing_service
 ```
 
