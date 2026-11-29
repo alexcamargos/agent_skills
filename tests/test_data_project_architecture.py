@@ -113,6 +113,9 @@ def test_scaffold_produces_audit_clean_repository(tmp_path: Path) -> None:
     assert created == dry_files
     assert (target / "data" / "raw" / ".gitkeep").is_file()
     assert (target / "scratch" / ".gitkeep").is_file()
+    pyproject_text = (target / "pyproject.toml").read_text(encoding="utf-8")
+    assert "[dependency-groups]" in pyproject_text
+    assert "[project.optional-dependencies]" not in pyproject_text
 
     report = cli.audit_repository(target)
     assert report.approved is True
@@ -163,6 +166,8 @@ def test_audit_detects_blocking_and_warning_violations(tmp_path: Path) -> None:
     assert "ARCH-011" in rule_ids
     assert "ARCH-012" in rule_ids
     assert "ARCH-013" in rule_ids
+    assert "ARCH-014" in rule_ids
+    assert "ARCH-015" in rule_ids
 
 
 def test_manifest_create_and_verify_integrity(tmp_path: Path) -> None:
