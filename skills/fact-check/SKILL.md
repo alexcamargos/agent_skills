@@ -141,12 +141,14 @@ Se a execução estiver em ambiente desconectado ou sem ferramentas de busca ati
 
 Para auditorias formais extensas ou exportação de artefatos em disco (`.md` / `.json`) com cálculo automático de pontuação ponderada e separação de `auto-fix` vs. `deal breakers`, execute a CLI (requer Python 3.10+ e `pydantic>=2.6`, resolvidos automaticamente via `uv run`; não leia `scripts/models.py`):
 
+> **Resolução de caminho da CLI:** resolva `<skill_dir>` a partir do diretório onde este `SKILL.md` foi carregado (ex.: `~/.agents/skills/fact-check`), sem depender do diretório de trabalho atual (CWD) do projeto alvo.
+
 ```bash
 # Inspecionar o contrato JSON esperado
-uv run skills/fact-check/scripts/report_generator.py --schema
+uv run <skill_dir>/scripts/report_generator.py --schema
 
 # Validar o JSON da auditoria e renderizar Markdown ou JSON
-uv run skills/fact-check/scripts/report_generator.py --input auditoria.json --format markdown --output relatorio.md
+uv run <skill_dir>/scripts/report_generator.py --input auditoria.json --format markdown --output relatorio.md
 ```
 
 Em verificações rápidas no chat, responda diretamente sem gerar arquivos intermediários.
