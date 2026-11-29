@@ -261,11 +261,19 @@ def write_study_artifacts(
     Returns:
         Tupla `(caminho_study_guide, caminho_study_manifest)`.
     """
-    target_dir = resolve_study_directory(report.topic, base_dir=base_dir)
-    target_dir.mkdir(parents=True, exist_ok=True)
+    if report.destination_dir:
+        dest_path = Path(report.destination_dir)
+        if not dest_path.is_absolute() and base_dir is not None:
+            target_dir = (base_dir / dest_path).resolve()
+        else:
+            target_dir = dest_path.resolve()
+    else:
+        root = base_dir if base_dir is not None else Path.cwd()
+        slug = report.topic_slug or slugify_topic(report.topic)
+        target_dir = (root / slug).resolve()
 
-    if not report.destination_dir:
-        report.destination_dir = str(target_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    report.destination_dir = str(target_dir)
 
     guide_path = target_dir / "study-guide.md"
     manifest_path = target_dir / "study-manifest.json"

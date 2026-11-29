@@ -5,7 +5,7 @@ import unicodedata
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 MIN_QUALIFYING_SCORE = 0.60
 MIN_QUALIFYING_DEPTH = 0.45
@@ -494,6 +494,83 @@ class StudyVideoCandidate(BaseModel):
     highlights: list[TimestampHighlight] = Field(default_factory=list)
     rationale: str = ""
     downloads: list[DownloadArtifact] = Field(default_factory=list)
+
+    @staticmethod
+    def _normalize_enum_token(raw: str) -> str:
+        """Normaliza texto removendo acentos e convertendo separadores para underscore.
+
+        Args:
+            raw: Valor textual bruto recebido na validacao.
+
+        Returns:
+            Token em minusculas sem acentos com palavras separadas por `_`.
+        """
+        decomposed = unicodedata.normalize("NFKD", raw.strip())
+        ascii_only = decomposed.encode("ascii", "ignore").decode("ascii")
+        return re.sub(r"[^a-z0-9]+", "_", ascii_only.lower()).strip("_")
+
+    @field_validator("authority_tier", mode="before")
+    @classmethod
+    def _coerce_authority_tier(cls, value: Any) -> Any:
+        """Aceita rotulos canonicos e aliases curtos/normalizados para AuthorityTier.
+
+        Args:
+            value: Valor recebido para o campo `authority_tier`.
+
+        Returns:
+            Instancia de AuthorityTier ou valor original para validacao padrao.
+        """
+        if isinstance(value, AuthorityTier) or not isinstance(value, str):
+            return value
+        token = cls._normalize_enum_token(value)
+        if token in {
+            "tier_1",
+            "tier_1_institucional_e_academico",
+            "tier_1_institucional_e_oficial",
+            "institucional_e_academico",
+            "institucional_e_oficial",
+        }:
+            return AuthorityTier.TIER_1
+        if token in {
+            "tier_2",
+            "tier_2_docentes_e_pesquisadores",
+            "tier_2_docentes_e_pesquisadores_verificaveis",
+            "docentes_e_pesquisadores",
+            "docentes_e_pesquisadores_verificaveis",
+        }:
+            return AuthorityTier.TIER_2
+        if token in {
+            "tier_3",
+            "tier_3_educadores_independentes_renomados",
+            "educadores_independentes_renomados",
+        }:
+            return AuthorityTier.TIER_3
+        if token in {"desqualificado", "disqualified"}:
+            return AuthorityTier.DISQUALIFIED
+        return value
+
+    @field_validator("study_role", mode="before")
+    @classmethod
+    def _coerce_study_role(cls, value: Any) -> Any:
+        """Aceita rotulos canonicos e aliases snake_case para StudyRole.
+
+        Args:
+            value: Valor recebido para o campo `study_role`.
+
+        Returns:
+            Instancia de StudyRole ou valor original para validacao padrao.
+        """
+        if isinstance(value, StudyRole) or not isinstance(value, str):
+            return value
+        aliases = {
+            "base_conceitual": StudyRole.BASE_CONCEITUAL,
+            "curso_completo": StudyRole.CURSO_COMPLETO,
+            "intuicao_visual": StudyRole.INTUICAO_VISUAL,
+            "demonstracao_formal": StudyRole.DEMONSTRACAO_FORMAL,
+            "aplicacao_pratica": StudyRole.APLICACAO_PRATICA,
+            "revisao_rapida": StudyRole.REVISAO_RAPIDA,
+        }
+        return aliases.get(cls._normalize_enum_token(value), value)
 
     def compute_language_accessibility_score(self) -> float:
         """Calcula pontuacao de idioma e legendas priorizando PT com suporte a EN.
