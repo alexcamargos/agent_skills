@@ -89,7 +89,7 @@ Para colaboração pontual de operação única (como publicar evento ou calcula
 
 ## Design do Composition Root
 
-O Composition Root é o módulo mais próximo da borda da aplicação (`bootstrap.py`, `wiring.py`, `container.py` ou `main.py` quando o projeto é pequeno).
+O Composition Root é o módulo dedicado na borda da aplicação (`bootstrap.py`, `wiring.py`, `container.py`, `di.py` ou `composition_root.py`). Em projetos mínimos sem `bootstrap.py`, o uso de `main.py` ou `cli.py` como ponto de composição exige declaração explícita na auditoria (`--composition-roots main,cli`).
 
 ### Regras de ouro para o Composition Root
 

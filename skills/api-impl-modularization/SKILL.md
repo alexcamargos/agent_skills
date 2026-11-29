@@ -22,7 +22,7 @@ Aplique este padrão ao arquitetar, criar, auditar ou refatorar serviços, bibli
 1. **Separação física entre contrato e implementação:** separe explicitamente módulos de **API** (abstrações, `Protocol`, ABCs, interfaces, DTOs e tipos de contrato) de módulos de **Implementação** (`impl`, adapters concretos, persistência, clientes HTTP e infraestrutura).
 2. **Isolamento de módulos de API (`api -> ∅`):** nenhum módulo em `api/` pode importar outro módulo de `api/` nem qualquer módulo de `impl/`. Cada contrato é autocontido e depende apenas da biblioteca padrão ou de tipos primitivos/estruturais do próprio módulo.
 3. **Isolamento de módulos de implementação (`impl -> api`, nunca `impl -> impl`):** um módulo concreto em `impl/` não pode importar diretamente outro módulo concreto em `impl/`. Toda colaboração entre componentes concretos ocorre via contratos de `api/` recebidos por injeção de dependência, delegates ou factories.
-4. **Composition Root exclusivo (`bootstrap` / `main` / `cli`):** apenas o ponto de entrada ou módulo dedicado de composição pode importar implementações concretas simultaneamente para instanciá-las e injetá-las nas dependências declaradas pelas APIs.
+4. **Composition Root exclusivo (`bootstrap.py` / `wiring.py` / `container.py` / `di.py`):** apenas o módulo dedicado de composição pode importar implementações concretas simultaneamente para instanciá-las e injetá-las nas dependências declaradas pelas APIs. `cli.py` e `main.py` atuam como entradas finas que chamam `bootstrap.py` (em projetos mínimos sem `bootstrap.py`, declare explicitamente `--composition-roots cli,main` na auditoria).
 5. **Verificação estática no CI/CD:** toda base multi-módulo deve declarar regras automatizadas de fronteira de importação que falhem o build em caso de violação.
 
 ---
@@ -102,7 +102,7 @@ flowchart LR
    - **`MOD-003` (`error`):** módulo em `impl/` importa diretamente outro módulo em `impl/`.
    - **`MOD-004` (`error`):** módulo fora do Composition Root importa implementações concretas de `impl/` diretamente.
    - **`MOD-005` (`warning`):** ausência de configuração de enforcement estático (`import-linter`, `tach`, `dependency-cruiser`, `eslint-plugin-boundaries` ou `ArchUnit`).
-   - **`MOD-006` (`warning`):** ausência de Composition Root identificável (`bootstrap.py`, `main.py`, `cli.py`, `wiring.py` ou `container.py`) quando existem módulos em `impl/`.
+   - **`MOD-006` (`warning`):** ausência de Composition Root dedicado (`bootstrap.py`, `wiring.py`, `container.py`, `di.py` ou `composition_root.py`) quando existem módulos em `impl/`. Use `--composition-roots` para autorizar explicitamente `cli.py`/`main.py` em projetos mínimos.
 3. Priorize todas as violações `error` antes de endurecer o gate no CI.
 
 ### Cenário C: Refatorar acoplamento existente (`impl -> impl` ou `api -> api`)
@@ -154,7 +154,7 @@ Antes de aprovar um desenho, PR ou refatoração, confirme:
 
 - [ ] Nenhum arquivo em `api/` importa módulos de `impl/` ou outros módulos de `api/`.
 - [ ] Nenhum arquivo em `impl/` importa diretamente outro módulo concreto de `impl/`.
-- [ ] Toda instanciação e conexão entre componentes concretos ocorre apenas no Composition Root (`bootstrap.py`, `main.py`, `cli.py` ou container de DI).
+- [ ] Toda instanciação e conexão entre componentes concretos ocorre apenas no Composition Root dedicado (`bootstrap.py`, `wiring.py`, `container.py`, `di.py` ou outro módulo declarado explicitamente via `--composition-roots`).
 - [ ] Os testes unitários de `impl/` usam fakes/stubs conformes aos contratos de `api/` sem depender de outras implementações concretas.
 - [ ] A ferramenta estática de fronteiras (`import-linter`, `tach`, `eslint-plugin-boundaries`, `dependency-cruiser` ou `ArchUnit`) está configurada e passa sem violações localmente e no CI.
 
