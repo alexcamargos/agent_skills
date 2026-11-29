@@ -114,12 +114,15 @@ def test_repository_skills_are_valid() -> None:
     repo_skills_dir = Path(__file__).resolve().parent.parent / "skills"
     if repo_skills_dir.exists():
         skills = validate_skills_directory(repo_skills_dir)
-        assert len(skills) >= 8
+        assert len(skills) >= 11
         assert "analytical-reasoning-framework" in skills
+        assert "api-impl-modularization" in skills
         assert "asd-ste100-ptbr" in skills
         assert "conselho" in skills
-        assert "humanizer" in skills
+        assert "data-project-architecture" in skills
         assert "fact-check" in skills
+        assert "grill-me" in skills
+        assert "humanizer" in skills
         assert "scientific-writing" in skills
         assert "sdd-pipeline" in skills
         assert "youtube-study" in skills
@@ -257,7 +260,7 @@ def test_repository_skills_have_no_warnings_and_valid_evals() -> None:
         for item in repo_skills_dir.iterdir()
         if item.is_dir() and not item.name.startswith((".", "_"))
     )
-    assert len(skill_dirs) == 8
+    assert len(skill_dirs) == 11
 
     for skill_dir in skill_dirs:
         assert check_skill_warnings(skill_dir) == []
