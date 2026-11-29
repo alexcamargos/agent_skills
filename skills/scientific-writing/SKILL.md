@@ -92,10 +92,13 @@ flowchart LR
 ```
 
 ### Etapa 1: Diagnóstico e Triagem (*Academic Diagnostic*)
+
+> **Resolução de caminho da CLI:** nos comandos abaixo, resolva `<skill_dir>` a partir do diretório onde este `SKILL.md` foi carregado (ex.: `~/.agents/skills/scientific-writing`), sem depender do diretório de trabalho atual (CWD) do projeto alvo.
+
 1. Identificar o gênero textual (Introdução, Metodologia, Revisão Bibliográfica, Resultados, Discussão, Conclusão de TCC ou Artigo).
 2. Quando houver acesso ao terminal, execute o scanner determinístico sobre o rascunho (requer Python 3.10+ e `pydantic>=2.6`, resolvidos automaticamente via `uv run`):
    ```bash
-   uv run skills/scientific-writing/scripts/diagnostic_scanner.py rascunho.md --section metodologia --json
+   uv run <skill_dir>/scripts/diagnostic_scanner.py rascunho.md --section metodologia --json
    ```
    (Use `-` no lugar do caminho para ler da entrada padrão. Códigos de saída: `0` aprovado, `1` requer revisão, `2` erro de entrada.)
 3. Complementar a varredura manual verificando:
@@ -113,7 +116,7 @@ flowchart LR
 4. **Alinhamento Gramatical e Sintático:** Assegurar a voz impessoal ou plural acadêmico padronizado, regência e concordância segundo a norma culta.
 
 ### Etapa 3: Auditoria de Fidelidade e Norma Culta (*Verification*)
-1. **Reexecução do Scanner (quando em ambiente local):** rode novamente `uv run skills/scientific-writing/scripts/diagnostic_scanner.py texto_revisado.md --section <secao>` para confirmar status `Aprovado` (código de saída `0`).
+1. **Reexecução do Scanner (quando em ambiente local):** rode novamente `uv run <skill_dir>/scripts/diagnostic_scanner.py texto_revisado.md --section <secao>` para confirmar status `Aprovado` (código de saída `0`).
 2. **Conferência Factual:** Toda citação, número, métrica ou tabela corresponde com exatidão ao dado original?
 3. **Conferência das Citações:** As paráfrases respeitam o escopo da fonte citada sem distorção semântica?
 4. **Entrega Direta:** Entregar o texto revisado limpo, sem preâmbulos de assistente (*"Aqui está a versão aprimorada..."*) e sem despedidas.
