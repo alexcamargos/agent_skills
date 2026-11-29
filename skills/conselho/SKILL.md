@@ -34,7 +34,7 @@ Tres **cadeiras** deliberam sobre uma pergunta e assinam uma conclusao unica. A 
 - **Agente novo a cada rodada:** cada despacho abre um agente sem memoria das rodadas anteriores. A cadeira do mesmo provedor da sessao usa o subagente nativo com modelo e esforco declarados; as demais usam a ferramenta de delegacao disponivel no ambiente (orquestrador multi-provedor, CLI do agente ou API) com provedor, modelo e esforco explicitos e titulo `Conselho · cadeira <letra> · rodada <n>`. Os tres despachos de cada rodada saem juntos, em paralelo.
 - **Cota esgotada** em um provedor: despachar a cadeira por outra conta ou instancia do mesmo provedor, se disponivel.
 - **Cadeira atrasada:** quando duas ja retornaram, o Relator confere o arquivo da terceira no disco. Se estiver completo, vale como entrega e a tarefa pendente e cancelada.
-- **Cadeira que falha** (retorna erro ou sem arquivo): redespachar uma vez. A que devolve apenas texto tem o arquivo gravado pelo Relator. Na segunda falha, o conselho segue com duas cadeiras e a ata abre registrando a cadeira vaga e o motivo.
+- **Cadeira que falha** (retorna erro ou sem arquivo): redespachar uma vez. A que devolve apenas texto tem o arquivo gravado pelo Relator. Na segunda falha, o conselho segue com duas cadeiras ativas e registra a cadeira vaga e o motivo na secao `Placar` da ata.
 
 Todo despacho abre com as **regras da cadeira**, seguidas do bloco da rodada:
 
@@ -83,25 +83,25 @@ Cada cadeira responde de forma independente.
 Pedido: responda a Pergunta do dossie com a sua melhor posicao e comprometa-se com ela.
 ```
 
-**Concluido:** tres pareceres em `rodada-1/`, lidos pelo Relator, com cada Posicao respondendo diretamente a Pergunta. Parecer que nao responde volta a cadeira em um despacho novo.
+**Concluido:** pareceres de todas as cadeiras ativas (tres ou duas) em `rodada-1/`, lidos pelo Relator, com cada Posicao respondendo diretamente a Pergunta. Parecer que nao responde volta a cadeira em um despacho novo.
 
 ## 3. Replicas (rodada 2)
 
-Cada cadeira examina os outros dois pareceres e revisa a propria posicao. A replica roda em todo conselho, inclusive quando as tres Posicoes coincidem na rodada 1: e a unica revisao cruzada e o mecanismo que detecta premissas incorretas compartilhadas pelos tres.
+Cada cadeira ativa examina os pareceres das demais cadeiras ativas e revisa a propria posicao. A replica roda em todo conselho, inclusive quando todas as Posicoes coincidem na rodada 1: e a unica revisao cruzada e o mecanismo que detecta premissas incorretas compartilhadas pelas cadeiras.
 
 ```text
-- Leia: <pasta>/dossie.md, o seu parecer (rodada-1/<letra>.md) e os das outras cadeiras (rodada-1/<x>.md, rodada-1/<y>.md).
+- Leia: <pasta>/dossie.md, o seu parecer (rodada-1/<letra>.md) e os das demais cadeiras ativas (ex.: rodada-1/<x>.md e rodada-1/<y>.md com tres cadeiras, ou apenas rodada-1/<x>.md se houver cadeira vaga).
 - Secoes da replica:
-  **Divergencias** — uma linha por ponto: o que cada cadeira sustenta.
+  **Divergencias** — uma linha por ponto: o que cada cadeira ativa sustenta.
   **Exame** — de cada outro parecer, o argumento mais forte e o mais fraco, com o motivo. Confira na fonte o fato que decide uma divergencia.
-  **Acordo** — o que os tres pareceres sustentam e sobreviveu ao exame.
+  **Acordo** — o que todas as cadeiras ativas sustentam e sobreviveu ao exame.
   **Posicao** — uma frase, iniciada por "Mantenho" ou "Mudo", com o argumento ou fato que motivou a decisao.
   **Conclusao que eu assino** — ate dez linhas que voce aceitaria como conclusao do conselho inteiro, com as condicoes.
   **Inegociavel** — o que a conclusao precisa conter para receber sua assinatura.
 Pedido: pese cada parecer pelo argumento e pela evidencia. Posicao muda diante de argumento ou fato melhor que o seu, e a replica explicita qual foi.
 ```
 
-**Concluido:** tres replicas em `rodada-2/`, lidas pelo Relator.
+**Concluido:** replicas de todas as cadeiras ativas em `rodada-2/`, lidas pelo Relator.
 
 ## 4. Conclusao
 
@@ -113,12 +113,12 @@ O Relator grava `minuta.md`, com cada afirmacao sustentada por um trecho de repl
 - **Conferencia:** para cada objecao conferida, a premissa contestada, o trecho literal com caminho ou URL e o efeito na decisao.
 - **Fundamentos:** cada fundamento acompanhado das letras que o sustentam.
 - **Condicoes:** o que precisa valer e o fato que mudaria a conclusao.
-- **Divergencias:** como a minuta resolveu cada ponto. Entre opcoes que sobrevivem a conferencia, prevalece a posicao de duas cadeiras; com tres posicoes distintas, prevalece a de melhor evidencia, declarando o criterio usado.
+- **Divergencias:** como a minuta resolveu cada ponto. Com tres cadeiras ativas, entre opcoes que sobrevivem a conferencia prevalece a posicao de duas cadeiras (2-1); com tres posicoes distintas (1-1-1), prevalece a de melhor evidencia, declarando o criterio usado. Com duas cadeiras ativas, havendo consenso (2-0) ele prevalece; em empate (1-1), prevalece a posicao de melhor evidencia declarando o criterio usado (ou voto de minerva do Relator).
 
-**Ratificacao (rodada 3):** as tres cadeiras votam a minuta.
+**Ratificacao (rodada 3):** todas as cadeiras ativas votam a minuta.
 
 ```text
-- Leia: <pasta>/dossie.md, as tres replicas (rodada-2/A.md, B.md e C.md; a sua e <letra>.md) e <pasta>/minuta.md.
+- Leia: <pasta>/dossie.md, as replicas das cadeiras ativas em rodada-2/ (ex.: A.md, B.md e C.md com tres cadeiras, ou apenas as duas ativas; a sua e <letra>.md) e <pasta>/minuta.md.
 - Secoes do voto:
   **Posicao** — "ASSINO", "EMENDO" ou "VOTO VENCIDO".
   **Emendas** — apenas para "EMENDO". Para cada uma: o trecho literal da minuta, o texto substituto e o motivo. Emende o que impede sua assinatura: minuta que distorce uma replica, omite um Inegociavel ou aplica mal a conferencia na fonte.
@@ -130,7 +130,7 @@ Pedido: vote a minuta.
 O Relator aplica as emendas que conferem na fonte e respeitam o Inegociavel das demais cadeiras. Cada assinatura vale estritamente para a versao lida pela cadeira:
 
 - **Minuta inalterada:** encerra na rodada 3, usando os votos dados e os votos de reserva de quem emendou.
-- **Minuta alterada:** recebe ao final a secao **Emendas aplicadas** (autoria por letra, trecho anterior e trecho novo) e vai a **segunda e ultima votacao (rodada 4)** com as tres cadeiras:
+- **Minuta alterada:** recebe ao final a secao **Emendas aplicadas** (autoria por letra, trecho anterior e trecho novo) e vai a **segunda e ultima votacao (rodada 4)** com todas as cadeiras ativas:
 
 ```text
 Esta e a segunda e ultima votacao: a minuta foi emendada apos a rodada 3.
@@ -143,9 +143,13 @@ Pedido: vote o texto emendado.
 
 Placar final, pela ultima votacao:
 
-- Tres assinaturas: conclusao **unanime**.
-- Duas assinaturas: conclusao por **maioria**, com voto vencido.
-- Menos de duas assinaturas: o Relator decide pelo **voto de minerva**, declarado explicitamente como tal, registrando as tres posicoes e o fato que as separa.
+- **Com 3 cadeiras ativas:**
+  - Tres assinaturas (3/3): conclusao **unanime**.
+  - Duas assinaturas (2/3): conclusao por **maioria**, com voto vencido.
+  - Menos de duas assinaturas (0/3 ou 1/3): o Relator decide pelo **voto de minerva**, declarado explicitamente como tal, registrando as tres posicoes e o fato que as separa.
+- **Com 2 cadeiras ativas (cadeira vaga):**
+  - Duas assinaturas (2/2): conclusao **unanime entre cadeiras ativas**, registrando a cadeira vaga e o motivo.
+  - Menos de duas assinaturas (1/2 ou 0/2): o Relator decide pelo **voto de minerva**, declarado explicitamente como tal, registrando as duas posicoes, o fato que as separa e a cadeira vaga.
 
 **Concluido:** minuta final fechada e placar definido (unanime, maioria ou voto de minerva).
 
@@ -157,7 +161,7 @@ O Relator grava `ata.md` e responde ao usuario reproduzindo os mesmos textos:
 | :--- | :--- | :--- |
 | **Pergunta** | a do dossie | sim |
 | **Conclusao** | texto ratificado, literal | sim |
-| **Placar** | de origem: divisao das Posicoes da rodada 1 (3-0, 2-1 ou 1-1-1), por parte quando a Pergunta tiver mais de uma; final: unanime, maioria ou voto de minerva; mapeamento sorteado letra -> modelo; cadeira vaga | sim |
+| **Placar** | de origem: divisao das Posicoes da rodada 1 (3-0, 2-1, 1-1-1 ou, com cadeira vaga, 2-0 / 1-1), por parte quando a Pergunta tiver mais de uma; final: unanime, maioria ou voto de minerva; mapeamento sorteado letra -> modelo; cadeira vaga e motivo (quando houver) | sim |
 | **Mudancas** | cada cadeira que mudou de posicao e o argumento ou fato que causou a mudanca | sim |
 | **Voto vencido** | literal, com o modelo autor | sim |
 | **Condicoes** | as da minuta | o fato que mudaria a conclusao |
