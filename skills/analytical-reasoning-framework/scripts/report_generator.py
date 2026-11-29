@@ -1,4 +1,15 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pydantic>=2.6.0"]
+# ///
 """Gerador de relatórios executivos em Markdown e JSON para a skill analítica."""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from pydantic import ValidationError
 
 try:
     from .models import (
@@ -186,3 +197,130 @@ def generate_json_report(report: AnalyticalReport) -> str:
         String contendo o JSON formatado e indentado do relatório.
     """
     return report.model_dump_json(indent=2)
+
+
+def _format_validation_error(err: ValidationError) -> str:
+    """Resume falhas de validacao Pydantic com caminho de cada campo.
+
+    Args:
+        err: Excecao ValidationError capturada.
+
+    Returns:
+        Mensagem estruturada para stderr.
+    """
+    lines = ["Erro de validacao em AnalyticalReport:"]
+    for item in err.errors():
+        loc = ".".join(str(part) for part in item.get("loc", ())) or "raiz"
+        lines.append(f"- Campo '{loc}': {item.get('msg', 'valor invalido')}")
+    return "\n".join(lines)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Cria o parser CLI para validacao e renderizacao de pareceres analiticos.
+
+    Returns:
+        Instancia configurada de ArgumentParser.
+    """
+    parser = argparse.ArgumentParser(
+        prog="analytical_report",
+        description=(
+            "Valida um JSON de analise (AnalyticalReport), calcula deltas MECE "
+            "e pontuacoes ACH, e renderiza Markdown ou JSON."
+        ),
+    )
+    parser.add_argument(
+        "--schema",
+        action="store_true",
+        help="Imprime o JSON Schema de AnalyticalReport e encerra.",
+    )
+    parser.add_argument(
+        "--input",
+        dest="input_file",
+        default=None,
+        help="Arquivo JSON de entrada ou '-' para ler da entrada padrao.",
+    )
+    parser.add_argument(
+        "--format",
+        dest="output_format",
+        choices=["markdown", "json"],
+        default="markdown",
+        help="Formato da saida renderizada (padrao: markdown).",
+    )
+    parser.add_argument(
+        "--output",
+        dest="output_file",
+        default=None,
+        help="Caminho opcional de saida; quando omitido imprime no stdout.",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Ponto de entrada CLI do gerador de pareceres analiticos.
+
+    Args:
+        argv: Lista opcional de argumentos (usa sys.argv[1:] se omitida).
+
+    Returns:
+        Codigo de saida: 0 em sucesso, 2 em erro de entrada ou validacao.
+    """
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.schema:
+        print(
+            json.dumps(
+                AnalyticalReport.model_json_schema(),
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+        return 0
+
+    if not args.input_file:
+        print(
+            "Erro: informe --input <arquivo.json|-> ou use --schema.",
+            file=sys.stderr,
+        )
+        return 2
+
+    try:
+        raw_text = (
+            sys.stdin.read()
+            if args.input_file == "-"
+            else Path(args.input_file).read_text(encoding="utf-8")
+        )
+        payload = json.loads(raw_text)
+        report = AnalyticalReport.model_validate(payload)
+    except ValidationError as err:
+        print(_format_validation_error(err), file=sys.stderr)
+        return 2
+    except (OSError, json.JSONDecodeError, ValueError) as err:
+        print(f"Erro ao carregar entrada '{args.input_file}': {err}", file=sys.stderr)
+        return 2
+
+    rendered = (
+        generate_markdown_report(report)
+        if args.output_format == "markdown"
+        else generate_json_report(report)
+    )
+
+    if args.output_file:
+        try:
+            out_path = Path(args.output_file)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(rendered, encoding="utf-8")
+        except OSError as err:
+            print(
+                f"Erro ao gravar saida '{args.output_file}': {err}",
+                file=sys.stderr,
+            )
+            return 2
+    else:
+        print(rendered)
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

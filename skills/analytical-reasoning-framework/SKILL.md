@@ -168,13 +168,29 @@ Se os dados fornecidos pelo usuário forem insuficientes para fechar a árvore M
 
 ---
 
+## Geração Determinística de Pareceres (Opcional)
+
+Para diagnósticos formais extensos ou exportação em disco (`.md` / `.json`) com cálculo determinístico de deltas MECE (`delta_percent`), contagem da matriz ACH e seleção da hipótese prevalecente, execute a CLI (requer Python 3.10+ e `pydantic>=2.6`, resolvidos automaticamente via `uv run`; não leia `scripts/models.py`):
+
+```bash
+# Inspecionar o contrato JSON esperado
+uv run skills/analytical-reasoning-framework/scripts/report_generator.py --schema
+
+# Validar o JSON da análise e renderizar o parecer em Markdown ou JSON
+uv run skills/analytical-reasoning-framework/scripts/report_generator.py --input analise.json --format markdown --output parecer.md
+```
+
+Para consultas rápidas no chat, entregue o parecer diretamente no formato canônico acima.
+
+---
+
 ## Manuais de Referência Metodológica
 
-Para aprofundamento nos modelos conceituais desta skill, consulte os arquivos em `skills/analytical-reasoning-framework/references/`:
+Para aprofundamento nos modelos conceituais desta skill, consulte os arquivos em `references/`:
 
 | Arquivo de Referência | Ementa e Conteúdo Metodológico |
 | :--- | :--- |
-| [`issue_trees_mece.md`](file:///c:/WorkspaceHub/SourceHub/agent_skills/skills/analytical-reasoning-framework/references/issue_trees_mece.md) | Princípio MECE, árvores de diagnóstico (*Why*) e de solução (*How*), framework SCQA e processo de 7 etapas da McKinsey. |
-| [`competing_hypotheses_ach.md`](file:///c:/WorkspaceHub/SourceHub/agent_skills/skills/analytical-reasoning-framework/references/competing_hypotheses_ach.md) | Metodologia ACH de Richards Heuer (CIA), primado da refutação, diagnosticiade de evidências e análise de sensibilidade. |
-| [`causal_inference_ladder.md`](file:///c:/WorkspaceHub/SourceHub/agent_skills/skills/analytical-reasoning-framework/references/causal_inference_ladder.md) | Escada de causalidade de Judea Pearl (Degraus 1, 2 e 3), DAGs causais, do-calculus, confundidores e colisores. |
-| [`statistical_biases_paradoxes.md`](file:///c:/WorkspaceHub/SourceHub/agent_skills/skills/analytical-reasoning-framework/references/statistical_biases_paradoxes.md) | Catálogo de armadilhas analíticas: Paradoxo de Simpson, viés de Berkson, sobrevivência, taxa base e regressão à média. |
+| [`references/issue_trees_mece.md`](references/issue_trees_mece.md) | Princípio MECE, árvores de diagnóstico (*Why*) e de solução (*How*), framework SCQA e processo de 7 etapas da McKinsey. |
+| [`references/competing_hypotheses_ach.md`](references/competing_hypotheses_ach.md) | Metodologia ACH de Richards Heuer (CIA), primado da refutação, diagnosticiade de evidências e análise de sensibilidade. |
+| [`references/causal_inference_ladder.md`](references/causal_inference_ladder.md) | Escada de causalidade de Judea Pearl (Degraus 1, 2 e 3), DAGs causais, do-calculus, confundidores e colisores. |
+| [`references/statistical_biases_paradoxes.md`](references/statistical_biases_paradoxes.md) | Catálogo de armadilhas analíticas: Paradoxo de Simpson, viés de Berkson, sobrevivência, taxa base e regressão à média. |
