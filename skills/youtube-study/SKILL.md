@@ -68,6 +68,8 @@ metadados validados e arquivos integros sem duplicar downloads.
 Execute a busca em duas etapas documentada em
 [references/yt-dlp-study.md](references/yt-dlp-study.md):
 
+> **Resolução de caminho da CLI:** nos comandos abaixo, resolva `<skill_dir>` a partir do diretório onde este `SKILL.md` foi carregado (ex.: `~/.agents/skills/youtube-study`), sem depender do diretório de trabalho atual (CWD) do projeto alvo.
+
 1. **Descoberta leve (`--flat-playlist --skip-download`):** rode consultas em
    portugues combinando o tema com termos como `aula`, `curso completo`,
    `universidade`, `UNIVESP`, `USP`, `IMPA` ou o nome da disciplina. Em paralelo
@@ -78,7 +80,7 @@ Execute a busca em duas etapas documentada em
    promissores (normalmente 8 a 12), extraia o JSON completo uma unica vez por
    video e filtre apenas campos duraveis executando:
    ```bash
-   uv run skills/youtube-study/scripts/study_cli.py parse-meta meta_bruto.json
+   uv run <skill_dir>/scripts/study_cli.py parse-meta meta_bruto.json
    ```
 
 Confirme a identidade da fonte por evidencia verificavel antes de classificar o
@@ -98,7 +100,7 @@ Valide o conteudo real e mapeie os trechos mais importantes antes de ranquear:
   para localizar as janelas de tempo em que o assunto e os subtopicos sao
   tratados com maior densidade:
   ```bash
-  uv run skills/youtube-study/scripts/study_cli.py segments legenda.vtt --topics "termo1,termo2"
+  uv run <skill_dir>/scripts/study_cli.py segments legenda.vtt --topics "termo1,termo2"
   ```
 - Nunca invente timestamps. Se um video nao tiver capitulos nem legendas
   acessiveis, registre o metodo de validacao como `metadata_only` e aplique o
@@ -116,8 +118,8 @@ executando a CLI (requer Python 3.10+ e `pydantic>=2.6`, resolvidos via
 `scripts/models.py`):
 
 ```bash
-uv run skills/youtube-study/scripts/study_cli.py schema candidate
-uv run skills/youtube-study/scripts/study_cli.py rank candidatos.json
+uv run <skill_dir>/scripts/study_cli.py schema candidate
+uv run <skill_dir>/scripts/study_cli.py rank candidatos.json
 ```
 
 - Apresente no maximo **5 videos** em ordem decrescente de importancia.
@@ -174,8 +176,8 @@ Apos confirmacao do usuario, execute os downloads seguindo
 - Salve ou atualize `study-guide.md` e `study-manifest.json` dentro de
   `./<assunto-slug>/` executando:
   ```bash
-  uv run skills/youtube-study/scripts/study_cli.py schema session
-  uv run skills/youtube-study/scripts/study_cli.py render sessao.json --base-dir .
+  uv run <skill_dir>/scripts/study_cli.py schema session
+  uv run <skill_dir>/scripts/study_cli.py render sessao.json --base-dir .
   ```
 - Limpe apenas arquivos temporarios criados nesta execucao em `.work/` que nao
   sejam necessarios para retomar downloads parciais (`.part`).
