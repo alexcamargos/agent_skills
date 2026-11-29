@@ -3,118 +3,177 @@ name: sdd-pipeline
 description: >-
   Orquestra o ciclo de desenvolvimento orientado por especificações (Plan,
   Test, Implement, Review, Verify, Remember, Improve) em fatias verticais com
-  TDD estrito e portões determinísticos. Use quando o usuário pedir para
-  implementar funcionalidades guiadas por spec, executar tarefas de docs/tasks.md
-  ou conduzir entregas incrementais com especificação viva.
+  TDD estrito, portões factuais pré-edição e verificação determinística. Use
+  quando o usuário pedir para implementar funcionalidades guiadas por spec,
+  executar tarefas de docs/tasks.md ou conduzir entregas incrementais com
+  especificação viva.
 ---
 
 # Agent Spec-Driven Development (SDD Pipeline)
 
-O **SDD Pipeline** estabelece um protocolo determinístico de engenharia em 7 fases para desenvolvimento guiado por agentes: **Plan, Test, Implement, Review, Verify, Remember e Improve**.
+O **SDD Pipeline** estabelece um protocolo determinístico e autocontido de engenharia em 7 fases para desenvolvimento guiado por agentes: **Plan, Test, Implement, Review, Verify, Remember e Improve**.
 
 A regra fundamental de contenção do SDD é o fatiamento vertical: **nunca implemente o sistema inteiro de uma vez só**. Cada iteração consome exatamente uma fatia atômica e testável definida em `docs/tasks.md`.
 
 ```mermaid
 flowchart TD
-    A["1. PLAN (Alinhamento & Fatiamento)"] --> B["2. TEST (Red Phase - Falha Comprovada)"]
+    A["1. PLAN (Alinhamento, Impacto & Fatiamento)"] --> B["2. TEST (Red Phase - Falha Comprovada)"]
     B --> C["3. IMPLEMENT (Green & Refactor)"]
-    C --> D["4. REVIEW (Auditoria Cruzada & Diff)"]
+    C --> D["4. REVIEW (Diff Guard, Seguranca & Saude)"]
     D --> E["5. VERIFY (Portao Deterministico)"]
-    E --> F["6. REMEMBER (Sincronizacao de Estado)"]
-    F --> G["7. IMPROVE (Meta-Aprendizado & Regras)"]
+    E --> F["6. REMEMBER (Documentacao Viva & Decisoes)"]
+    F --> G["7. IMPROVE (Meta-Aprendizado & Commit Atomico)"]
     G -.->|"Proxima fatia vertical"| A
 ```
 
 ---
 
+## Quando Usar
+
+- Implementar uma nova funcionalidade, endpoint ou módulo guiado por `docs/spec.md` e `docs/tasks.md`.
+- Auditar lacunas em `docs/spec.md` e quebrar um escopo em fatias verticais atômicas antes de codificar.
+- Conduzir entregas incrementais com TDD estrito, revisão de segurança no diff, portões de verificação e manutenção da especificação viva.
+
+## Quando Não Usar
+
+- Perguntas puramente conceituais que não envolvem planejamento, alteração de código ou execução de tarefas no repositório.
+- Ajustes cosméticos triviais de uma linha fora de fluxo orientado a especificação quando o usuário pediu apenas uma edição pontual.
+
+---
+
 ## Estrutura de Artefatos Mandatórios
 
-O pipeline requer três documentos vivos no repositório:
+O pipeline opera sobre documentos vivos versionados no próprio repositório (sem dependência de cofres externos ou plugins terceiros):
 
-| Arquivo | Finalidade | Responsabilidade |
+| Arquivo | Papel | Responsabilidade |
 | :--- | :--- | :--- |
-| `docs/spec.md` | Especificação funcional, requisitos técnicos, contratos de API e modelos de dados. | Fonte única da verdade das regras de negócio. |
-| `docs/tasks.md` | Fatias verticais ordenadas em formato de checklist `[ ]` / `[x]`. | Mapa linear de execução do MVP. |
-| `AGENTS.md` | Regras do projeto, comandos de validação, convenções de código e restrições. | Contexto do agente e comandos determinísticos de teste/lint/tipo. |
+| `docs/spec.md` | Contrato (Spec) | Fonte única da verdade para regras de negócio, contratos de API/CLI, schemas e casos de borda. |
+| `docs/tasks.md` | Status (Plano) | Mapa linear de fatias verticais ordenadas em checklist `[ ]` / `[x]`. |
+| `AGENTS.md` | Constituição (Regras) | Convenções de código, comandos determinísticos de teste/lint/tipo e regras preventivas do projeto. |
+| `docs/decisions.md` *(opcional)* | Histórico (Decisões) | Registro compacto de decisões arquiteturais e remoções intencionais (ou bloco `## Histórico de Decisões` em `docs/tasks.md`). |
+
+> **Resolução de `<skill_dir>`:** nos comandos da CLI abaixo, resolva `<skill_dir>` a partir do diretório onde este `SKILL.md` foi carregado (ex.: `skills/sdd-pipeline` ou `~/.agents/skills/sdd-pipeline`), sem depender do diretório de trabalho atual (CWD) do projeto alvo.
 
 ---
 
 ## Protocolo Detalhado das 7 Fases
 
-### 1. PLAN (Alinhamento e Fatiamento Vertical)
-1. **Inspeção de Contratos:**
-   - Leia `docs/spec.md`, `AGENTS.md` e `docs/tasks.md`.
-   - Se `docs/tasks.md` não existir, audite `docs/spec.md` em busca de ambiguidades, preencha as lacunas técnicas e gere as tarefas em fatias atômicas e ordenadas (uma funcionalidade ou endpoint por tarefa).
-2. **Seleção Atômica:**
-   - Selecione estritamente **uma única tarefa pendente** `[ ]` do checklist.
-   - Liste os arquivos que serão criados e alterados antes de tocar no código.
-3. **Portão de Alinhamento (Gate):**
-   - Caso a fatia envolva novas dependências, mudanças estruturais no banco de dados ou ambiguidades de contrato, confirme a estratégia com o usuário antes de prosseguir.
+### 1. PLAN (Alinhamento, Search-First, Contract-First e Fatiamento)
+1. **Preflight de Artefatos:**
+   - Execute `uv run python <skill_dir>/scripts/sdd_gate_cli.py preflight .` e leia `docs/spec.md`, `AGENTS.md` e `docs/tasks.md`.
+   - Se `docs/tasks.md` não existir, audite `docs/spec.md` em busca de ambiguidades de contrato e gere as tarefas em fatias verticais atômicas e ordenadas (uma funcionalidade ou endpoint por item `[ ]`).
+2. **Seleção Atômica e Search-First:**
+   - Selecione estritamente **uma única tarefa pendente** `[ ]` de `docs/tasks.md`.
+   - Antes de propor código novo, pesquise o repositório e as dependências declaradas para reaproveitar utilitários, tipos e convenções já existentes.
+   - Congele em `docs/spec.md` entradas, saídas, invariantes e erros esperados da fatia (Contract-First).
+3. **Portão Factual Pré-Edição:**
+   - Liste os arquivos que serão criados ou alterados antes de tocar no código.
+   - Para cada arquivo alvo relevante, execute `uv run python <skill_dir>/scripts/sdd_gate_cli.py impact . <caminho_alvo>` para coletar consumidores/importadores, superfície pública afetada e possíveis arquivos duplicados.
+   - Consulte os critérios completos em [references/gates-and-review-checklists.md](references/gates-and-review-checklists.md).
+4. **Portão de Alinhamento (Gate):**
+   - Caso a fatia envolva novas dependências, mudanças estruturais no banco de dados, comandos destrutivos ou ambiguidades de contrato, confirme a estratégia com o usuário antes de prosseguir (em specs com múltiplas decisões abertas, componha opcionalmente com `grill-me`).
 
 ### 2. TEST (Fase Vermelha / TDD Estrito)
 1. **Escrita Orientada à Especificação:**
-   - Escreva testes unitários e de integração baseados nos contratos e casos de borda definidos no `docs/spec.md` para a tarefa ativa.
-   - Respeite as ferramentas padrão do projeto (ex.: `pytest` com fixtures e `pytest-mock` para Python).
-2. **Execução e Comprovação de Falha:**
-   - Execute a suíte de testes da tarefa.
-   - Confirme visualmente que o teste **falha pelo motivo correto** (ausência de implementação ou erro de asserção esperado), e não por erros de sintaxe ou importação quebrada.
+   - Escreva testes unitários e de integração focados em **comportamento observável**, contratos e casos de borda definidos em `docs/spec.md` para a fatia ativa.
+   - Garanta isolamento total entre testes e respeite a toolchain do projeto (ex.: `pytest` com fixtures e `pytest-mock` em Python; nunca `unittest`).
+   - Mantenha stubs e dados sintéticos estritamente restritos a `tests/`.
+2. **Execução e Comprovação de Falha (RED):**
+   - Execute a suíte de testes da fatia.
+   - Confirme objetivamente que o teste **falha pelo motivo correto** (comportamento ausente ou asserção esperada), nunca por erro de sintaxe ou importação quebrada.
 3. **Regra de Contenção:**
-   - Proibido escrever código de produção sem um teste prévio falhando.
+   - Proibido escrever código de produção sem teste prévio falhando.
 
 ### 3. IMPLEMENT (Fase Verde e Refatoração)
-1. **Implementação Mínima:**
-   - Escreva apenas o código de produção necessário para fazer os testes da Fase 2 passarem.
+1. **Implementação Mínima (GREEN):**
+   - Escreva apenas o código de produção necessário para fazer os testes da Fase 2 passarem, usando exclusivamente dados reais/empíricos em produção.
 2. **Integridade de Asserções:**
-   - É vedado afrouxar, comentar ou alterar asserções dos testes para forçar status verde. O código de produção deve se adaptar ao teste, e não o inverso.
+   - É vedado afrouxar, comentar ou alterar asserções dos testes para forçar status verde. O código de produção se adapta ao contrato testado.
 3. **Refatoração Limpa:**
-   - Com todos os testes verdes, refatore o código aplicando os padrões de arquitetura e qualidade definidos no `AGENTS.md` e regras do repositório.
+   - Com todos os testes verdes, refatore mantendo tipagem estática, modularidade, tratamento específico de exceções e padrões definidos em `AGENTS.md`.
+   - Em projetos Python, aplique as convenções da toolchain moderna (`uv`, `ruff` com `BLE001`/`B014`, `mypy`, docstrings Google); em arquiteturas multi-módulo ou pipelines de dados, respeite as fronteiras locais do projeto.
 
-### 4. REVIEW (Auditoria Cruzada e Análise de Diff)
-1. **Inspeção de `git diff`:**
-   - Examine a diferença exata gerada na fatia.
-2. **Checklist de Verificação:**
-   - **Contratos:** O código adere estritamente às tipagens e schemas de `docs/spec.md`?
-   - **Higiene:** Não há chaves de API, senhas, tokens, dados mockados em produção ou imports não utilizados?
-   - **Bordas e Falhas:** Exceções conhecidas recebem tratamento adequado?
-   - **Escopo:** Mudou apenas o necessário para a fatia atual?
+### 4. REVIEW (Auditoria de Diff, Segurança e Saúde Estrutural)
+1. **Portão Automatizado de Diff:**
+   - Execute `uv run python <skill_dir>/scripts/sdd_gate_cli.py diff-guard .` e inspecione `git diff`.
+2. **Checklist Obrigatório:**
+   - **Contratos e Escopo:** aderência estrita a `docs/spec.md` e alterações restritas à fatia atual.
+   - **Segurança:** ausência de segredos, credenciais, `.env`, injeção SQL/comando, falha de validação de entrada ou exposição de dados sensíveis.
+   - **Saúde Estrutural Local:** ausência de `except:`/`except Exception`, funções excessivamente longas (> 60 linhas), aninhamento profundo (> 4 níveis) ou resíduos de depuração (`breakpoint()`, `pdb`, `console.log`).
+   - **Detalhes completos:** [references/gates-and-review-checklists.md](references/gates-and-review-checklists.md).
 
 ### 5. VERIFY (Portão Determinístico)
-Execute rigorosamente os comandos de verificação configurados no `AGENTS.md` ou ambiente do projeto:
-1. **Testes e Cobertura:** Suíte completa com medição de cobertura mínima.
-2. **Linters e Formatadores:** Validação sem avisos impeditivos (ex.: `ruff check`, `flake8`, `eslint`).
-3. **Checagem Estática de Tipos:** Validador de tipos sem erros (ex.: `mypy --strict`, `tsc --noEmit`).
-- **Critério de Saída (Gate):** Se qualquer comando falhar (código de saída != 0), o avanço é bloqueado. Retorne imediatamente à Fase 3 para correção.
+Execute rigorosamente os comandos configurados em `AGENTS.md` (ou na stack do repositório) nesta ordem:
+1. **Build / Sintaxe:** compilação ou checagem de importação limpa (quando aplicável).
+2. **Checagem Estática de Tipos:** validador sem erros (ex.: `uv run mypy src tests`, `tsc --noEmit`).
+3. **Linters e Formatadores:** validação limpa (ex.: `uv run ruff check . && uv run ruff format --check .`, `eslint`).
+4. **Suíte Completa de Testes e Cobertura:** execução total com verificação do limiar configurado (referência padrão: ≥ 80% na fatia).
+5. **Portão de Diff e Higiene:** `uv run python <skill_dir>/scripts/sdd_gate_cli.py diff-guard .`.
+- **Critério de Saída (Gate):** registre todos os comandos e códigos de saída na tabela de evidência. Se qualquer portão retornar `exit code != 0`, o avanço é bloqueado e o fluxo retorna imediatamente à Fase 3 (`IMPLEMENT`).
 
-### 6. REMEMBER (Sincronização de Estado e Especificação Viva)
-1. **Atualização do Checklist:**
-   - Marque a fatia como concluída `[x]` no `docs/tasks.md`.
-2. **Manutenção da Especificação Viva:**
-   - Caso decisões técnicas ou detalhes de contrato tenham sido refinados durante a implementação, atualize `docs/spec.md` no mesmo passo.
-3. **Histórico de Decisões:**
-   - Registre decisões arquiteturais relevantes no histórico de tarefas ou changelog técnico.
+### 6. REMEMBER (Sincronização de Documentação Viva e Decisões)
+1. **Atualização do Status:**
+   - Marque a fatia como concluída `[x]` em `docs/tasks.md`.
+2. **Sincronização do Contrato:**
+   - Se a implementação refinou contratos, bordas ou comportamentos, atualize `docs/spec.md` no mesmo ciclo.
+3. **Memória Durável no Repositório:**
+   - Registre decisões arquiteturais relevantes ou remoções intencionais em `docs/decisions.md` (ou na seção `## Histórico de Decisões` de `docs/tasks.md`).
+   - Atualize apenas o papel afetado; siga [references/living-docs-and-improve.md](references/living-docs-and-improve.md).
 
-### 7. IMPROVE (Meta-Aprendizado Contínuo)
+### 7. IMPROVE (Meta-Aprendizado, Regras e Commit Atômico)
 1. **Análise de Fricção:**
-   - Avalie o ciclo concluído: houve erros reincidentes de tipagem, falhas de import, ambiguidades de convenção ou loops de depuração?
-2. **Extração de Padrões:**
-   - Sintetize a lição aprendida em uma instrução clara e concisa.
-   - Registre a nova regra preventiva em `AGENTS.md` ou nas regras do agente do projeto para blindar as próximas fatias contra o mesmo erro.
-3. **Higiene de Contexto e Commit:**
-   - Faça ou sugira o commit atômico da fatia seguindo a convenção de commits semânticos.
-   - Limpe ou renove o contexto operacional antes de iniciar o `PLAN` da próxima fatia em `docs/tasks.md`.
+   - Avalie o ciclo concluído buscando atritos concretos (erros repetidos de tipagem, importação, contrato ou retrabalho). Se não houver fricção relevante, declare explicitamente sem inventar regras.
+2. **Extração e Destilação de Padrões:**
+   - Sintetize atritos reais no formato *Contexto -> Causa raiz -> Padrão preventivo* descrito em [references/living-docs-and-improve.md](references/living-docs-and-improve.md).
+   - Promova a regra para `AGENTS.md` apenas se for recorrente/de alto impacto, verificável, aplicável ao projeto e não duplicada.
+3. **Commit Atômico e Higiene de Contexto:**
+   - Organize o commit atômico da fatia seguindo Conventional Commits (compondo com `git-commit-flow` quando disponível) e **nunca execute `git push` automaticamente** sem pedido explícito.
+   - Encerre a fatia com resumo fechado antes de iniciar o `PLAN` da próxima tarefa em `docs/tasks.md`.
 
 ---
 
-## Matriz de Integração com Práticas ECC (Everything Claude Code)
+## Regras Inegociáveis
 
-Para acelerar e elevar a precisão de cada fase, o pipeline conecta-se diretamente aos padrões consolidados do ECC:
+- **Uma fatia por ciclo:** jamais avance para o próximo item `[ ]` antes de concluir `VERIFY` e `REMEMBER` da fatia ativa.
+- **TDD sem atalhos:** nunca escreva código de produção antes do teste falhar e nunca enfraqueça asserções.
+- **Evidência real de comandos:** nunca omita falhas nem fabrique resultados de lint, tipos ou testes.
+- **Autonomia total:** esta skill funciona integralmente de forma autocontida usando apenas seus arquivos internos, Git e a toolchain padrão do projeto.
 
-| Fase SDD | Prática ECC Correspondente | Ação Prática |
+---
+
+## Matriz de Recursos Internos e Composições Opcionais
+
+| Fase SDD | Recurso Autocontido da Skill | Composição Opcional (Skills Irmãs Locais) |
 | :--- | :--- | :--- |
-| **1. PLAN** | `plan-canvas`, `search-first`, `contract-first` | Decomposição atômica antes de codificar; consulta a referências antes de reinventar código; congelamento dos contratos de entrada e saída. |
-| **2. TEST** | `tdd-workflow`, `python-testing` | Ciclo Red-Green estrito com testes automatizados e proibição de mocks em dados analíticos reais. |
-| **3. IMPLEMENT** | `backend-patterns`, `python-patterns` | Código modular, tipado estaticamente, com docstrings completas e tratamento limpo de exceções. |
-| **4. REVIEW** | `codehealth-mcp`, `security-review`, `gateguard` | Auditoria de segurança, checagem de débito técnico no diff e conferência de schemas. |
-| **5. VERIFY** | `verification-loop` | Bateria inegociável de testes, lint e tipagem antes de qualquer liberação de código. |
-| **6. REMEMBER** | `unified-memory`, `living-docs-governance` | Manutenção da especificação viva e documentação contínua de contratos técnicos. |
-| **7. IMPROVE** | `continuous-learning-v2`, `growth-log`, `rules-distill` | Destilação de atritos em novas regras do agente para evolução contínua do fluxo de trabalho. |
+| **1. PLAN** | `scripts/sdd_gate_cli.py` (`preflight`, `impact`), `references/gates-and-review-checklists.md` | `grill-me` (entrevista estruturada para destravar specs ambíguas) |
+| **2. TEST** | `references/gates-and-review-checklists.md` (critérios de TDD e isolamento) | `python-quality-audit` (validação `pytest` / `pytest-mock` em Python) |
+| **3. IMPLEMENT** | `AGENTS.md` + `docs/spec.md` do repositório alvo | `python-quality-audit`, `api-impl-modularization`, `data-project-architecture` |
+| **4. REVIEW** | `scripts/sdd_gate_cli.py` (`diff-guard`), `references/gates-and-review-checklists.md` | `python-quality-audit` (auditoria AST completa em projetos Python) |
+| **5. VERIFY** | `scripts/sdd_gate_cli.py` (`diff-guard`), tabela de evidência de exit codes | `python-quality-audit` (bateria Astral `uv`/`ruff`/`mypy`/`pytest`) |
+| **6. REMEMBER** | `references/living-docs-and-improve.md` (governança de docs vivos e decisões) | — |
+| **7. IMPROVE** | `references/living-docs-and-improve.md` (padrões transferíveis e destilação) | `git-commit-flow` (higiene de stage e Conventional Commits pt-BR) |
+
+---
+
+## Formato de Saída
+
+Ao concluir cada fatia vertical, entregue um resumo objetivo contendo:
+
+```markdown
+### Fatia Concluída
+- **Tarefa (`docs/tasks.md`):** <título exato da fatia marcada como [x]>
+- **Arquivos criados/alterados:** <lista objetiva>
+
+### Evidências de Verificação (Fase 5)
+| Portão | Comando Executado | Exit Code | Evidência Objetiva |
+| :--- | :--- | :---: | :--- |
+| Tipos | `<comando ou N/A>` | `0` | `<resultado real>` |
+| Lint / Format | `<comando ou N/A>` | `0` | `<resultado real>` |
+| Testes / Cobertura | `<comando>` | `0` | `<passed/failed e cobertura %>` |
+| Diff Guard | `uv run python <skill_dir>/scripts/sdd_gate_cli.py diff-guard .` | `0` | `<contagem de achados>` |
+
+### Documentação Viva e Melhoria Contínua (Fases 6 e 7)
+- **Especificação / Decisões:** <atualizações em docs/spec.md e docs/decisions.md ou "Sem alterações de contrato">
+- **Regra destilada (`AGENTS.md`):** <nova regra preventiva ou "Nenhum atrito recorrente identificado">
+- **Próxima fatia (`docs/tasks.md`):** <próximo item [ ] ou "Todas as tarefas concluídas">
+```
