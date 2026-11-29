@@ -51,10 +51,10 @@ Para cada alegação substancial examinada, deve ser mantido um registro padroni
 
 ```json
 {
-  "source_id": "S01",
+  "id": "S01",
   "name": "IBGE - Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD)",
   "url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/...",
-  "tier": "Tier 2",
+  "tier": "Tier 2: Dados Oficiais e Estatísticas Governamentais",
   "accessed_date": "2026-10-31",
   "independence": "Independent (Fonte Primária Oficial)",
   "contribution": "Apresenta a taxa de desocupação do 3º trimestre, refutando o valor citado.",
@@ -68,15 +68,19 @@ Para cada alegação substancial examinada, deve ser mantido um registro padroni
 
 ## 5. Fórmula Ponderada de Pontuação de Credibilidade
 
-A confiabilidade global de uma alegação verificada é calculada pela combinação linear ponderada de quatro vetores normalizados (entre 0.00 e 1.00):
+A CLI distingue duas métricas complementares:
 
-$$\text{Total Score} = (S \times 0.40) + (M \times 0.30) + (R \times 0.15) + (C \times 0.15)$$
+1. **Qualidade das Fontes da Auditoria (`evidence_quality_score`):** mede a robustez do dossiê de fontes consultadas (Tiers, metodologia `M`, atualidade `R` e corroboração independente `C`):
+
+$$\text{Evidence Quality} = (S \times 0.40) + (M \times 0.30) + (R \times 0.15) + (C \times 0.15)$$
 
 Onde:
 - **$S$ (Source Credibility - 40%):** Peso intrínseco do nível da fonte na hierarquia (Tiers 1 a 8).
-- **$M$ (Methodology & Rigor - 30%):** Clareza amostral, transparência de premissas, reprodutibilidade e presença de revisão por pares.
-- **$R$ (Recency & Temporal Alignment - 15%):** Adequação cronológica da evidência em relação ao momento da alegação auditada.
-- **$C$ (Cross-Corroboration & Independence - 15%):** Confirmação convergente por múltiplas entidades desvinculadas entre si.
+- **$M$ (Methodology & Rigor - 30%):** Clareza amostral, transparência de premissas, reprodutibilidade e presença de revisão por pares (`methodology_score` no payload).
+- **$R$ (Recency & Temporal Alignment - 15%):** Adequação cronológica da evidência em relação ao momento da alegação auditada (`recency_score` no payload).
+- **$C$ (Cross-Corroboration & Independence - 15%):** Confirmação convergente por múltiplas entidades desvinculadas entre si (fontes marcadas como dependentes/derivadas não inflam a corroboração).
+
+2. **Credibilidade Factual do Conteúdo (`credibility_score`):** quando o relatório possui alegações verificáveis (`TRUE`, `PARTIALLY_TRUE`, `FALSE`), escala `evidence_quality_score` pela proporção de veracidade factual observada (penalizando deal breakers e falsidades `S1`). Assim, um texto refutado por fontes de alta autoridade apresenta alta qualidade de auditoria e baixa credibilidade factual do conteúdo.
 
 ### Calibração do Nível de Confiança
 - **Alta Confiança (HIGH: 0.85 – 1.00):** Fontes primárias de Tier 1 a 4 convergentes, consenso científico ou estatísticas oficiais consolidadas.
