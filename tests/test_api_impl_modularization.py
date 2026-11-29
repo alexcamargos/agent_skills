@@ -1,6 +1,7 @@
 """Testes unitarios, de conformidade e seguranca para api-impl-modularization."""
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 from types import ModuleType
@@ -236,3 +237,49 @@ def test_generate_enforcer_config_supports_all_tools(
 
     with pytest.raises(ValueError):
         cli.generate_enforcer_config("ferramenta-inexistente", "acme_billing")
+
+
+def test_cli_importing_impl_without_bootstrap_triggers_mod_004(tmp_path: Path) -> None:
+    """Garante que cli.py importando impl/ sem bootstrap.py dispara MOD-004."""
+    cli = _load_cli_module()
+    repo = tmp_path / "cli-coupled"
+    pkg = repo / "src" / "orders"
+    (pkg / "api").mkdir(parents=True)
+    (pkg / "impl").mkdir(parents=True)
+    (repo / "tach.toml").write_text('source_roots = ["src"]\n', encoding="utf-8")
+
+    (pkg / "__init__.py").write_text("", encoding="utf-8")
+    (pkg / "api" / "__init__.py").write_text("", encoding="utf-8")
+    (pkg / "api" / "repo.py").write_text("class Repo: ...\n", encoding="utf-8")
+    (pkg / "impl" / "__init__.py").write_text("", encoding="utf-8")
+    (pkg / "impl" / "sqlite_repo.py").write_text(
+        "class SqliteRepo: ...\n", encoding="utf-8"
+    )
+    (pkg / "cli.py").write_text(
+        "from orders.impl.sqlite_repo import SqliteRepo\n", encoding="utf-8"
+    )
+
+    default_report = cli.audit_boundaries(repo)
+    assert default_report.approved is False
+    rule_ids = {f.rule_id for f in default_report.findings}
+    assert "MOD-004" in rule_ids
+    assert "MOD-006" in rule_ids
+
+    explicit_report = cli.audit_boundaries(repo, composition_roots=["cli"])
+    assert explicit_report.approved is True
+    assert explicit_report.error_count == 0
+
+
+def test_dependency_cruiser_regex_allows_bootstrap_entry_files() -> None:
+    """Valida que pathNot em dependency-cruiser nao bloqueia src/bootstrap.ts."""
+    cli = _load_cli_module()
+    cfg = cli.generate_enforcer_config("dependency-cruiser", "acme")
+    match = re.search(r'pathNot:\s*"([^"]+)"', cfg.split("only-composition-root")[1])
+    assert match is not None
+    # Em JS, \\. dentro de string literal representa \. na regex final
+    pattern = re.compile(match.group(1).replace("\\\\", "\\"))
+    assert pattern.search("src/bootstrap.ts") is not None
+    assert pattern.search("src/main.ts") is not None
+    assert pattern.search("src/index.ts") is not None
+    assert pattern.search("src/impl/db.ts") is not None
+    assert pattern.search("src/handlers/order.ts") is None
