@@ -26,7 +26,7 @@ dependencies = [
     "python-dotenv>=1.0.1",
 ]
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "pytest>=8.3.0",
     "pytest-mock>=3.14.0",
