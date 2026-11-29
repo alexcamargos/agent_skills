@@ -117,6 +117,11 @@ def generate_markdown_report(report: AnalyticalReport) -> str:
         )
         rationale_text = winning_hyp.rationale or winning_hyp.description
         lines.append(f">\n> {rationale_text}")
+    elif report.hypotheses:
+        lines.append(
+            "> *Nenhuma hipótese prevalecente: todas as hipóteses avaliadas "
+            "foram refutadas ou possuem dados insuficientes.*"
+        )
     else:
         lines.append("> *Nenhuma hipótese formal cadastrada para a decisão.*")
     lines.append("")
@@ -146,6 +151,20 @@ def generate_markdown_report(report: AnalyticalReport) -> str:
                 f"| `{hyp.id}` | **{hyp.title}** | {status_badge} | "
                 f"{hyp.consistencies_count} | {hyp.inconsistencies_count} | "
                 f"{hyp.rationale} |"
+            )
+        lines.append("")
+
+    if report.evidence_ledger:
+        lines.append("### Ledger de Evidências (ACH)")
+        lines.append(
+            "| ID | Fonte | Evidência | Valor Observado | Poder Diagnóstico |"
+        )
+        lines.append("| :---: | :--- | :--- | :---: | :---: |")
+        for ev in report.evidence_ledger:
+            obs_str = str(ev.observed_value) if ev.observed_value is not None else "-"
+            lines.append(
+                f"| `{ev.id}` | {ev.source} | {ev.description} | "
+                f"{obs_str} | `{ev.diagnosticity.value}` |"
             )
         lines.append("")
 

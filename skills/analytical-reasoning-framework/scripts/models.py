@@ -3,7 +3,7 @@
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class CausalRung(str, Enum):
@@ -114,6 +114,17 @@ class HypothesisEvaluation(BaseModel):
     consistencies_count: int = Field(default=0, ge=0)
     evidence_relations: dict[str, EvidenceRelation] = Field(default_factory=dict)
     rationale: str = ""
+
+    @model_validator(mode="after")
+    def _sync_evidence_scores(self) -> "HypothesisEvaluation":
+        """Recalcula automaticamente contadores ACH quando ha relacoes de evidencia.
+
+        Returns:
+            Instancia atualizada de HypothesisEvaluation.
+        """
+        if self.evidence_relations:
+            self.calculate_scores()
+        return self
 
     def calculate_scores(self) -> None:
         """Recalcula contadores de consistência e inconsistência da hipótese."""
@@ -284,7 +295,7 @@ class AnalyticalReport(BaseModel):
             h for h in self.hypotheses if h.status == HypothesisStatus.PLAUSIBLE
         ]
         if not plausible:
-            return self.hypotheses[0]
+            return None
 
         # 3. Retorna a que possui menor número de inconsistências
         return min(
