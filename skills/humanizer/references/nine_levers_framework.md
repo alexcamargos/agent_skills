@@ -54,7 +54,7 @@ Baseado na literatura contemporânea de detecção de IA, linguística computaci
 ## 6. Calibração de Tom e Registro Natural (Voice & Register Calibration)
 - **Fundamento Teórico:** O tom padrão de IA é um "assistente corporativo polido, entusiasta e solícito".
 - **Mecanismo:**
-  - Adotar o registro adequado ao veículo e ao público: ensaio crítico, memorando técnico, documentação de engenharia ou artigo de opinião.
+  - Adotar o registro adequado ao veículo e ao público: ensaio crítico, memorando executivo, post técnico de blog ou artigo de opinião (para documentação técnica operacional controlada, encaminhe a `asd-ste100-ptbr`; para textos acadêmicos/TCC, encaminhe a `scientific-writing`).
   - Eliminar o tom bajulador ou excessivamente diplomático.
   - Incorporar firmeza, pragmatismo e perspectiva de primeira pessoa (quando condizente com o estilo original).
 
