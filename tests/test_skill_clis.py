@@ -70,6 +70,24 @@ def test_scientific_writing_cli_scan_json_and_errors(tmp_path: Path) -> None:
     assert missing.returncode == 2
     assert "Erro ao ler entrada" in missing.stderr
 
+    text_ok = _run_script(
+        "skills/scientific-writing/scripts/diagnostic_scanner.py",
+        str(clean_file),
+        "--section",
+        "metodologia",
+    )
+    assert text_ok.returncode == 0
+    assert "Densidade: 0.00 apontamentos / 100 palavras" in text_ok.stdout
+
+    text_bad = _run_script(
+        "skills/scientific-writing/scripts/diagnostic_scanner.py",
+        "-",
+        stdin_text="Este metodo e um divisor de águas que pesa 10 kgs.",
+    )
+    assert text_bad.returncode == 1
+    assert "Densidade:" in text_bad.stdout
+    assert "SCI-010" in text_bad.stdout
+
 
 def test_fact_check_cli_schema_render_and_validation(tmp_path: Path) -> None:
     """Valida --schema, renderizacao Markdown e erro de schema no fact-check."""
@@ -271,6 +289,25 @@ def test_youtube_study_cli_subcommands(tmp_path: Path) -> None:
     rendered = json.loads(render_res.stdout)
     assert Path(rendered["study_guide"]).is_file()
     assert Path(rendered["study_manifest"]).is_file()
+
+    custom_session = {
+        **session,
+        "topic": "Bancos de Dados Distribuidos",
+        "destination_dir": "bd-distribuidos",
+    }
+    custom_res = _run_script(
+        "skills/youtube-study/scripts/study_cli.py",
+        "render",
+        "-",
+        "--base-dir",
+        str(tmp_path),
+        stdin_text=json.dumps(custom_session),
+    )
+    assert custom_res.returncode == 0
+    custom_rendered = json.loads(custom_res.stdout)
+    assert Path(custom_rendered["study_guide"]).parent == (
+        tmp_path / "bd-distribuidos"
+    ).resolve()
 
 
 def test_data_project_architecture_cli_subcommands(tmp_path: Path) -> None:
