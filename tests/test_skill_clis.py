@@ -271,3 +271,148 @@ def test_youtube_study_cli_subcommands(tmp_path: Path) -> None:
     rendered = json.loads(render_res.stdout)
     assert Path(rendered["study_guide"]).is_file()
     assert Path(rendered["study_manifest"]).is_file()
+
+
+def test_data_project_architecture_cli_subcommands(tmp_path: Path) -> None:
+    """Valida subcomandos scaffold, audit e manifest do data_arch_cli."""
+    project_dir = tmp_path / "vendas-medallion"
+    scaffold_res = _run_script(
+        "skills/data-project-architecture/scripts/data_arch_cli.py",
+        "scaffold",
+        "--name",
+        "vendas-medallion",
+        "--output",
+        str(project_dir),
+        "--json",
+    )
+    assert scaffold_res.returncode == 0
+    scaffold_payload = json.loads(scaffold_res.stdout)
+    assert scaffold_payload["file_count"] >= 20
+    assert (project_dir / "src" / "vendas_medallion" / "config.py").is_file()
+
+    audit_ok = _run_script(
+        "skills/data-project-architecture/scripts/data_arch_cli.py",
+        "audit",
+        str(project_dir),
+        "--json",
+    )
+    assert audit_ok.returncode == 0
+    audit_payload = json.loads(audit_ok.stdout)
+    assert audit_payload["approved"] is True
+    assert audit_payload["error_count"] == 0
+
+    raw_file = project_dir / "data" / "raw" / "erp" / "2026" / "vendas_2026_1t.csv"
+    raw_file.parent.mkdir(parents=True, exist_ok=True)
+    raw_file.write_text("id,valor\n1,100.0\n", encoding="utf-8")
+    manifest_file = project_dir / "data" / "raw" / "manifest.sha256.json"
+
+    create_res = _run_script(
+        "skills/data-project-architecture/scripts/data_arch_cli.py",
+        "manifest",
+        "create",
+        str(project_dir / "data" / "raw"),
+        "--output",
+        str(manifest_file),
+        "--json",
+    )
+    assert create_res.returncode == 0
+    assert json.loads(create_res.stdout)["file_count"] == 1
+
+    verify_ok = _run_script(
+        "skills/data-project-architecture/scripts/data_arch_cli.py",
+        "manifest",
+        "verify",
+        str(project_dir / "data" / "raw"),
+        "--manifest",
+        str(manifest_file),
+        "--json",
+    )
+    assert verify_ok.returncode == 0
+    assert json.loads(verify_ok.stdout)["ok"] is True
+
+    raw_file.write_text("id,valor\n1,999.0\n", encoding="utf-8")
+    verify_fail = _run_script(
+        "skills/data-project-architecture/scripts/data_arch_cli.py",
+        "manifest",
+        "verify",
+        str(project_dir / "data" / "raw"),
+        "--manifest",
+        str(manifest_file),
+        "--json",
+    )
+    assert verify_fail.returncode == 1
+    assert json.loads(verify_fail.stdout)["modified"] == ["erp/2026/vendas_2026_1t.csv"]
+
+    missing_dir = _run_script(
+        "skills/data-project-architecture/scripts/data_arch_cli.py",
+        "audit",
+        str(tmp_path / "inexistente"),
+    )
+    assert missing_dir.returncode == 2
+    assert "Erro:" in missing_dir.stderr
+
+
+def test_api_impl_modularization_cli_subcommands(tmp_path: Path) -> None:
+    """Valida subcomandos scaffold, audit e config do boundary_cli."""
+    project_dir = tmp_path / "payments-service"
+    scaffold_res = _run_script(
+        "skills/api-impl-modularization/scripts/boundary_cli.py",
+        "scaffold",
+        "--name",
+        "payments-service",
+        "--output",
+        str(project_dir),
+        "--enforcer",
+        "import-linter",
+        "--json",
+    )
+    assert scaffold_res.returncode == 0
+    scaffold_payload = json.loads(scaffold_res.stdout)
+    assert scaffold_payload["file_count"] >= 12
+    assert (project_dir / "src" / "payments_service" / "bootstrap.py").is_file()
+
+    audit_ok = _run_script(
+        "skills/api-impl-modularization/scripts/boundary_cli.py",
+        "audit",
+        str(project_dir),
+        "--json",
+    )
+    assert audit_ok.returncode == 0
+    ok_payload = json.loads(audit_ok.stdout)
+    assert ok_payload["approved"] is True
+    assert ok_payload["error_count"] == 0
+
+    bad_impl = project_dir / "src" / "payments_service" / "impl" / "workflow_service.py"
+    bad_impl.write_text(
+        "from payments_service.impl.memory_repository import InMemoryRepository\n",
+        encoding="utf-8",
+    )
+    audit_fail = _run_script(
+        "skills/api-impl-modularization/scripts/boundary_cli.py",
+        "audit",
+        str(project_dir),
+        "--json",
+    )
+    assert audit_fail.returncode == 1
+    fail_payload = json.loads(audit_fail.stdout)
+    assert fail_payload["approved"] is False
+    assert any(item["rule_id"] == "MOD-003" for item in fail_payload["findings"])
+
+    cfg_res = _run_script(
+        "skills/api-impl-modularization/scripts/boundary_cli.py",
+        "config",
+        "--tool",
+        "tach",
+        "--package",
+        "payments_service",
+    )
+    assert cfg_res.returncode == 0
+    assert 'path = "payments_service.bootstrap"' in cfg_res.stdout
+
+    missing = _run_script(
+        "skills/api-impl-modularization/scripts/boundary_cli.py",
+        "audit",
+        str(tmp_path / "nao-existe"),
+    )
+    assert missing.returncode == 2
+    assert "Erro:" in missing.stderr
