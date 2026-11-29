@@ -28,7 +28,12 @@ Esta implementação consolida e sintetiza as melhores práticas de referências
    - Não adicione introduções (*"Aqui está o texto revisado..."*) ou encerramentos corteses (*"Espero que tenha gostado!"*).
    - Entregue diretamente a versão humanizada e, quando solicitado, o relatório conciso de intervenções.
 3. **Respeito ao Domínio e Contexto:**
-   - Adapte o vocabulário e a densidade técnica ao público-alvo pretendido (artigo científico, post para blog, documentação de engenharia ou e-mail profissional).
+   - Adapte o vocabulário e a densidade ao público-alvo pretendido (post de blog, ensaio, newsletter ou e-mail profissional).
+
+## Escopo e Fronteira com Outras Skills
+
+- **Textos acadêmicos, TCCs, dissertações e artigos científicos:** não aplique `humanizer`; encaminhe para `scientific-writing`, onde rigor terminológico, cautela epistêmica e norma culta acadêmica prevalecem.
+- **Documentação técnica operacional, manuais, procedimentos e respostas diretas sob escrita controlada:** não aplique `humanizer`; encaminhe para `asd-ste100-ptbr`, onde frases curtas (`<= 22/28` palavras), voz ativa e repetição terminológica controlada prevalecem.
 
 ---
 
@@ -84,23 +89,23 @@ Aplique ativamente os nove princípios para reestruturar a cadência e o estilo:
 
 ## Exemplos Práticos de Transformação
 
-### Exemplo 1: Texto Corporativo / Produto
+### Exemplo 1: Texto Corporativo / Produto (Inglês)
 
 > **Antes (Gerado por IA):**  
 > *"In today's fast-paced digital landscape, data security serves as a pivotal cornerstone for modern enterprises. It's not just about protecting information; it's about fostering trust, driving resilience, and empowering sustainable growth. By deploying robust encryption protocols, organizations can effectively navigate complex threats, thereby ensuring seamless compliance and peace of mind."*
 
-> **Depois (Humanizado):**  
-> *"Modern security is straightforward: protect your data or lose your customers. Encryption stops breaches before they become regulatory fines, and reliable backups keep the business running when a server fails. You don't need buzzwords to see that downtime costs money."*
+> **Depois (Humanizado — preservação factual estrita):**  
+> *"Modern companies depend on data security. Protecting information builds trust, strengthens resilience, and supports steady growth. Solid encryption helps organizations handle complex threats and stay compliant."*
 
 ---
 
-### Exemplo 2: Resumo Analítico / Relatório de Dados
+### Exemplo 2: Resumo Analítico / Relatório de Dados (Português)
 
 > **Antes (Gerado por IA):**  
-> *"Furthermore, it is important to note that customer churn rates exhibited a marked increase of 14% during Q3. This trend serves as a clear indication of potential friction points within the onboarding funnel, underscoring the urgent need for cross-functional collaboration to optimize user retention."*
+> *"Além disso, é importante notar que a taxa de cancelamento de clientes apresentou um aumento acentuado de 14% durante o 3º trimestre. Essa tendência serve como uma indicação clara de potenciais pontos de atrito no funil de onboarding, ressaltando a necessidade urgente de colaboração multifuncional para otimizar a retenção de usuários."*
 
-> **Depois (Humanizado):**  
-> *"Customer churn climbed 14% in Q3. The drop-off concentrates in the second week after signup, pointing to friction in the onboarding flow rather than product pricing. Engineering and customer support need to prioritize that drop-off before next month's cohort begins."*
+> **Depois (Humanizado — preservação factual estrita):**  
+> *"A taxa de cancelamento de clientes subiu 14% no 3º trimestre. O aumento aponta para possíveis atritos no funil de onboarding e pede trabalho conjunto entre as equipes para melhorar a retenção."*
 
 ---
 
