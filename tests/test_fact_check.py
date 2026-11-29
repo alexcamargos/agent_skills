@@ -230,3 +230,65 @@ def test_fact_check_report_generation() -> None:
     assert data["title"] == "Checagem Econômica"
     assert len(data["claims"]) == 1
     assert data["claims"][0]["status"] == "FALSE"
+
+
+def test_fact_check_distinguishes_false_content_from_source_quality() -> None:
+    """Garante score baixo para texto falso refutado por fontes de alta autoridade."""
+    models, rep_gen = _load_fact_check_scripts()
+
+    sources = [
+        models.EvidenceSource(
+            id="S01",
+            name="IBGE",
+            tier=models.SourceTier.TIER_2,
+            independence="Independent",
+            accessed_date="2026-11-29",
+            contribution="Serie oficial contradiz alegacao.",
+        ),
+        models.EvidenceSource(
+            id="S02",
+            name="Portal Derivado",
+            tier=models.SourceTier.TIER_6,
+            independence="Derivada (reproducao da nota)",
+            accessed_date="2026-11-29",
+            contribution="Reproduz a mesma nota do IBGE.",
+        ),
+    ]
+    false_claim = models.FactCheckClaim(
+        id="C01",
+        quote="O PIB caiu 20% em 2025.",
+        status=models.VerificationStatus.FALSE,
+        confidence=models.ConfidenceLevel.HIGH,
+        severity=models.SeverityLevel.S1_BLATANT_FALSEHOOD,
+        is_deal_breaker=True,
+        source_ids=["S01"],
+        explanation="O dado oficial do IBGE aponta crescimento positivo.",
+    )
+    report = models.FactCheckReport(
+        title="Texto Falso",
+        analysis_date="2026-11-29",
+        methodology_score=0.95,
+        recency_score=0.95,
+        claims=[false_claim],
+        sources=sources,
+    )
+
+    summary = report.to_summary_dict()
+    assert summary["evidence_quality_score"] >= 0.75
+    assert summary["credibility_score"] == 0.0
+
+    # Verifica que methodology_score e recency_score do modelo afetam o calculo
+    low_method_report = report.model_copy(
+        update={"claims": [], "methodology_score": 0.20, "recency_score": 0.20}
+    )
+    high_method_report = report.model_copy(
+        update={"claims": [], "methodology_score": 0.95, "recency_score": 0.95}
+    )
+    assert (
+        low_method_report.calculate_evidence_quality_score()
+        < high_method_report.calculate_evidence_quality_score()
+    )
+
+    md_output = rep_gen.generate_markdown_report(report)
+    assert "Pontuação de Credibilidade Factual do Conteúdo" in md_output
+    assert "Qualidade das Fontes da Auditoria" in md_output
