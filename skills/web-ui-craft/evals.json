@@ -1,0 +1,82 @@
+{
+  "skill": "web-ui-craft",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Crie um currículo web responsivo em HTML e CSS com direção visual editorial sóbria, sem cara de template genérico de IA, e com exportação limpa para PDF em A4.",
+      "files": [],
+      "expected_behavior": [
+        "Classifica a interface no modo Experience antes de gerar código",
+        "Define direção visual, par tipográfico, paleta semântica e tokens CSS em :root rejeitando estética genérica de IA",
+        "Aplica microdetalhes de hierarquia tipográfica, espaçamento consistente e alinhamento óptico",
+        "Inclui regras @page e @media print com break-inside: avoid, break-after: avoid e contraste adequado para impressão em PDF"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Projete a tela principal de um dashboard operacional de monitoramento de pedidos com alta escaneabilidade, tabelas numéricas alinhadas, tokens CSS e estados completos de interação.",
+      "files": [],
+      "expected_behavior": [
+        "Classifica a interface no modo Operate e calibra densidade e hierarquia de ações primária/secundária",
+        "Especifica tokens CSS (:root) e aplica font-variant-numeric: tabular-nums em métricas e colunas numéricas",
+        "Define matriz completa de estados interativos (hover, focus-visible, active, disabled, loading, empty, error) e respeito a prefers-reduced-motion"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Audite a UI/UX da nossa documentação técnica lendo os arquivos src/styles/tokens.css, src/styles/docs.css e src/layouts/DocLayout.astro, priorizando problemas reais de legibilidade, contraste, raio concêntrico e responsividade.",
+      "files": [
+        "src/styles/tokens.css",
+        "src/styles/docs.css",
+        "src/layouts/DocLayout.astro"
+      ],
+      "expected_behavior": [
+        "Inspeciona diretamente os arquivos reais listados sem inventar seletores inexistentes",
+        "Classifica a interface no modo Read e avalia medida de linha (60ch-72ch), contraste, espaçamento, raios concêntricos e responsividade",
+        "Entrega relatório priorizado nas faixas Crítico, Alto e Médio com evidência por arquivo/linha/seletor e correção concreta pronta para aplicar"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Faça uma revisão de acabamento visual no meu portfólio em index.html e styles.css porque os cards aninhados parecem desalinhados, o mobile gera scroll horizontal e a impressão em PDF corta projetos no meio.",
+      "files": [
+        "index.html",
+        "styles.css"
+      ],
+      "expected_behavior": [
+        "Inspeciona index.html e styles.css reais e classifica o projeto no modo Experience",
+        "Reporta overflow horizontal no mobile e quebra de impressão em PDF com severidade adequada e patch concreto de CSS",
+        "Corrige raios concêntricos (raio_externo = raio_interno + padding) e alinhamento óptico sem duplicar auditoria básica de atributos ARIA"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Faça uma auditoria estrita de conformidade HTML e atributos ARIA neste formulário de cadastro: verifique associação label/for, aria-describedby, aria-live e ordem de landmarks sem alterar o design visual.",
+      "files": [
+        "src/components/SignupForm.tsx"
+      ],
+      "expected_behavior": [
+        "Não aciona web-ui-craft para auditoria exclusivamente normativa de HTML/ARIA sem escopo visual",
+        "Mantém a fronteira de responsabilidade encaminhando para web-design-guidelines"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Refatore a API REST em FastAPI para separar a camada de contratos de repositório das implementações PostgreSQL usando Composition Root.",
+      "files": [
+        "src/billing/repository.py"
+      ],
+      "expected_behavior": [
+        "Não aciona web-ui-craft por se tratar de arquitetura backend sem camada de interface web",
+        "Encaminha para a skill arquitetural apropriada (api-impl-modularization)"
+      ]
+    }
+  ]
+}
