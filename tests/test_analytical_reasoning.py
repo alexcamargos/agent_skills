@@ -243,3 +243,49 @@ def test_bias_audit_and_report_rendering() -> None:
     parsed = json.loads(json_str)
     assert parsed["title"] == "Diagnóstico de Engajamento 3T"
     assert parsed["framing"]["situation"] == framing.situation
+
+
+def test_ach_auto_scores_refuted_fallback_and_evidence_ledger() -> None:
+    """Garante calculo automatico ACH, retorno None sem vencedora e ledger no MD."""
+    models, rep_gen = _load_analytical_scripts()
+
+    payload = {
+        "title": "Queda de Margem",
+        "analysis_date": "2026-11-29",
+        "framing": {
+            "situation": "Margem liquida caiu 4 p.p. no trimestre.",
+            "complication": "Volume de vendas permaneceu constante.",
+            "core_question": "Qual causa explica a queda?",
+            "governing_answer": "Nenhuma hipotese inicial sobreviveu as evidencias.",
+        },
+        "evidence_ledger": [
+            {
+                "id": "E01",
+                "description": "Logs do gateway com 99.99% de disponibilidade.",
+                "source": "Datadog APM",
+                "observed_value": "99.99%",
+                "diagnosticity": "HIGH",
+            }
+        ],
+        "hypotheses": [
+            {
+                "id": "H01",
+                "title": "Falha no gateway",
+                "description": "Queda causada por indisponibilidade no checkout.",
+                "status": "REFUTED",
+                "evidence_relations": {"E01": "I"},
+                "rationale": "Refutada pelo SLA de 99.99%.",
+            }
+        ],
+    }
+
+    report = models.AnalyticalReport.model_validate(payload)
+    assert report.hypotheses[0].inconsistencies_count == 1
+    assert report.hypotheses[0].consistencies_count == 0
+    assert report.get_winning_hypothesis() is None
+
+    md_output = rep_gen.generate_markdown_report(report)
+    assert "Hipótese Prevalecente" not in md_output
+    assert "Nenhuma hipótese prevalecente" in md_output
+    assert "### Ledger de Evidências (ACH)" in md_output
+    assert "Datadog APM" in md_output
