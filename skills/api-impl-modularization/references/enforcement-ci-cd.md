@@ -196,7 +196,7 @@ module.exports = {
     {
       name: "only-composition-root-imports-impl",
       severity: "error",
-      from: { pathNot: "^src/(bootstrap|main|index|impl)/" },
+      from: { pathNot: "^src/((bootstrap|main|index)(\\.|/)|impl/)" },
       to: { path: "^src/impl/" },
     },
   ],
