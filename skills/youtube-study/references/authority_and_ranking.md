@@ -19,9 +19,9 @@ evidencia verificavel registrada no manifesto.
 
 | Nivel | Peso base | Quem se enquadra | Evidencia minima de verificacao |
 | :--- | :---: | :--- | :--- |
-| **Tier 1 (Institucional e Oficial)** | `1.00` | Universidades e institutos publicos/privados (ex.: UNIVESP, USP, UNICAMP, IMPA, MIT OpenCourseWare, Stanford Online, Harvard CS50, YaleCourses), sociedades cientificas e canais oficiais de mantenedores de tecnologias (ex.: Python, PyTorch, PostgreSQL). | Pagina institucional `.edu`/`.br`/`.org`, repositorio oficial ou site da mantenedora apontando para o canal, ou `channel_id` reconhecidamente vinculado a instituicao. |
-| **Tier 2 (Docentes e Pesquisadores)** | `0.88` | Professores universitarios, pesquisadores e pos-graduandos com atuacao docente comprovavel publicando aulas completas de disciplinas. | Curriculo Lattes, ORCID, Google Scholar, pagina departamental ou site pessoal do docente confirmando vinculo e identidade do canal. |
-| **Tier 3 (Educadores Independentes Renomados)** | `0.75` | Educadores independentes com historico consolidado de rigor tecnico/didatico e aulas completas (ex.: 3Blue1Brown, StatQuest, Andrej Karpathy, Professor Aquino, Equaciona, Curso em Video, Fabio Akita). | Historico consistente de aulas aprofundadas, referencias tecnicas citadas, ausencia de clickbait sensacionalista e identificacao clara como fonte independente. |
+| **`Tier 1: Institucional e Academico`** (alias: `Tier 1`) | `1.00` | Universidades e institutos publicos/privados (ex.: UNIVESP, USP, UNICAMP, IMPA, MIT OpenCourseWare, Stanford Online, Harvard CS50, YaleCourses), sociedades cientificas e canais oficiais de mantenedores de tecnologias (ex.: Python, PyTorch, PostgreSQL). | Pagina institucional `.edu`/`.br`/`.org`, repositorio oficial ou site da mantenedora apontando para o canal, ou `channel_id` reconhecidamente vinculado a instituicao. |
+| **`Tier 2: Docentes e Pesquisadores Verificaveis`** (alias: `Tier 2`) | `0.88` | Professores universitarios, pesquisadores e pos-graduandos com atuacao docente comprovavel publicando aulas completas de disciplinas. | Curriculo Lattes, ORCID, Google Scholar, pagina departamental ou site pessoal do docente confirmando vinculo e identidade do canal. |
+| **`Tier 3: Educadores Independentes Renomados`** (alias: `Tier 3`) | `0.75` | Educadores independentes com historico consolidado de rigor tecnico/didatico e aulas completas (ex.: 3Blue1Brown, StatQuest, Andrej Karpathy, Professor Aquino, Equaciona, Curso em Video, Fabio Akita). | Historico consistente de aulas aprofundadas, referencias tecnicas citadas, ausencia de clickbait sensacionalista e identificacao clara como fonte independente. |
 
 ### Fontes desqualificadas (nao entram no ranking)
 
@@ -112,11 +112,11 @@ Score = (Autoridade * 0.30)
 
 ## 5. Papeis de estudo sugeridos
 
-Atribua a cada video aprovado o papel que melhor orienta a ordem de estudo:
+Atribua a cada video aprovado o papel canonico que melhor orienta a ordem de estudo (aliases `snake_case` entre parenteses tambem sao aceitos pela CLI):
 
-- `base_conceitual`: melhor ponto de partida para construir definicoes e fundamentos.
-- `curso_completo`: aula integrante de uma disciplina estruturada em playlist.
-- `intuicao_visual`: foco em compreensao geometrica, visual ou analogias precisas.
-- `demonstracao_formal`: rigor matematico, provas ou deducoes passo a passo.
-- `aplicacao_pratica`: implementacao, resolucao de exercicios ou estudo de caso real.
-- `revisao_rapida`: consolidacao objetiva para quem ja viu a base.
+- `"Base conceitual"` (`base_conceitual`): melhor ponto de partida para construir definicoes e fundamentos.
+- `"Curso completo"` (`curso_completo`): aula integrante de uma disciplina estruturada em playlist.
+- `"Intuicao visual"` (`intuicao_visual`): foco em compreensao geometrica, visual ou analogias precisas.
+- `"Demonstracao formal"` (`demonstracao_formal`): rigor matematico, provas ou deducoes passo a passo.
+- `"Aplicacao pratica"` (`aplicacao_pratica`): implementacao, resolucao de exercicios ou estudo de caso real.
+- `"Revisao rapida"` (`revisao_rapida`): consolidacao objetiva para quem ja viu a base.

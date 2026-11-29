@@ -126,9 +126,10 @@ uv run <skill_dir>/scripts/study_cli.py rank candidatos.json
 - Se menos de 5 candidatos atingirem os criterios minimos de qualidade e
   profundidade, entregue apenas os aprovados e informe a lacuna. Nunca preencha
   posicoes com material fraco para fechar cota.
-- Atribua a cada item um papel claro de estudo (por exemplo: `base_conceitual`,
-  `intuicao_visual`, `demonstracao_formal`, `aplicacao_pratica` ou
-  `curso_completo`).
+- Atribua a cada item um papel claro de estudo conforme o schema (`"Base conceitual"`,
+  `"Intuicao visual"`, `"Demonstracao formal"`, `"Aplicacao pratica"`,
+  `"Curso completo"` ou `"Revisao rapida"`; a CLI tambem aceita os aliases
+  `snake_case` equivalentes, ex.: `base_conceitual`).
 
 Para cada video ranqueado, entregue:
 
