@@ -4,6 +4,14 @@ Este documento define como classificar a credibilidade de canais educacionais no
 YouTube, quais sinais desqualificam um video e como calcular o ranking final de
 ate 5 aulas.
 
+## Sumário
+
+- [1. Hierarquia de autoridade (3 niveis aceitos)](#1-hierarquia-de-autoridade-3-niveis-aceitos)
+- [2. Politica de idioma (PT-BR prioritario + referencias em EN)](#2-politica-de-idioma-pt-br-prioritario--referencias-em-en)
+- [3. Formula de pontuacao deterministica](#3-formula-de-pontuacao-deterministica)
+- [4. Criterios de corte e desempate](#4-criterios-de-corte-e-desempate)
+- [5. Papeis de estudo sugeridos](#5-papeis-de-estudo-sugeridos)
+
 ## 1. Hierarquia de autoridade (3 niveis aceitos)
 
 Todo candidato aprovado precisa se enquadrar em um dos tres niveis abaixo, com

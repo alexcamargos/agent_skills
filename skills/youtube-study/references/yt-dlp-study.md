@@ -4,6 +4,14 @@ Leia antes de rodar comandos no terminal. Este guia cobre Windows PowerShell e
 shells POSIX (`sh`/`bash`), sempre tratando titulos, consultas e URLs como dados
 (nunca interpolados como codigo executavel de shell).
 
+## Sumário
+
+- [1. Checagem de ambiente (Preflight)](#1-checagem-de-ambiente-preflight)
+- [2. Area de trabalho isolada](#2-area-de-trabalho-isolada)
+- [3. Pesquisa em duas etapas](#3-pesquisa-em-duas-etapas)
+- [4. Download local voltado a estudo (somente apos autorizacao)](#4-download-local-voltado-a-estudo-somente-apos-autorizacao)
+- [5. Verificacao, retomada e limpeza](#5-verificacao-retomada-e-limpeza)
+
 ## 1. Checagem de ambiente (Preflight)
 
 Verifique as ferramentas disponiveis antes de iniciar. `yt-dlp` e necessario
@@ -48,7 +56,7 @@ no diretorio de trabalho atual) e crie a pasta de trabalho em `$DEST_DIR/.work`.
 ```powershell
 $DestDir = Join-Path (Get-Location) $TopicSlug
 $RunId = [System.Guid]::NewGuid().ToString("N").Substring(0, 8)
-$RunDir = Join-Path $DestDir ".work\run-$RunId"
+$RunDir = Join-Path (Join-Path $DestDir ".work") "run-$RunId"
 New-Item -ItemType Directory -Force -Path `
   (Join-Path $RunDir "cache"), `
   (Join-Path $RunDir "meta"), `
