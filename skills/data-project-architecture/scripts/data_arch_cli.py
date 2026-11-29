@@ -166,7 +166,7 @@ def _render_pyproject(
         "dependencies = [\n"
         '    "python-dotenv>=1.0.1",\n'
         "]\n\n"
-        "[project.optional-dependencies]\n"
+        "[dependency-groups]\n"
         "dev = [\n"
         '    "pytest>=8.3.0",\n'
         '    "pytest-mock>=3.14.0",\n'
@@ -394,7 +394,7 @@ def build_scaffold_files(
         f"{description}\n\n"
         "## Ambiente e Execucao\n\n"
         "```bash\n"
-        "uv sync --extra dev\n"
+        "uv sync\n"
         f"uv run {cli_name} info\n"
         "uv run pytest\n"
         "```\n\n"
@@ -417,7 +417,7 @@ def build_scaffold_files(
     makefile = (
         ".PHONY: sync lint test info\n\n"
         "sync:\n"
-        "\tuv sync --extra dev\n\n"
+        "\tuv sync\n\n"
         "lint:\n"
         "\tuv run ruff check .\n\n"
         "test:\n"
@@ -884,7 +884,7 @@ def _check_medallion_and_hygiene(repo_dir: Path) -> list[AuditFinding]:
     if not (repo_dir / ".env.example").is_file():
         findings.append(
             AuditFinding(
-                rule_id="ARCH-014",
+                rule_id="ARCH-015",
                 severity="warning",
                 message=(
                     "Arquivo .env.example ausente para documentar variaveis de "
