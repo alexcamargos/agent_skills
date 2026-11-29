@@ -48,6 +48,8 @@ flowchart TD
 | **Estrutura e Formatação** | Achatamento estrutural: desmanchar listas e parágrafos estruturados em texto corrido contínuo. | **Permitir enumerações técnicas, quadros, tabelas e etapas sequenciais.** | Protocolos metodológicos, etapas algorítmicas e categorizações empíricas exigem clareza visual e reprodutibilidade. |
 | **Encerramento de Seções** | Fechar direto no último fato ou métrica, sem resumos ou conclusões didáticas. | **Sintetizar achados frente aos objetivos, apontar limitações reais e trabalhos futuros.** | O fechamento científico demanda situar a contribuição no estado da arte, sem generalizações fictícias nem corte abrupto. |
 
+> **Fronteira com `asd-ste100-ptbr` (seleção por gênero textual):** acione `scientific-writing` para TCCs, dissertações, artigos científicos e revisões bibliográficas que exigem registro acadêmico, conectivos dedutivos formais e normas ABNT/APA. Para documentação operacional, runbooks, procedimentos e respostas técnicas diretas com teto rígido de 22/28 palavras por frase, acione `asd-ste100-ptbr`.
+
 ---
 
 ## As Quatro Exigências Nucleares do TCC
@@ -144,8 +146,8 @@ flowchart LR
 > **Antes (Redação Típica de IA):**  
 > *"No dinâmico cenário da engenharia de software contemporânea, a coleta de dados atua como um pilar indispensável e crucial. Para mergulhar a fundo nos gargalos dos sistemas distribuídos, implementou-se uma robusta arquitetura de microsserviços. Não se trata apenas de capturar métricas, mas sim de cultivar uma visibilidade holística e sem atrito, fornecendo uma base sólida, resiliente e escalável, garantindo assim que todas as informações vitais fossem devidamente registradas para posterior avaliação."*
 >
-> **Depois (Redação Técnico-Científica):**  
-> *"A coleta de dados foi realizada por meio de uma arquitetura de microsserviços instrumentada com o protocolo OpenTelemetry. O ambiente de testes monitorou a latência de rede, a taxa de transferência e a utilização de memória durante 48 horas ininterruptas de carga de trabalho simulada. Os registros brutos foram exportados em formato colunar Parquet para análise estatística."*
+> **Depois (Redação Técnico-Científica — sem fabricar dados ausentes):**  
+> *"Implementou-se uma arquitetura de microsserviços para coletar métricas e identificar gargalos em sistemas distribuídos. Os dados coletados foram registrados para avaliação posterior. [INSERIR DADOS METODOLÓGICOS DO AUTOR: ferramenta de instrumentação, métricas monitoradas, duração da coleta e formato de armazenamento]."*
 
 ---
 
@@ -154,8 +156,8 @@ flowchart LR
 > **Antes (Redação Típica de IA):**  
 > *"Como é amplamente sabido nos dias de hoje, a precisão do algoritmo serve como um testemunho vivo de sua eficácia incomparável. É importante notar que o modelo atingiu 92% de assertividade, o que destaca seu impacto revolucionário. Além disso, torna-se mister salientar que esses resultados abrem horizontes fascinantes para a indústria, transformando completamente o ecossistema tecnológico."*
 >
-> **Depois (Redação Técnico-Científica):**  
-> *"O modelo de classificação obteve acurácia média de 92,3% e F1-score de 0,89 no conjunto de teste independente. O aumento de 4,1 pontos percentuais em relação ao classificador de base (Silva, 2024) decorre da etapa de normalização dos atributos categóricos. Contudo, em classes minoritárias com menos de 100 amostras, o índice de falsos negativos permaneceu em 14,7%, evidenciando a sensibilidade do algoritmo ao desbalanceamento amostral."*
+> **Depois (Redação Técnico-Científica — fidelidade estrita à métrica informada):**  
+> *"O modelo atingiu 92% na métrica reportada [CONFIRMAR SE É PRECISÃO OU ACURÁCIA] na avaliação conduzida. Esse resultado indica desempenho favorável no experimento descrito; contudo, a comparação frente a classificadores de referência e a generalização para ambientes industriais dependem de evidências adicionais [INSERIR CONJUNTO DE TESTE, LINHA DE BASE E CITAÇÃO NECESSÁRIA]."*
 
 ---
 
