@@ -168,7 +168,9 @@ def _render_pyproject(
         "]\n\n"
         "[dependency-groups]\n"
         "dev = [\n"
+        '    "mypy>=1.11.0",\n'
         '    "pytest>=8.3.0",\n'
+        '    "pytest-cov>=5.0.0",\n'
         '    "pytest-mock>=3.14.0",\n'
         '    "ruff>=0.6.0",\n'
         "]\n\n"
@@ -183,10 +185,15 @@ def _render_pyproject(
         "line-length = 88\n"
         f'target-version = "{target_py}"\n\n'
         "[tool.ruff.lint]\n"
-        'select = ["E", "F", "I", "D", "W", "BLE001", "B014"]\n'
+        'select = ["E", "F", "I", "D", "W", "UP", "BLE001", "B014"]\n'
         'ignore = ["D203", "D213"]\n\n'
         "[tool.ruff.lint.pydocstyle]\n"
         'convention = "google"\n\n'
+        "[tool.mypy]\n"
+        f'python_version = "{python_version}"\n'
+        "warn_return_any = true\n"
+        "warn_unused_configs = true\n"
+        "disallow_untyped_defs = true\n\n"
         "[tool.pytest.ini_options]\n"
         'minversion = "8.0"\n'
         'addopts = "-ra -q"\n'
@@ -409,9 +416,10 @@ def build_scaffold_files(
 
     experiments_md = (
         "# Registro de Experimentos\n\n"
-        "| ID | Data | Commit | Dataset / Manifesto | Comando | "
-        "Metrica Principal | Incerteza | Decisao |\n"
-        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n"
+        "| ID | Data | Commit | Dataset / SHA-256 | Split | "
+        "Modelo e Parametros | Seed | Comando | "
+        "Metricas (Val / Holdout + Incerteza) | Decisao |\n"
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- | :--- |\n"
     )
 
     makefile = (
@@ -723,9 +731,33 @@ def _check_python_sources(repo_dir: Path) -> list[AuditFinding]:
                     )
                 )
 
+            rel_parts = [p.lower() for p in py_file.relative_to(repo_dir).parts]
+            dir_parts = set(rel_parts[:-1])
+            stem_tokens = {
+                tok for tok in re.split(r"[^a-z0-9]+", py_file.stem.lower()) if tok
+            }
+            pkg_root = (
+                repo_dir / "src" / rel_parts[1]
+                if len(rel_parts) >= 3 and rel_parts[0] == "src"
+                else None
+            )
+            uses_api_impl_layout = bool(
+                pkg_root is not None
+                and (pkg_root / "api").is_dir()
+                and (pkg_root / "impl").is_dir()
+            )
+            is_api_contract_layer = (
+                uses_api_impl_layout
+                and len(rel_parts) >= 4
+                and rel_parts[2] == "api"
+            )
+            active_hints = (
+                tuple(h for h in PRODUCTION_PATH_HINTS if h != "api")
+                if is_api_contract_layer
+                else PRODUCTION_PATH_HINTS
+            )
             is_prod_surface = any(
-                hint in lowered_parts or hint in py_file.stem.lower()
-                for hint in PRODUCTION_PATH_HINTS
+                hint in dir_parts or hint in stem_tokens for hint in active_hints
             )
             if is_prod_surface and RAW_READ_REF_PATTERN.search(text):
                 findings.append(
