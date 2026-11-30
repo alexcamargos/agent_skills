@@ -32,4 +32,4 @@ uv run python skills/sdd-pipeline/scripts/sdd_gate_cli.py diff-guard .
 
 ## Composições Opcionais
 
-Quando disponíveis no ambiente, o `sdd-pipeline` compõe naturalmente com skills irmãs deste repositório sem exigir nenhuma delas como pré-requisito: `grill-me` (Fase 1), `python-quality-audit` (Fases 2, 3, 4 e 5), `api-impl-modularization` e `data-project-architecture` (Fase 3) e `git-commit-flow` (Fase 7).
+Quando disponíveis no ambiente, o `sdd-pipeline` compõe naturalmente com skills irmãs deste repositório sem exigir nenhuma delas como pré-requisito: `grill-me` (Fase 1), `ml-modeling-lifecycle` (Fases 1, 2, 3 e 5 em projetos de ML), `python-quality-audit` (Fases 2, 3, 4 e 5), `api-impl-modularization` e `data-project-architecture` (Fase 3) e `git-commit-flow` (Fase 7).

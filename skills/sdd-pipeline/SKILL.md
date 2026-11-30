@@ -145,11 +145,11 @@ Execute rigorosamente os comandos configurados em `AGENTS.md` (ou na stack do re
 
 | Fase SDD | Recurso Autocontido da Skill | Composição Opcional (Skills Irmãs Locais) |
 | :--- | :--- | :--- |
-| **1. PLAN** | `scripts/sdd_gate_cli.py` (`preflight`, `impact`), `references/gates-and-review-checklists.md` | `grill-me` (entrevista estruturada para destravar specs ambíguas) |
-| **2. TEST** | `references/gates-and-review-checklists.md` (critérios de TDD e isolamento) | `python-quality-audit` (validação `pytest` / `pytest-mock` em Python) |
-| **3. IMPLEMENT** | `AGENTS.md` + `docs/spec.md` do repositório alvo | `python-quality-audit`, `api-impl-modularization`, `data-project-architecture` |
+| **1. PLAN** | `scripts/sdd_gate_cli.py` (`preflight`, `impact`), `references/gates-and-review-checklists.md` | `grill-me` (destravar specs ambíguas), `ml-modeling-lifecycle` (contrato de dados, split e baseline em ML) |
+| **2. TEST** | `references/gates-and-review-checklists.md` (critérios de TDD e isolamento) | `python-quality-audit` (`pytest`/`pytest-mock`), `ml-modeling-lifecycle` (testes de contrato e prevenção de leakage) |
+| **3. IMPLEMENT** | `AGENTS.md` + `docs/spec.md` do repositório alvo | `python-quality-audit`, `api-impl-modularization`, `data-project-architecture`, `ml-modeling-lifecycle` (pipeline encapsulado) |
 | **4. REVIEW** | `scripts/sdd_gate_cli.py` (`diff-guard`), `references/gates-and-review-checklists.md` | `python-quality-audit` (auditoria AST completa em projetos Python) |
-| **5. VERIFY** | `scripts/sdd_gate_cli.py` (`diff-guard`), tabela de evidência de exit codes | `python-quality-audit` (bateria Astral `uv`/`ruff`/`mypy`/`pytest`) |
+| **5. VERIFY** | `scripts/sdd_gate_cli.py` (`diff-guard`), tabela de evidência de exit codes | `python-quality-audit` (bateria Astral), `ml-modeling-lifecycle` (portão de promoção, calibração e `EXPERIMENTS.md`) |
 | **6. REMEMBER** | `references/living-docs-and-improve.md` (governança de docs vivos e decisões) | — |
 | **7. IMPROVE** | `references/living-docs-and-improve.md` (padrões transferíveis e destilação) | `git-commit-flow` (higiene de stage e Conventional Commits pt-BR) |
 
