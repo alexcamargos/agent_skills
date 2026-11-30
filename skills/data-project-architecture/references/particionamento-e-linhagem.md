@@ -19,8 +19,8 @@ Cada subdiretório de `data/` cumpre um contrato estrito de entrada, transforma�
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Bronze (Raw)** | `data/raw/` | Somente leitura após gravação (*append-only*) | CSV/JSON/XML brutos, PDFs, dumps de API, arquivos compactados originais | `src/<pkg>/ingestion/` | Apenas jobs de normalização (`raw -> interim`) e auditoria de linhagem |
 | **External** | `data/external/` | Imutável por versão de referência | Tabelas IBGE, códigos CNAE, feriados, malhas geográficas, lookups externos | `src/<pkg>/ingestion/` (ou coleta documentada com versão/licença) | Jobs de normalização e enriquecimento (`interim`/`processed`) |
-| **Silver (Interim)** | `data/interim/` (ou `data/norm/`) | Recriável do zero via código | Parquet tipado, Arrow IPC, staging limpo e deduplicado | `src/<pkg>/ingestion/` ou `src/<pkg>/features/` | Jobs de modelagem analítica e agregação (`interim -> processed`) |
-| **Gold (Processed)** | `data/processed/` (ou `data/final/`) | Recriável do zero via código | Apache Parquet particionado, DuckDB, feature stores e data marts | `src/<pkg>/features/` ou `src/<pkg>/models/` | Modelos, notebooks analíticos, relatórios (`reports/`), dashboards e APIs |
+| **Silver (Interim)** | `data/interim/` (ou `data/norm/`) | Recriável do zero via código | Parquet tipado, Arrow IPC, staging limpo e deduplicado | `src/<pkg>/ingestion/` ou `src/<pkg>/features/` | Validação de contrato, EDA diagnóstica e engenharia de atributos (`interim -> processed`) |
+| **Gold (Processed)** | `data/processed/` (ou `data/final/`) | Recriável do zero via código | Apache Parquet particionado, DuckDB, feature stores e data marts | `src/<pkg>/features/` ou `src/<pkg>/models/` | Treino, avaliação e inferência de modelos, notebooks analíticos, relatórios (`reports/`), dashboards e APIs |
 
 ### Critérios de passagem entre camadas
 

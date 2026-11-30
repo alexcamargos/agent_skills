@@ -28,13 +28,14 @@ Quando o projeto envolve múltiplas iterações de modelagem, seleção de atrib
 ```markdown
 # Registro de Experimentos
 
-| ID | Data | Commit | Dataset / Manifesto | Comando | Métrica Principal | Incerteza | Decisão |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| EXP-01 | 2026-11-20 | `a1b2c3d` | `processed/credito/2026_1t` (`sha256:9f8e...`) | `uv run credito train --model logreg --seed 42` | AUC 0,812 | +- 0,008 (5-fold CV) | Baseline |
-| EXP-02 | 2026-11-24 | `d4e5f6a` | `processed/credito/2026_1t` (`sha256:9f8e...`) | `uv run credito train --model lgbm --seed 42` | AUC 0,849 | +- 0,006 (5-fold CV) | Adotado |
+| ID | Data | Commit | Dataset / SHA-256 | Split | Modelo e Parâmetros | Seed | Comando | Métricas (Val / Holdout + Incerteza) | Decisão |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
+| EXP-01 | 2026-11-20 | `a1b2c3d` | `processed/credito/2026_1t` (`sha256:9f8e...`) | `5-fold CV` | `LogReg(C=1.0)` | `42` | `uv run credito train --model logreg --seed 42` | Val AUC `0,812 +- 0,008` | `Baseline` |
+| EXP-02 | 2026-11-24 | `d4e5f6a` | `processed/credito/2026_1t` (`sha256:9f8e...`) | `5-fold CV + OOT` | `LightGBM(lr=0.05, max_depth=5)` | `42` | `uv run credito train --model lgbm --seed 42` | Val AUC `0,849 +- 0,006`; Holdout `0,841` | `Promovido` |
 ```
 
 Regras para o registro:
+- Use exclusivamente os status canônicos de decisão: `Baseline`, `Promovido`, `Iterar` ou `Descartado`.
 - Inclua experimentos descartados e o motivo do descarte para evitar retrabalho.
 - Informe explicitamente o tipo de dispersão reportado (desvio padrão, erro padrão ou intervalo de confiança de 95%) e o número de repetições ou folds.
 - Mantenha nomes de modelos e baselines idênticos entre código, tabelas, legendas de gráficos e texto.
