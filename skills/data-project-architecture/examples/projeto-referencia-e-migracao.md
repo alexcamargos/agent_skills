@@ -28,7 +28,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "mypy>=1.11.0",
     "pytest>=8.3.0",
+    "pytest-cov>=5.0.0",
     "pytest-mock>=3.14.0",
     "ruff>=0.6.0",
 ]
@@ -48,11 +50,17 @@ line-length = 88
 target-version = "py311"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "D", "W", "BLE001", "B014"]
+select = ["E", "F", "I", "D", "W", "UP", "BLE001", "B014"]
 ignore = ["D203", "D213"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
 
 [tool.pytest.ini_options]
 minversion = "8.0"

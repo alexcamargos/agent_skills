@@ -154,8 +154,9 @@ flowchart LR
 ### Cenário D: Gerar ou verificar manifesto de integridade em `data/raw/`
 
 ```bash
-# Gerar manifesto SHA-256 da coleta bruta
+# Gerar manifesto SHA-256 da coleta bruta (e, quando aplicavel, da camada processed)
 uv run python <skill_dir>/scripts/data_arch_cli.py manifest create data/raw --output data/raw/manifest.sha256.json
+uv run python <skill_dir>/scripts/data_arch_cli.py manifest create data/processed --output data/processed/manifest.sha256.json
 
 # Verificar integridade posteriormente (codigo 0 = integro, 1 = adulterado/ausente)
 uv run python <skill_dir>/scripts/data_arch_cli.py manifest verify data/raw --manifest data/raw/manifest.sha256.json
@@ -181,7 +182,11 @@ Antes de concluir o scaffolding, revisão ou migração, confirme:
 
 **Esta skill cobre:** scaffolding, auditoria arquitetural, migração de repositórios de dados/ML, governança das camadas Medallion, particionamento por contexto, manifestos SHA-256, empacotamento `src/` + `uv` e padrões de reprodutibilidade para relatórios e figuras do projeto.
 
-**Fora do escopo:** redação completa de artigos acadêmicos em LaTeX para conferências ou formatação ABNT/TCC (para redação técnico-científica em português, acione `scientific-writing`).
+**Integração com skills irmãs:**
+- **Modelagem preditiva, EDA diagnóstica, splits, calibração e promoção (`ml-modeling-lifecycle`):** acione `ml-modeling-lifecycle` sobre o repositório estruturado por esta skill, compartilhando `DEFAULT_RANDOM_SEED` em `config.py`, o schema de 10 colunas em `EXPERIMENTS.md` e os manifestos SHA-256 de `data/processed/`.
+- **Fronteiras internas `api/` vs. `impl/` (`api-impl-modularization`):** em pipelines multi-módulo com múltiplos adapters, organize contratos em `src/<package_name>/api/`, implementações em `src/<package_name>/impl/` e composição em `src/<package_name>/bootstrap.py` dentro do layout CCDS v2.
+- **Qualidade de código Python (`python-quality-audit`):** delegue auditoria aprofundada de Ruff, `mypy`, exceções AST e migração de `unittest` para `python-quality-audit`.
+- **Redação técnico-científica (`scientific-writing`):** fora do escopo desta skill; use `scientific-writing` para TCCs, dissertações e artigos acadêmicos em ABNT/APA.
 
 ---
 
