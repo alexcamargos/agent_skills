@@ -27,6 +27,7 @@ Não avance para implementação nem execute ações do plano enquanto a frontei
 - Pergunta factual direta que não envolve escolhas de desenho ou estratégia.
 - Comando operacional pontual e sem ambiguidade relevante.
 - Especificação já fechada e validada em que o usuário pede apenas execução imediata.
+- Pedido explícito de deliberação independente entre múltiplos modelos sobre uma pergunta já formulada (use `conselho`; quando os requisitos ainda estiverem abertos, aplique `grill-me` primeiro para fechar o entendimento e depois leve o resumo ao `conselho` como `dossie.md`).
 
 ---
 
