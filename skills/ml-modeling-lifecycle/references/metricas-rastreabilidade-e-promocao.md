@@ -66,7 +66,7 @@ Quando a saída do modelo representa risco ou probabilidade de evento, discrimin
 
 ### Controle mínimo de aleatoriedade
 
-Centralize `RANDOM_SEED` em `src/<package_name>/config.py` e propague explicitamente para:
+Centralize `DEFAULT_RANDOM_SEED` em `src/<package_name>/config.py` (alinhado ao scaffold de `data-project-architecture`) e propague explicitamente para:
 
 - `random.seed(seed)` e `numpy.random.default_rng(seed)` / `numpy.random.seed(seed)`;
 - `random_state=seed` em divisores e estimadores `scikit-learn`/boosting;
@@ -74,19 +74,24 @@ Centralize `RANDOM_SEED` em `src/<package_name>/config.py` e propague explicitam
 
 ### Campos obrigatórios de registro (`EXPERIMENTS.md` ou MLflow)
 
-Cada execução relevante (incluindo tentativas descartadas) deve registrar:
+Cada execução relevante (incluindo tentativas descartadas) deve seguir o schema unificado de 10 colunas de `EXPERIMENTS.md` (compartilhado com `data-project-architecture`):
+
+```markdown
+| ID | Data | Commit | Dataset / SHA-256 | Split | Modelo e Parâmetros | Seed | Comando | Métricas (Val / Holdout + Incerteza) | Decisão |
+```
 
 | Campo | Descrição | Exemplo |
 | :--- | :--- | :--- |
-| `experiment_id` | Identificador único sequencial ou Run ID do MLflow | `EXP-04` / `mlflow:8c1f2a` |
-| `git_commit` | Hash curto do commit que produziu o resultado | `b7a4c12` |
-| `dataset_ref` | Caminho lógico e hash SHA-256 do dataset em `data/processed/` | `processed/credito/2026_1t (sha256:9f8e...)` |
-| `split_scheme` | Estratégia de validação, número de folds e embargo/grupo | `TimeSeriesSplit(5, gap=90d) + OOT 2026-04` |
-| `model_and_params` | Família do modelo, pré-processamento e hiperparâmetros | `LightGBM(lr=0.05, max_depth=5, n_estimators=400)` |
-| `seed` | Semente determinística usada | `42` |
-| `metrics_val` | Métrica primária + auxiliares + dispersão entre folds | `PR-AUC 0,684 +- 0,014; Brier 0,041` |
-| `metrics_holdout` | Preenchido somente para o candidato congelado | `PR-AUC 0,671 (IC95% 0,649-0,692)` |
-| `decision` | Status (`Baseline`, `Promovido`, `Iterar`, `Descartado`) e justificativa | `Promovido: +0,072 PR-AUC vs. LogReg, calibrado` |
+| `ID` (`experiment_id`) | Identificador único sequencial ou Run ID do MLflow | `EXP-04` / `mlflow:8c1f2a` |
+| `Data` (`date`) | Data ISO-8601 da execução | `2026-11-29` |
+| `Commit` (`git_commit`) | Hash curto do commit que produziu o resultado | `b7a4c12` |
+| `Dataset / SHA-256` (`dataset_ref`) | Caminho lógico e hash SHA-256 do dataset em `data/processed/` | `processed/credito/2026_1t (sha256:9f8e...)` |
+| `Split` (`split_scheme`) | Estratégia de validação, número de folds e embargo/grupo | `TimeSeriesSplit(5, gap=90d) + OOT 2026-04` |
+| `Modelo e Parâmetros` (`model_and_params`) | Família do modelo, pré-processamento e hiperparâmetros | `LightGBM(lr=0.05, max_depth=5, n_estimators=400)` |
+| `Seed` (`seed`) | Valor de `DEFAULT_RANDOM_SEED` usado na execução | `42` |
+| `Comando` (`command`) | Comando CLI reproduzível que gerou o resultado | `uv run credito train --model lgbm --seed 42` |
+| `Métricas (Val / Holdout + Incerteza)` | Métrica primária + auxiliares + dispersão (holdout apenas no candidato congelado) | `Val PR-AUC 0,684 +- 0,014; Holdout 0,671 (IC95% 0,649-0,692)` |
+| `Decisão` (`decision`) | Status canônico (`Baseline`, `Promovido`, `Iterar`, `Descartado`) e justificativa | `Promovido: +0,072 PR-AUC vs. LogReg, calibrado` |
 
 Ao usar MLflow (ou tracker equivalente), logue `params`, `metrics`, tags de linhagem (`git_commit`, `dataset_sha256`, `split_scheme`) e artefatos diagnósticos (curva PR, curva de calibração, matriz de confusão e tabela de erros) na mesma execução, espelhando o resumo decisório em `EXPERIMENTS.md` ou `reports/`.
 

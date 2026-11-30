@@ -42,16 +42,19 @@ Respeite os destinos definidos em `data-project-architecture` sem recriar pastas
 
 | Etapa do ciclo de modelagem | Onde o artefato vive no repositório |
 | :--- | :--- |
-| Leitura de datasets empíricos validados | `data/interim/` e `data/processed/` (nunca `data/raw/` direto na modelagem) |
+| Validação de contrato, EDA diagnóstica e engenharia de atributos | Leitura de `data/interim/` (Silver), nunca `data/raw/` direto na modelagem |
+| Treino, validação, avaliação final e inferência de modelos | Leitura obrigatória de `data/processed/` (Gold) com manifesto SHA-256 |
 | Schemas Pandera / validadores de contrato | `src/<package_name>/ingestion/` e dicionários em `references/` |
 | EDA exploratória interativa | `notebooks/` (funções reutilizáveis promovidas para `src/<package_name>/features/`) |
 | Pré-processamento, encoding e `ColumnTransformer` | `src/<package_name>/features/` |
 | Splits, treino, calibração, avaliação e análise de erros | `src/<package_name>/models/` |
-| Seeds, datas de corte e hiperparâmetros fixos | `src/<package_name>/config.py` |
+| Seeds (`DEFAULT_RANDOM_SEED`), datas de corte e hiperparâmetros fixos | `src/<package_name>/config.py` |
 | Curvas diagnósticas (PR, calibração, resíduos, SHAP) | `src/<package_name>/plots.py` gravando em `reports/figures/` |
 | Modelos serializados e metadados do candidato | `models/` (pesos e binários pesados fora do Git) |
-| Comparativo de execuções e decisão de promoção | `EXPERIMENTS.md` (ou tracker como MLflow) e relatórios em `reports/` |
+| Comparativo de execuções e decisão de promoção | `EXPERIMENTS.md` (schema unificado de 10 colunas) ou MLflow e `reports/` |
 | Fixtures sintéticas e stubs de teste | Exclusivamente em `tests/` (`pytest` e `pytest-mock`) |
+
+> **Composição opcional com `sdd-pipeline`:** em repositórios conduzidos por fatias verticais SDD (`docs/spec.md` e `docs/tasks.md`), combine as fases desta skill diretamente com `PLAN`, `TEST`, `IMPLEMENT` e `VERIFY` de `sdd-pipeline`.
 
 ---
 
@@ -61,7 +64,7 @@ Execute as cinco fases na ordem abaixo. Só avance para a fase seguinte quando o
 
 ### 1. Integridade Empírica e Contrato de Dados
 
-1. **Verifique a origem real dos dados:** opere exclusivamente sobre bases reais em `data/interim/` ou `data/processed/`, registrando caminho, recorte temporal e hash SHA-256 do dataset consumido.
+1. **Verifique a origem real dos dados:** use `data/interim/` para validação de contrato, EDA e engenharia de atributos, e consuma exclusivamente `data/processed/` no treino, avaliação e inferência. Registre caminho, recorte temporal e hash SHA-256 do dataset (usando o manifesto SHA-256 de `data-project-architecture` sobre `data/processed/` ou o comando portável `python -c "import hashlib, pathlib; print(hashlib.sha256(pathlib.Path('<arquivo>').read_bytes()).hexdigest())"`).
 2. **Aplique validação explícita de contrato antes da EDA ou do treino:** defina um schema (`pandera.DataFrameModel`/`DataFrameSchema` ou validação explícita com exceções específicas de domínio) cobrindo nomes de colunas, tipos, nulidade permitida, faixas/domínios, unicidade de chaves primárias, duplicatas e monotonicidade temporal quando houver data de referência.
 3. **Falhe cedo com contexto:** qualquer violação de contrato deve interromper o pipeline com mensagem clara de coluna, regra e contagem de violações. Não silencie falhas com captura genérica (`except Exception: pass`).
 4. **Bloqueie dados fabricados em produção:** é proibido usar dados sintéticos, aproximados ou mockados em EDA, treino, avaliação ou relatórios reais. Mocks e fixtures artificiais ficam restritos a `tests/`. Caso o usuário declare exceção legítima (simulação de Monte Carlo, *stress test*, anonimização ou *data augmentation* controlada), registre o escopo, o gerador e a seed nos metadados do experimento, em `EXPERIMENTS.md` e no relatório final.
@@ -134,7 +137,7 @@ Ao concluir uma etapa ou ciclo completo de modelagem, entregue um resumo estrutu
 2. **Achados da EDA e Auditoria de Vazamento:** distribuição/prevalência do alvo, principais anomalias tratadas e colunas removidas ou sinalizadas por risco de *target leakage*.
 3. **Protocolo de Validação e Pipeline:** divisor escolhido (`TimeSeriesSplit`, `StratifiedGroupKFold`, `StratifiedKFold` etc.), horizonte/embargo (se temporal) e etapas encapsuladas em `Pipeline`/`ColumnTransformer` ou `PyTorch`.
 4. **Comparativo Baseline vs. Candidatos:** tabela com identificador do experimento, seed, dataset hash, métrica primária, métricas auxiliares/calibração e dispersão entre folds/safras.
-5. **Análise de Erros, Explicabilidade e Decisão:** desempenho em fatias críticas, principais sinais de importância/SHAP, limitações conhecidas e veredito do portão de promoção (`Aprovado`, `Iterar` ou `Descartado`), com registro atualizado em `EXPERIMENTS.md` ou tracker.
+5. **Análise de Erros, Explicabilidade e Decisão:** desempenho em fatias críticas, principais sinais de importância/SHAP, limitações conhecidas e veredito do portão de promoção (`Baseline`, `Promovido`, `Iterar` ou `Descartado`), com registro atualizado em `EXPERIMENTS.md` ou tracker.
 
 ---
 
