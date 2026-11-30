@@ -820,11 +820,13 @@ def _build_scaffold_files(
         'readme = "README.md"\n'
         'requires-python = ">=3.10"\n'
         "dependencies = []\n\n"
-        "[project.optional-dependencies]\n"
+        "[dependency-groups]\n"
         "dev = [\n"
-        '    "pytest>=8.1.0",\n'
+        '    "mypy>=1.11.0",\n'
+        '    "pytest>=8.3.0",\n'
+        '    "pytest-cov>=5.0.0",\n'
         '    "pytest-mock>=3.14.0",\n'
-        '    "ruff>=0.4.0",\n'
+        '    "ruff>=0.6.0",\n'
         f"    {dev_dep}\n"
         "]\n\n"
         "[project.scripts]\n"
@@ -832,14 +834,21 @@ def _build_scaffold_files(
         "[build-system]\n"
         'requires = ["hatchling"]\n'
         'build-backend = "hatchling.build"\n\n'
+        "[tool.hatch.build.targets.wheel]\n"
+        f'packages = ["src/{package_name}"]\n\n'
         "[tool.ruff]\n"
         "line-length = 88\n"
         'target-version = "py310"\n\n'
         "[tool.ruff.lint]\n"
-        'select = ["E", "F", "I", "D", "W", "BLE001", "B014"]\n'
+        'select = ["E", "F", "I", "D", "W", "UP", "BLE001", "B014"]\n'
         'ignore = ["D203", "D213"]\n\n'
         "[tool.ruff.lint.pydocstyle]\n"
         'convention = "google"\n\n'
+        "[tool.mypy]\n"
+        'python_version = "3.10"\n'
+        "warn_return_any = true\n"
+        "warn_unused_configs = true\n"
+        "disallow_untyped_defs = true\n\n"
         "[tool.pytest.ini_options]\n"
         'addopts = "-ra -q"\n'
         'testpaths = ["tests"]\n'
