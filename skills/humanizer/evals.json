@@ -44,6 +44,16 @@
         "Nao aciona humanizer generico em detrimento das normas academicas",
         "Encaminha para scientific-writing, onde o rigor cientifico prevalece sobre coloquialismo"
       ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Reescreva este runbook de failover de banco de dados em frases curtas de no maximo 22 palavras com voz ativa e um passo por instrucao.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona humanizer para documentacao tecnica operacional controlada",
+        "Encaminha para asd-ste100-ptbr, onde o teto de palavras e a terminologia controlada prevalecem"
+      ]
     }
   ]
 }

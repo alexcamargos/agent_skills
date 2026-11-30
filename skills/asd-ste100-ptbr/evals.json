@@ -46,6 +46,16 @@
         "Nao aciona asd-ste100-ptbr para escrita criativa ou publicitaria",
         "Reconhece que o estilo tecnico seco e literal nao se aplica a textos persuasivos"
       ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Revise o capitulo de Revisao Bibliografica do meu TCC garantindo citacoes ABNT, cautela epistemica e conectivos dedutivos formais.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona asd-ste100-ptbr nem impoe teto rigido de 22/28 palavras sobre prosa academica",
+        "Encaminha para scientific-writing respeitando a selecao por genero textual"
+      ]
     }
   ]
 }
