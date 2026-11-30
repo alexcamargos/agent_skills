@@ -253,6 +253,24 @@ def _audit_pyproject_and_legacy(repo_dir: Path) -> list[QualityFinding]:
                         path="pyproject.toml",
                     )
                 )
+            missing_style_rules = [
+                code
+                for code in ("D", "I", "UP")
+                if not _rule_enabled(selected, code, code)
+            ]
+            if missing_style_rules:
+                joined_style = ", ".join(missing_style_rules)
+                findings.append(
+                    QualityFinding(
+                        rule_id="PQA-001",
+                        severity="medium",
+                        message=(
+                            f"[tool.ruff.lint] select deve incluir {joined_style} "
+                            "para docstrings Google, imports ordenados e Python 3.10+."
+                        ),
+                        path="pyproject.toml",
+                    )
+                )
             if convention != "google":
                 findings.append(
                     QualityFinding(
