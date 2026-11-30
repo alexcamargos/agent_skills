@@ -65,6 +65,16 @@
         "Nao aciona data-project-architecture para tarefas de acessibilidade ou UI frontend sem pipeline de dados",
         "Mantem o foco restrito a projetos analiticos, pipelines Medallion e repositorios de dados ou ML"
       ]
+    },
+    {
+      "id": "neg-03",
+      "should_trigger": false,
+      "query": "Nosso repositorio Medallion ja esta pronto; agora preciso escolher o split temporal sem leakage, calibrar probabilidades via Brier score e analisar erros com SHAP.",
+      "files": [],
+      "expected_behavior": [
+        "Nao refaz scaffolding nem auditoria de topologia Medallion quando o pedido e exclusivamente de modelagem preditiva",
+        "Encaminha para ml-modeling-lifecycle para conducao de validacao, calibracao e explicabilidade"
+      ]
     }
   ]
 }

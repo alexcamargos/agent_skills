@@ -44,6 +44,16 @@
         "Nao aciona scientific-writing nem aplica registro academico impessoal de TCC",
         "Mantem estilo de comunicacao profissional/social adequado a rede"
       ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Simplifique este procedimento operacional de reinicio de cluster em instrucoes curtas de ate 22 palavras no padrao Portugues Tecnico Simplificado.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona scientific-writing para procedimento operacional controlado",
+        "Encaminha para asd-ste100-ptbr, respeitando a selecao por genero textual"
+      ]
     }
   ]
 }
