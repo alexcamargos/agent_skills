@@ -186,6 +186,14 @@ Para consultas rápidas no chat, entregue o parecer diretamente no formato canô
 
 ---
 
+## Fronteira e Composição com `fact-check`
+
+- **Use `analytical-reasoning-framework`** para decompor problemas de negócio/estratégia, diagnosticar causa-raiz em KPIs e avaliar hipóteses concorrentes (MECE, ACH, inferência causal e priorização).
+- **Use `fact-check`** quando o objetivo principal for auditar a veracidade factual de notícias, citações, números ou documentos externos contra fontes primárias e detectar manipulação retórica.
+- **Composição recomendada:** quando um diagnóstico analítico depender de relatórios ou afirmações externas não verificadas, execute `fact-check` primeiro para validar as premissas e aplique `analytical-reasoning-framework` sobre os dados confirmados.
+
+---
+
 ## Manuais de Referência Metodológica
 
 Para aprofundamento nos modelos conceituais desta skill, consulte os arquivos em `references/`:
