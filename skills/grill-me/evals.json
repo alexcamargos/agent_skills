@@ -67,6 +67,16 @@
         "Não aciona a skill grill-me para um comando operacional direto e sem ambiguidade",
         "Executa o comando solicitado e reporta o resultado diretamente"
       ]
+    },
+    {
+      "id": "neg-03",
+      "should_trigger": false,
+      "query": "A pergunta e as restrições já estão fechadas; convoque o conselho de três modelos independentes para deliberar se adotamos PostgreSQL particionado ou ClickHouse.",
+      "files": [],
+      "expected_behavior": [
+        "Não aciona grill-me quando o usuário pede explicitamente deliberação multi-modelo sobre pergunta já fechada",
+        "Encaminha para a skill conselho"
+      ]
     }
   ]
 }

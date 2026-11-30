@@ -44,6 +44,16 @@
         "Nao aciona o conselho nem cria dossie ou despacha multiplos modelos",
         "Responde diretamente com o comando git reset --soft HEAD~1"
       ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Me entreviste rodada a rodada para destravar requisitos e trade-offs em aberto antes de eu escrever a especificacao do sistema.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona o conselho quando o objetivo e entrevista interativa com o usuario para descobrir requisitos",
+        "Encaminha para a skill grill-me"
+      ]
     }
   ]
 }
