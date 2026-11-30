@@ -44,6 +44,16 @@
         "Nao aciona fact-check nem inicia pesquisa web de verificacao factual",
         "Direciona a tarefa para revisao tecnico-cientifica de texto"
       ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Nossa conversao de checkout interno caiu 15% na semana passada com trafego estavel; decomponha a metrica em arvore MECE e avalie hipoteses concorrentes.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona fact-check para diagnostico causal de KPIs internos da operacao",
+        "Encaminha para analytical-reasoning-framework para decomposicao MECE e matriz ACH"
+      ]
     }
   ]
 }

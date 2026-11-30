@@ -44,6 +44,16 @@
         "Nao aciona analytical-reasoning-framework nem gera arvore MECE ou matriz ACH",
         "Encaminha o pedido para edicao de estilo/humanizacao textual"
       ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Verifique se a manchete de jornal que afirma queda de 40% na inflacao de alimentos e verdadeira consultando dados oficiais do IBGE.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona analytical-reasoning-framework para verificacao factual jornalistica contra fontes externas",
+        "Encaminha para fact-check para auditoria primaria e Ledger de Evidencias"
+      ]
     }
   ]
 }
