@@ -155,6 +155,14 @@ Em verificações rápidas no chat, responda diretamente sem gerar arquivos inte
 
 ---
 
+## Fronteira e Composição com `analytical-reasoning-framework`
+
+- **Use `fact-check`** para verificar a veracidade de afirmações, estatísticas, citações e notícias contra fontes primárias externas e mapear *red flags* retóricos.
+- **Use `analytical-reasoning-framework`** para diagnosticar causa-raiz em KPIs internos, estruturar árvores MECE, confrontar hipóteses concorrentes (ACH) e priorizar decisões estratégicas.
+- **Composição recomendada:** valide primeiro os fatos e fontes externas via `fact-check` antes de alimentar uma análise de causa-raiz ou decisão em `analytical-reasoning-framework`.
+
+---
+
 ## Referências Complementares
 
 Para aprofundamento metodológico, consulte os manuais especializados em `references/`:

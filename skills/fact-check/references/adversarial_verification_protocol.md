@@ -83,4 +83,4 @@ flowchart TD
 - **Passe 1 (Auditoria Factual e Empírica):** Foco em números, citações, datas, links e fontes primárias. Aplica imediatamente os consertos que preservam a integridade das opiniões.
 - **Passe 2 (Auditoria Lógica e de Resiliência):** Analisa o artigo já com as correções factuais aplicadas. Procura contradições internas, saltos causais, fragilidades retóricas e contra-argumentos devastadores.
 
-> **Integração com Humanização de Texto:** Se o texto for um ensaio ou post de blog e sofrer alterações textuais durante as correções, pode-se acionar a skill `humanizer` nos trechos modificados para garantir que nenhuma cadência artificial de IA seja introduzida na prosa autoral.
+> **Integração com Pós-Edição Textual (por gênero):** Se o texto sofrer ajustes durante as correções factuais, acione a skill de escrita compatível com o gênero nos trechos modificados — `humanizer` para ensaios/blogs/prosa editorial, `scientific-writing` para artigos científicos e TCCs, ou `asd-ste100-ptbr` para documentação técnica operacional — garantindo naturalidade ou conformidade sem introduzir novos fatos.
