@@ -11,6 +11,16 @@ description: >-
 
 Tres **cadeiras** deliberam sobre uma pergunta e assinam uma conclusao unica. A sessao principal atua como **Relator**: instrui o processo, confere na fonte os fatos que as cadeiras disputam, redige o que elas decidiram e fala com o usuario. A posicao pertence as cadeiras; o Relator escreve estritamente a partir dos pareceres e das replicas, e as cadeiras votam o texto dele.
 
+## Quando Usar
+
+- Decisao critica de arquitetura, produto, contrato ou estrategia ja bem delimitada que se beneficia de deliberacao independente entre multiplos modelos.
+- Pedidos explicitos do usuario para convocar o conselho ou submeter uma escolha a revisao cruzada multi-modelo.
+
+## Quando Nao Usar
+
+- Entrevista interativa para descobrir requisitos, premissas ocultas e decisoes em aberto junto ao usuario (use `grill-me`; quando fizer sentido encadear, feche primeiro os requisitos com `grill-me` e leve o resumo consolidado como `dossie.md` para o `conselho`).
+- Perguntas factuais triviais ou comandos operacionais diretos sem trade-off relevante.
+
 ## Requisitos
 
 - Acesso a modelos de tres provedores distintos, por subagentes, orquestrador multi-provedor, CLIs autenticadas ou API.
