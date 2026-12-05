@@ -53,9 +53,13 @@ jobs:
         run: |
           uv run pytest
 
-      - name: Executar Auditoria do Agent Trust Hub e Gerar Selos
+      - name: Validar Contrato das Skills
         run: |
-          uv run agent-skills \
+          uv run agent-skills validate
+
+      - name: Executar Auditoria do Agent Skills e Gerar Selos
+        run: |
+          uv run agent-skills audit \
             --mode both \
             --repo-url "https://github.com/${{ github.repository }}" \
             --branch "${{ github.ref_name }}"
