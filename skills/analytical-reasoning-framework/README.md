@@ -177,5 +177,5 @@ uv run ruff check .
 Para executar a auditoria de segurança estática via CLI:
 
 ```bash
-uv run agent-skills --skill analytical-reasoning-framework
+uv run agent-skills audit --skill analytical-reasoning-framework
 ```
