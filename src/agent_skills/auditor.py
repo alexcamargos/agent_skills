@@ -81,7 +81,7 @@ def update_skill_readme_badge(skill_dir: Path, badge_markdown: str) -> Path:
             f"{badge_block}\n\n"
             f"{metadata.description}\n\n"
             "---\n\n"
-            "## 📋 Especificação e Uso\n\n"
+            "## Especificação e Uso\n\n"
             "Esta skill possui instruções operacionais detalhadas no arquivo "
             "[`SKILL.md`](./SKILL.md).\n"
         )
