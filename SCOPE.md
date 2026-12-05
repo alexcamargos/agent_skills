@@ -1,6 +1,6 @@
 # Escopo
 
-Este repositório reúne as skills que uso no dia a dia com LLMs e agentes autônomos, com foco em raciocínio analítico, metodologia, escrita técnica e engenharia de dados. É um repositório curado: ideias são bem-vindas, e cada proposta é avaliada pelos critérios abaixo.
+Este repositório reúne as skills que uso no dia a dia com LLMs e agentes autônomos, com foco em engenharia de software, arquitetura de dados e ML, escrita técnica e acadêmica, raciocínio analítico e interface web. É um repositório curado: ideias são bem-vindas, e cada proposta é avaliada pelos critérios abaixo.
 
 Issues servem para acompanhar mudanças nas skills e nas ferramentas de validação do repositório. Dúvidas e conversas gerais pertencem ao [GitHub Discussions](https://github.com/alexcamargos/agent_skills/discussions).
 
@@ -26,7 +26,7 @@ Decisões já fechadas como fora de escopo. Leia antes de abrir uma issue:
 - **Subpastas por categoria dentro de `skills/`.** A topologia plana é obrigatória e validada automaticamente por [`src/agent_skills/validator.py`](./src/agent_skills/validator.py).
 - **Acoplamento a um único modelo ou harness.** As skills são agnósticas de plataforma. Nomes com palavras reservadas (`claude`, `anthropic`) e instruções exclusivas de uma ferramenta proprietária são rejeitados.
 - **Caminhos locais ou no formato Windows.** Links `file:///` e separadores com barra invertida (`\`) quebram a portabilidade e falham na validação automática.
-- **Skills fora do contrato técnico e de segurança.** Corpos de `SKILL.md` acima de 500 linhas, ausência de `evals.json` (mínimo de 3 casos positivos e 1 negativo), falhas em `uv run ruff check .`, `uv run pytest` ou na auditoria `uv run agent-skills` bloqueiam o aceite.
+- **Skills fora do contrato técnico e de segurança.** Corpos de `SKILL.md` acima de 500 linhas, ausência de `evals.json` (mínimo de 3 casos positivos e 1 negativo), falhas em `uv run ruff check .`, `uv run pytest`, `uv run agent-skills validate` ou `uv run agent-skills audit` bloqueiam o aceite.
 - **Dados sintéticos ou mockados em fluxos reais.** Mocks e dados artificiais ficam restritos a `tests/`. Scripts e procedimentos das skills operam sobre dados reais e verificáveis, salvo exceção expressa declarada pelo usuário.
 - **Opções de configuração e ajustes individuais.** Preferências de fluxo pessoal pertencem ao `AGENTS.md` / `CLAUDE.md` local ou a um fork.
 - **Dependências e testes fora da stack do projeto.** O ambiente usa `uv` com `pyproject.toml`, `pytest` e `pytest-mock`. Alternativas baseadas em `pip` avulso ou `unittest` não entram.
