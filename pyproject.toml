@@ -1,11 +1,36 @@
 [project]
 name = "agent-skills"
 version = "0.1.0"
-description = "Repositorio pessoal de skills para LLM e agentes com foco em analise"
+description = "Catálogo curado de skills para LLMs e agentes autônomos com validação de contrato, testes de integração e auditoria de segurança."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
-    { name = "Alexandre", email = "alex@example.com" }
+    { name = "Alexsander Lopes Camargos", email = "alexcamargos@gmail.com" },
+]
+maintainers = [
+    { name = "Alexsander Lopes Camargos", email = "alexcamargos@gmail.com" },
+]
+keywords = [
+    "agent-skills",
+    "ai-agents",
+    "llm",
+    "skill-validation",
+    "security-audit",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
 ]
 dependencies = [
     "pydantic>=2.6.0",
@@ -20,6 +45,13 @@ dev = [
     "ruff>=0.4.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/alexcamargos/agent_skills"
+Repository = "https://github.com/alexcamargos/agent_skills"
+Issues = "https://github.com/alexcamargos/agent_skills/issues"
+Discussions = "https://github.com/alexcamargos/agent_skills/discussions"
+Scope = "https://github.com/alexcamargos/agent_skills/blob/main/SCOPE.md"
+
 [project.scripts]
 agent-skills = "agent_skills.cli:main"
 
@@ -27,12 +59,15 @@ agent-skills = "agent_skills.cli:main"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_skills"]
+
 [tool.ruff]
 line-length = 88
 target-version = "py310"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "D", "W"]
+select = ["E", "F", "I", "D", "W", "BLE001", "B014"]
 ignore = [
     "D203",
     "D213",
