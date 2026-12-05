@@ -93,7 +93,7 @@ class GenTrustHubScanner:
             data=payload,
             headers={
                 "Content-Type": "application/json",
-                "User-Agent": "AgentSkillsHub-Auditor/0.1.0",
+                "User-Agent": "AgentSkills-Auditor/0.1.0",
                 "Accept": "application/json",
             },
             method="POST",

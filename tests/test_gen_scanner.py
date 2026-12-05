@@ -38,6 +38,8 @@ def test_scan_url_success_safe(mocker: MockerFixture) -> None:
     assert result.is_safe is True
     assert result.severity == "SAFE"
     assert "Agent_Trust_Hub-SAFE-brightgreen" in result.badge_markdown
+    sent_request = mock_urlopen.call_args.args[0]
+    assert sent_request.get_header("User-agent") == "AgentSkills-Auditor/0.1.0"
 
 
 def test_scan_url_success_critical(mocker: MockerFixture) -> None:
