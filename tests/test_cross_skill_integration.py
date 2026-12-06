@@ -190,7 +190,7 @@ def test_shared_experiments_schema_and_seed_consistency(tmp_path: Path) -> None:
 
 
 def test_bilateral_boundary_references_are_symmetric() -> None:
-    """Confirma que todos os 6 pares inter-skills declaram fronteiras bilateralmente."""
+    """Confirma que todos os pares inter-skills declaram fronteiras bilateralmente."""
     pairs = [
         ("humanizer", "scientific-writing"),
         ("humanizer", "asd-ste100-ptbr"),
@@ -198,6 +198,10 @@ def test_bilateral_boundary_references_are_symmetric() -> None:
         ("data-project-architecture", "ml-modeling-lifecycle"),
         ("data-project-architecture", "api-impl-modularization"),
         ("data-project-architecture", "python-quality-audit"),
+        ("data-project-architecture", "python-performance-optimization"),
+        ("ml-modeling-lifecycle", "python-performance-optimization"),
+        ("python-quality-audit", "python-performance-optimization"),
+        ("sdd-pipeline", "python-performance-optimization"),
         ("analytical-reasoning-framework", "fact-check"),
         ("grill-me", "conselho"),
         ("sdd-pipeline", "ml-modeling-lifecycle"),
@@ -208,3 +212,65 @@ def test_bilateral_boundary_references_are_symmetric() -> None:
         text_b = (SKILLS_ROOT / skill_b / "SKILL.md").read_text(encoding="utf-8")
         assert skill_b in text_a, f"{skill_a}/SKILL.md nao cita {skill_b}"
         assert skill_a in text_b, f"{skill_b}/SKILL.md nao cita {skill_a}"
+
+
+def test_perf_profile_cli_passes_python_quality_audit(tmp_path: Path) -> None:
+    """Garante que a CLI de python-performance-optimization passa em quality_audit."""
+    pqa_cli = _load_script(
+        "cross_quality_audit_cli",
+        "skills/python-quality-audit/scripts/quality_audit_cli.py",
+    )
+
+    sandbox = tmp_path / "perf-cli-check"
+    (sandbox / "scripts").mkdir(parents=True)
+    (sandbox / "pyproject.toml").write_text(
+        pqa_cli.generate_pyproject_snippet("py310"), encoding="utf-8"
+    )
+    cli_path = (
+        SKILLS_ROOT
+        / "python-performance-optimization"
+        / "scripts"
+        / "perf_profile_cli.py"
+    )
+    cli_src = cli_path.read_text(encoding="utf-8")
+    (sandbox / "scripts" / "perf_profile_cli.py").write_text(
+        cli_src, encoding="utf-8"
+    )
+
+    report = pqa_cli.audit_project(sandbox)
+    assert report.approved is True, f"Achados inesperados: {report.findings}"
+    assert report.findings == []
+
+
+def test_data_and_api_impl_scaffolds_pass_perf_static_scan(tmp_path: Path) -> None:
+    """Garante que scaffolds de dados e modulares passam sem achados PERF-*."""
+    data_cli = _load_script(
+        "cross_data_arch_cli",
+        "skills/data-project-architecture/scripts/data_arch_cli.py",
+    )
+    boundary_cli = _load_script(
+        "cross_boundary_cli",
+        "skills/api-impl-modularization/scripts/boundary_cli.py",
+    )
+    perf_cli = _load_script(
+        "cross_perf_profile_cli",
+        "skills/python-performance-optimization/scripts/perf_profile_cli.py",
+    )
+
+    data_repo = tmp_path / "medallion-perf"
+    data_cli.scaffold_project(output_dir=data_repo, project_name="medallion-perf")
+    data_scan = perf_cli.scan_path(data_repo)
+    assert data_scan.approved is True, f"Achados em data scaffold: {data_scan.findings}"
+    assert data_scan.findings == []
+
+    api_repo = tmp_path / "modular-perf"
+    boundary_cli.scaffold_modular_project(
+        output_dir=api_repo,
+        project_name="modular-perf",
+        enforcer="tach",
+    )
+    api_scan = perf_cli.scan_path(api_repo)
+    assert api_scan.approved is True, (
+        f"Achados em api-impl scaffold: {api_scan.findings}"
+    )
+    assert api_scan.findings == []
