@@ -608,3 +608,8 @@ def test_python_performance_optimization_cli_subcommands(tmp_path: Path) -> None
     missing = _run_script(script_rel, "scan", str(tmp_path / "nao-existe"))
     assert missing.returncode == 2
     assert "Erro:" in missing.stderr
+
+    for subcmd in ("scan", "profile", "compare"):
+        help_res = _run_script(script_rel, subcmd, "--help")
+        assert help_res.returncode == 0
+        assert "usage:" in help_res.stdout.lower()
