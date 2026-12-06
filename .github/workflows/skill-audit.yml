@@ -9,6 +9,8 @@ on:
       - 'src/**'
       - 'tests/**'
       - 'pyproject.toml'
+      - '.python-version'
+      - '.github/workflows/skill-audit.yml'
   pull_request:
     branches:
       - main
@@ -17,6 +19,8 @@ on:
       - 'src/**'
       - 'tests/**'
       - 'pyproject.toml'
+      - '.python-version'
+      - '.github/workflows/skill-audit.yml'
   workflow_dispatch:
 
 permissions:
@@ -24,8 +28,37 @@ permissions:
   pull-requests: write
 
 jobs:
+  test-compatibility:
+    name: Testar Compatibilidade Python (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13", "3.14"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+
+    steps:
+      - name: Checkout do Repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Astral uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          version: "latest"
+
+      - name: Instalar Python ${{ matrix.python-version }} e Dependencias
+        run: |
+          uv sync --all-extras
+
+      - name: Executar Suite de Testes (Pytest)
+        run: |
+          uv run pytest
+
   audit-skills:
     name: Validar Estrutura, Seguranca e Emitir Selos
+    needs: test-compatibility
     runs-on: ubuntu-latest
 
     steps:
@@ -41,7 +74,7 @@ jobs:
           enable-cache: true
           version: "latest"
 
-      - name: Instalar Python e Dependencias
+      - name: Instalar Python (.python-version) e Dependencias
         run: |
           uv sync --all-extras
 
