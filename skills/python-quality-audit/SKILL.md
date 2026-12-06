@@ -22,7 +22,7 @@ Este roteiro executável padroniza a auditoria técnica e a refatoração de bas
 - Revisar e endurecer `pyproject.toml` para exigir `BLE001`, `B014` e docstrings Google no Ruff.
 - Inspecionar e refatorar blocos `except:` / `except Exception` / `except BaseException`, falhas silenciadas (`pass`), docstrings incompletas ou com placeholders `None.` e testes acoplados a `unittest.TestCase` ou `unittest.mock`.
 
-**Quando não usar:** dúvidas puramente conceituais sobre sintaxe Python, código em outras linguagens ou criação de arquitetura de diretórios de dados/fronteiras modulares sem auditoria de qualidade de código. Esta skill é a fonte canônica de qualidade Python/AST (`pyproject.toml`, Ruff, `mypy`, exceções e `pytest`); para fronteiras `api/` vs. `impl/`, combine com `api-impl-modularization`; para Medallion/CCDS v2, combine com `data-project-architecture`.
+**Quando não usar:** dúvidas puramente conceituais sobre sintaxe Python, código em outras linguagens, profiling e otimização de CPU/memória/I/O em runtime (use `python-performance-optimization`) ou criação de arquitetura de diretórios de dados/fronteiras modulares sem auditoria de qualidade de código. Esta skill é a fonte canônica de qualidade Python/AST (`pyproject.toml`, Ruff, `mypy`, exceções e `pytest`); para fronteiras `api/` vs. `impl/`, combine com `api-impl-modularization`; para Medallion/CCDS v2, combine com `data-project-architecture`; para otimização de desempenho orientada a profiler, combine com `python-performance-optimization`.
 
 ---
 
