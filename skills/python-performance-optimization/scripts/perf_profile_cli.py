@@ -1079,7 +1079,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--max-memory-growth",
         type=float,
         default=0.25,
-        help="Crescimento relativo maximo tolerado de memoria (padrao: 0.25 = 25%).",
+        help="Crescimento relativo maximo tolerado de memoria (padrao: 0.25 = 25%%).",
     )
     compare_parser.add_argument(
         "--json",
