@@ -32,6 +32,7 @@ Esta skill é estritamente complementar à `data-project-architecture`. Regras d
 
 - Criar scaffolding de pastas Medallion, reorganizar repositório CCDS v2, configurar `pyproject.toml`/`uv` ou gerar manifestos de `data/raw/` (usar `data-project-architecture`).
 - Auditar lint, tipagem estática ou migrar `unittest` para `pytest` fora de um fluxo de modelagem (usar `python-quality-audit`).
+- Diagnosticar gargalos de CPU, vazamentos de memória, bloqueios de I/O ou estruturar benchmarks de runtime em Python fora da decisão estatística (usar `python-performance-optimization`, combinando com esta skill quando o treino ou inferência exigir otimização sem alterar métricas nem contratos).
 - Escrever ou revisar artigos acadêmicos, dissertações ou normas ABNT (usar `scientific-writing`).
 
 ---
