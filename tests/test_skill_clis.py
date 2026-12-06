@@ -520,3 +520,91 @@ def test_python_quality_audit_cli_subcommands(tmp_path: Path) -> None:
     )
     assert missing.returncode == 2
     assert "Erro:" in missing.stderr
+
+
+def test_python_performance_optimization_cli_subcommands(tmp_path: Path) -> None:
+    """Valida subcomandos scan, profile e compare do perf_profile_cli."""
+    script_rel = "skills/python-performance-optimization/scripts/perf_profile_cli.py"
+
+    sample_dir = tmp_path / "perf-sample"
+    sample_dir.mkdir()
+    clean_py = sample_dir / "clean_mod.py"
+    clean_py.write_text(
+        '"""Modulo limpo para profiling."""\n\n\n'
+        "def compute_fast() -> int:\n"
+        '    """Soma rapida."""\n'
+        "    return sum(i * i for i in range(4000))\n",
+        encoding="utf-8",
+    )
+
+    scan_ok = _run_script(script_rel, "scan", str(sample_dir), "--json")
+    assert scan_ok.returncode == 0
+    scan_payload = json.loads(scan_ok.stdout)
+    assert scan_payload["approved"] is True
+    assert scan_payload["findings"] == []
+
+    bad_py = sample_dir / "slow_mod.py"
+    bad_py.write_text(
+        '"""Modulo com antipadrao bloqueante."""\n\n\n'
+        "def build_str(n: int) -> str:\n"
+        '    """Concatenacao em loop."""\n'
+        '    out = ""\n'
+        "    for i in range(n):\n"
+        "        out += str(i)\n"
+        "    return out\n",
+        encoding="utf-8",
+    )
+    scan_fail = _run_script(script_rel, "scan", str(sample_dir), "--json")
+    assert scan_fail.returncode == 1
+    fail_payload = json.loads(scan_fail.stdout)
+    assert fail_payload["approved"] is False
+    assert any(item["rule_id"] == "PERF-001" for item in fail_payload["findings"])
+
+    base_out = tmp_path / "baseline.json"
+    cand_out = tmp_path / "candidate.json"
+    prof_res = _run_script(
+        script_rel,
+        "profile",
+        f"{clean_py}:compute_fast",
+        "--warmup",
+        "1",
+        "--runs",
+        "3",
+        "--top",
+        "5",
+        "--output",
+        str(base_out),
+        "--json",
+    )
+    assert prof_res.returncode == 0
+    prof_payload = json.loads(prof_res.stdout)
+    assert prof_payload["target"] == "clean_mod.py:compute_fast"
+    assert base_out.is_file()
+
+    cand_out.write_text(
+        json.dumps(
+            {
+                "target": "clean_mod.py:compute_fast",
+                "median_ms": max(prof_payload["median_ms"] / 2.0, 0.0001),
+                "peak_memory_kib": prof_payload["peak_memory_kib"],
+            }
+        ),
+        encoding="utf-8",
+    )
+    comp_ok = _run_script(
+        script_rel,
+        "compare",
+        str(base_out),
+        str(cand_out),
+        "--min-speedup",
+        "1.5",
+        "--json",
+    )
+    assert comp_ok.returncode == 0
+    comp_payload = json.loads(comp_ok.stdout)
+    assert comp_payload["approved"] is True
+    assert comp_payload["verdict"] == "IMPROVED"
+
+    missing = _run_script(script_rel, "scan", str(tmp_path / "nao-existe"))
+    assert missing.returncode == 2
+    assert "Erro:" in missing.stderr
