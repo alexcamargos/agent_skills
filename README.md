@@ -14,6 +14,7 @@ A organização por área abaixo existe apenas para consulta. Em disco, o reposi
 | :--- | :--- | :---: |
 | [`api-impl-modularization`](./skills/api-impl-modularization/SKILL.md) | Separação física `api/` vs. `impl/`, Composition Root e validação estática de fronteiras em CI (`import-linter`, `tach`, etc.). | Sim |
 | [`git-commit-flow`](./skills/git-commit-flow/SKILL.md) | Inspeção de diff, higiene de staging, agrupamento atômico e Conventional Commits v1.0.0 em português do Brasil. | Não |
+| [`python-performance-optimization`](./skills/python-performance-optimization/SKILL.md) | Profiling e otimização de CPU, memória, I/O e banco em Python 3.10+ (`cProfile`, `tracemalloc`, `py-spy`, `pytest-benchmark`) sob `uv`. | Sim |
 | [`python-quality-audit`](./skills/python-quality-audit/SKILL.md) | Auditoria e refatoração Python 3.10+ com `uv`, Ruff (`BLE001`, `B014`), tipagem estática e `pytest`/`pytest-mock`. | Sim |
 | [`sdd-pipeline`](./skills/sdd-pipeline/SKILL.md) | Desenvolvimento orientado por especificações (Plan, Test, Implement, Review, Verify, Remember, Improve) com TDD estrito. | Sim |
 
