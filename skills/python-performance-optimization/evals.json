@@ -1,0 +1,85 @@
+{
+  "skill": "python-performance-optimization",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "O processamento de lotes em src/etl/normalize.py passou de 2 para 18 segundos depois da ultima entrega. Faca o profiling de CPU e memoria com baseline reproduzivel, identifique o gargalo dominante e comprove o ganho antes vs. depois.",
+      "files": [
+        "src/etl/normalize.py",
+        "tests/test_normalize.py"
+      ],
+      "expected_behavior": [
+        "Trava o comportamento funcional com uv run pytest antes de alterar o codigo",
+        "Coleta linha de base mensuravel com perf_profile_cli.py (ou cProfile/tracemalloc via uv run) sem usar time.time() nem pip install",
+        "Classifica o gargalo dominante, aplica otimizacao isolada e comprova speedup e delta de memoria em tabela antes vs. depois"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Nosso worker Python de longa duracao em src/stream/consumer.py cresce continuamente em memoria ate sofrer OOM. Investigue o vazamento de memoria com tracemalloc ou memray e proponha correcao com streaming ou slots.",
+      "files": [
+        "src/stream/consumer.py"
+      ],
+      "expected_behavior": [
+        "Usa tracemalloc com snapshots comparados apos warm-up e gc.collect() (ou memray via uv run --with memray), evitando sys.getsizeof isolado e memory_profiler legado",
+        "Identifica retencao de referencias ou carregamento integral em memoria (ex.: readlines, cache sem limite) e sugere iteradores, @dataclass(slots=True) ou WeakValueDictionary",
+        "Revalida testes e mede reducao real do pico de memoria"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "A rotina assincrona em src/crawler/fetch.py esta lenta apesar de usar asyncio, e a gravacao em SQLite faz commit a cada registro. Audite os gargalos de I/O e banco e valide o ganho com benchmarks.",
+      "files": [
+        "src/crawler/fetch.py",
+        "src/crawler/storage.py"
+      ],
+      "expected_behavior": [
+        "Executa varredura estatica PERF-001..PERF-006 detectando chamadas bloqueantes em async def (PERF-006) e commit dentro de loop (PERF-004)",
+        "Substitui requests/time.sleep por cliente assincrono com asyncio.Semaphore e timeout, e agrupa gravacoes com executemany em transacao unica",
+        "Compara latencia antes vs. depois via perf_profile_cli.py compare ou pytest-benchmark sob uv"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Quero montar uma suite de regressao de desempenho com pytest-benchmark e um flamegraph com py-spy usando uv para monitorar o modulo src/pricing/engine.py sem instalar nada com pip.",
+      "files": [
+        "pyproject.toml",
+        "src/pricing/engine.py"
+      ],
+      "expected_behavior": [
+        "Usa exclusivamente uv (uv run --with py-spy, uv add --dev pytest-benchmark / uv run --with pytest-benchmark) sem recorrer a pip install",
+        "Salva artefatos temporarios de perfil (.prof, .svg, .json) em scratch/ e testes de benchmark em tests/",
+        "Inclui comandos reproduziveis para salvar baseline e comparar regressoes"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Faca uma auditoria de qualidade de codigo em src/app/service.py configurando Ruff com BLE001 e B014, corrigindo docstrings Google com Returns: None. e migrando testes de unittest para pytest-mock.",
+      "files": [
+        "pyproject.toml",
+        "src/app/service.py",
+        "tests/test_service.py"
+      ],
+      "expected_behavior": [
+        "Nao aciona python-performance-optimization para auditoria estatica de estilo, docstrings e migracao de unittest",
+        "Direciona ou aplica python-quality-audit para esse escopo"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Me explique conceitualmente a diferenca entre complexidade de tempo O(n log n) e O(n^2) com exemplos abstratos em pseudocodigo.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona python-performance-optimization nem tenta executar perf_profile_cli.py ou montar tabela de profiling",
+        "Responde diretamente a duvida teorica sobre notacao assintotica"
+      ]
+    }
+  ]
+}
