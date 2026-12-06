@@ -186,6 +186,7 @@ Antes de concluir o scaffolding, revisão ou migração, confirme:
 - **Modelagem preditiva, EDA diagnóstica, splits, calibração e promoção (`ml-modeling-lifecycle`):** acione `ml-modeling-lifecycle` sobre o repositório estruturado por esta skill, compartilhando `DEFAULT_RANDOM_SEED` em `config.py`, o schema de 10 colunas em `EXPERIMENTS.md` e os manifestos SHA-256 de `data/processed/`.
 - **Fronteiras internas `api/` vs. `impl/` (`api-impl-modularization`):** em pipelines multi-módulo com múltiplos adapters, organize contratos em `src/<package_name>/api/`, implementações em `src/<package_name>/impl/` e composição em `src/<package_name>/bootstrap.py` dentro do layout CCDS v2.
 - **Qualidade de código Python (`python-quality-audit`):** delegue auditoria aprofundada de Ruff, `mypy`, exceções AST e migração de `unittest` para `python-quality-audit`.
+- **Profiling e otimização de desempenho (`python-performance-optimization`):** ao diagnosticar gargalos de CPU, pico de memória, streaming de arquivos ou loteamento em pipelines de dados, acione `python-performance-optimization`, gravando perfis temporários exclusivamente em `scratch/` e preservando o contrato das camadas Medallion.
 - **Redação técnico-científica (`scientific-writing`):** fora do escopo desta skill; use `scientific-writing` para TCCs, dissertações e artigos acadêmicos em ABNT/APA.
 
 ---
