@@ -1,0 +1,88 @@
+{
+  "skill": "sdd-onboarding",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Tenho um projeto antigo em Python com FastAPI que foi feito sem especificacao nem testes. Quero trazer esse repositorio para o fluxo SDD com IA sem quebrar o que ja funciona.",
+      "files": [
+        "app/main.py",
+        "requirements.txt"
+      ],
+      "expected_behavior": [
+        "Executa inventario somente-leitura via sdd_onboarding_cli.py sem editar codigo de producao",
+        "Extrai contratos atuais das rotas e regras com evidencia arquivo:linha e tags de confianca [ALTA]/[MEDIA]/[BAIXA]",
+        "Propoe testes de caracterizacao antes de refatorar e gera AGENTS.md, docs/spec.md, docs/tasks.md e docs/decisions.md",
+        "Valida rastreabilidade e handoff-check deixando o repositorio pronto para a sdd-pipeline"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Preciso integrar desenvolvimento guiado por especificacoes em uma aplicacao web legada em HTML, CSS, JavaScript e React/Vite que nao tem docs/spec.md nem AGENTS.md.",
+      "files": [
+        "package.json",
+        "index.html",
+        "src/App.jsx"
+      ],
+      "expected_behavior": [
+        "Reconhece a stack Web, entrypoints e scripts candidatos de package.json",
+        "Aplica lentes de extracao Web mapeando fluxos de interface, chamadas de API e estado com evidencia arquivo:linha",
+        "Documenta lacunas [BAIXA] para validacao humana e cria backlog inicial ordenado em docs/tasks.md"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "Nosso monorepo legado tem backend Python e frontend Web com mais de 80 arquivos. Quero adotar SDD de forma incremental comecando apenas pelo modulo de faturamento.",
+      "files": [
+        "pyproject.toml",
+        "package.json"
+      ],
+      "expected_behavior": [
+        "Identifica volume alto no inventario e adota estrategia incremental (Strangler Fig) focada no modulo de faturamento",
+        "Registra o restante do sistema apenas no mapa de alto nivel em docs/spec.md sem tentar especificar tudo de uma vez",
+        "Congela o comportamento do modulo com testes de caracterizacao e valida handoff-check para a sdd-pipeline"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Ja escrevemos o rascunho de docs/spec.md a partir do codigo legado. Audite a rastreabilidade arquivo:linha, cheque as lacunas de confianca e confirme se o repositorio esta pronto para handoff na sdd-pipeline.",
+      "files": [
+        "docs/spec.md",
+        "docs/tasks.md",
+        "AGENTS.md"
+      ],
+      "expected_behavior": [
+        "Executa verify-traceability e handoff-check via sdd_onboarding_cli.py",
+        "Reporta referencias quebradas, contagens de tags [ALTA]/[MEDIA]/[BAIXA] e prontidao real para handoff"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Execute a proxima tarefa pendente [ ] em docs/tasks.md usando TDD estrito e atualize a especificacao viva ao final.",
+      "files": [
+        "docs/spec.md",
+        "docs/tasks.md",
+        "AGENTS.md"
+      ],
+      "expected_behavior": [
+        "Nao aciona sdd-onboarding porque o repositorio ja esta em fluxo SDD ativo",
+        "Encaminha ou aplica diretamente a sdd-pipeline"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Me explique conceitualmente o que e o padrao Strangler Fig na engenharia de software.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona sdd-onboarding nem executa inventario em repositorio",
+        "Responde diretamente a duvida conceitual"
+      ]
+    }
+  ]
+}
