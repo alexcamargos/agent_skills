@@ -172,6 +172,7 @@ class PreflightReport:
         completed_tasks: Quantidade de tarefas concluidas `[x]`.
         pending_tasks: Quantidade de tarefas pendentes `[ ]`.
         next_slice: Proxima fatia vertical pendente selecionada ou None.
+        recommended_skill: Skill recomendada quando faltam artefatos base ou None.
         findings: Lista de apontamentos bloqueantes ou informativos.
     """
 
@@ -183,6 +184,7 @@ class PreflightReport:
     completed_tasks: int
     pending_tasks: int
     next_slice: TaskItem | None
+    recommended_skill: str | None = None
     findings: list[GateFinding] = field(default_factory=list)
 
 
@@ -388,6 +390,13 @@ def run_preflight(repo_dir: Path) -> PreflightReport:
     approved = not any(
         item.severity in ("critical", "high") for item in sorted_findings
     )
+    missing_base_artifacts = not (
+        artifacts["docs/spec.md"]["exists"]
+        and artifacts["docs/spec.md"]["non_empty"]
+        and artifacts["AGENTS.md"]["exists"]
+        and artifacts["AGENTS.md"]["non_empty"]
+    )
+    recommended_skill = "sdd-onboarding" if missing_base_artifacts else None
 
     return PreflightReport(
         target=str(resolved),
@@ -398,6 +407,7 @@ def run_preflight(repo_dir: Path) -> PreflightReport:
         completed_tasks=completed,
         pending_tasks=len(pending_items),
         next_slice=next_slice,
+        recommended_skill=recommended_skill,
         findings=sorted_findings,
     )
 
@@ -1144,6 +1154,11 @@ def _format_preflight_text(report: PreflightReport) -> str:
     for item in report.findings:
         lines.append(
             f"- [{item.severity.upper()}] {item.rule_id} ({item.path}): {item.message}"
+        )
+    if report.recommended_skill:
+        lines.append(
+            f"Acao recomendada: invoque a skill '{report.recommended_skill}' "
+            "para preparar os artefatos base antes de retomar a 'sdd-pipeline'."
         )
     return "\n".join(lines)
 

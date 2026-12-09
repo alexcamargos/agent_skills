@@ -36,6 +36,7 @@ flowchart TD
 
 ## Quando Não Usar
 
+- Repositórios legados (*brownfield*) que ainda não possuem `docs/spec.md`, `docs/tasks.md` ou `AGENTS.md` — execute primeiro `sdd-onboarding` para mapear o comportamento atual, congelar testes de caracterização e gerar os artefatos iniciais de handoff.
 - Perguntas puramente conceituais que não envolvem planejamento, alteração de código ou execução de tarefas no repositório.
 - Ajustes cosméticos triviais de uma linha fora de fluxo orientado a especificação quando o usuário pediu apenas uma edição pontual.
 
@@ -59,9 +60,10 @@ O pipeline opera sobre documentos vivos versionados no próprio repositório (se
 ## Protocolo Detalhado das 7 Fases
 
 ### 1. PLAN (Alinhamento, Search-First, Contract-First e Fatiamento)
-1. **Preflight de Artefatos:**
+1. **Preflight de Artefatos (e Fallback para `sdd-onboarding`):**
    - Execute `uv run python <skill_dir>/scripts/sdd_gate_cli.py preflight .` e leia `docs/spec.md`, `AGENTS.md` e `docs/tasks.md`.
-   - Se `docs/tasks.md` não existir, audite `docs/spec.md` em busca de ambiguidades de contrato e gere as tarefas em fatias verticais atômicas e ordenadas (uma funcionalidade ou endpoint por item `[ ]`).
+   - **Portão de Bootstrap Obrigatório:** se o `preflight` retornar bloqueio por ausência ou vazio de `docs/spec.md` ou `AGENTS.md` (`recommended_skill: sdd-onboarding`), **interrompa imediatamente o fluxo da `sdd-pipeline` e invoque `sdd-onboarding`** para conduzir a Fase 0 (engenharia reversa, validação de lacunas com `grill-me`, testes de caracterização e bootstrap dos artefatos). Retome a `sdd-pipeline` somente após `sdd_onboarding_cli.py handoff-check .` aprovar com `exit code 0`.
+   - Se `docs/spec.md` e `AGENTS.md` já existirem mas `docs/tasks.md` ainda não existir, audite `docs/spec.md` em busca de ambiguidades de contrato (acionando `grill-me` se houver decisões em aberto) e gere `docs/tasks.md` em fatias verticais atômicas e ordenadas (uma funcionalidade ou endpoint por item `[ ]`).
 2. **Seleção Atômica e Search-First:**
    - Selecione estritamente **uma única tarefa pendente** `[ ]` de `docs/tasks.md`.
    - Antes de propor código novo, pesquise o repositório e as dependências declaradas para reaproveitar utilitários, tipos e convenções já existentes.
@@ -145,7 +147,7 @@ Execute rigorosamente os comandos configurados em `AGENTS.md` (ou na stack do re
 
 | Fase SDD | Recurso Autocontido da Skill | Composição Opcional (Skills Irmãs Locais) |
 | :--- | :--- | :--- |
-| **1. PLAN** | `scripts/sdd_gate_cli.py` (`preflight`, `impact`), `references/gates-and-review-checklists.md` | `grill-me` (destravar specs ambíguas), `ml-modeling-lifecycle` (contrato de dados, split e baseline em ML) |
+| **1. PLAN** | `scripts/sdd_gate_cli.py` (`preflight`, `impact`), `references/gates-and-review-checklists.md` | `sdd-onboarding` (fallback obrigatório quando `preflight` detectar ausência de `docs/spec.md` ou `AGENTS.md`), `grill-me` (destravar specs ambíguas), `ml-modeling-lifecycle` (contrato de dados, split e baseline em ML) |
 | **2. TEST** | `references/gates-and-review-checklists.md` (critérios de TDD e isolamento) | `python-quality-audit` (`pytest`/`pytest-mock`), `ml-modeling-lifecycle` (testes de contrato e prevenção de leakage) |
 | **3. IMPLEMENT** | `AGENTS.md` + `docs/spec.md` do repositório alvo | `python-quality-audit`, `python-performance-optimization` (gargalos de latência/memória), `api-impl-modularization`, `data-project-architecture`, `ml-modeling-lifecycle` (pipeline encapsulado) |
 | **4. REVIEW** | `scripts/sdd_gate_cli.py` (`diff-guard`), `references/gates-and-review-checklists.md` | `python-quality-audit` (auditoria AST completa), `python-performance-optimization` (`perf_profile_cli.py scan` para `PERF-001`..`PERF-007`) |
