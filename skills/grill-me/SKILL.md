@@ -20,6 +20,7 @@ Não avance para implementação nem execute ações do plano enquanto a frontei
 
 - O usuário quer estressar um plano, arquitetura, especificação, RFC, proposta ou ideia antes de executar.
 - Há decisões em aberto com dependências entre si, trade-offs não explicitados ou premissas ocultas.
+- Durante `sdd-onboarding` (quando a análise do código legado deixa lacunas `[BAIXA]` ou dúvidas de negócio que não podem ser sanadas apenas lendo o repositório) ou na Fase 1 (`PLAN`) da `sdd-pipeline` (quando `docs/spec.md` tem ambiguidades de contrato).
 - O usuário aciona diretamente com termos como `grill-me`, `grill me`, `entreviste-me`, `me entreviste`, `me sabatine` ou `teste minhas premissas`.
 
 ## Quando Não Usar
