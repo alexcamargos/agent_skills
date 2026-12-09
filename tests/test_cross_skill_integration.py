@@ -205,6 +205,9 @@ def test_bilateral_boundary_references_are_symmetric() -> None:
         ("analytical-reasoning-framework", "fact-check"),
         ("grill-me", "conselho"),
         ("sdd-pipeline", "ml-modeling-lifecycle"),
+        ("sdd-onboarding", "sdd-pipeline"),
+        ("sdd-onboarding", "grill-me"),
+        ("sdd-pipeline", "grill-me"),
     ]
 
     for skill_a, skill_b in pairs:
@@ -274,3 +277,88 @@ def test_data_and_api_impl_scaffolds_pass_perf_static_scan(tmp_path: Path) -> No
         f"Achados em api-impl scaffold: {api_scan.findings}"
     )
     assert api_scan.findings == []
+
+
+def test_sdd_onboarding_handoff_passes_sdd_pipeline_preflight(tmp_path: Path) -> None:
+    """Garante que artefatos aprovados no sdd-onboarding passam no sdd-pipeline."""
+    onboarding_cli = _load_script(
+        "cross_sdd_onboarding_cli",
+        "skills/sdd-onboarding/scripts/sdd_onboarding_cli.py",
+    )
+    sdd_cli = _load_script(
+        "cross_sdd_gate_cli",
+        "skills/sdd-pipeline/scripts/sdd_gate_cli.py",
+    )
+
+    repo = tmp_path / "legacy-fullstack"
+    repo.mkdir()
+    (repo / "app.py").write_text("def health() -> str:\n    return 'ok'\n", "utf-8")
+    (repo / "AGENTS.md").write_text(
+        "# AGENTS\n\n- Testes: `uv run pytest`\n",
+        encoding="utf-8",
+    )
+    (repo / "docs").mkdir()
+    (repo / "docs" / "spec.md").write_text(
+        "# Spec\n\n- [ALTA] Healthcheck retorna 'ok': `app.py:1-2`\n",
+        encoding="utf-8",
+    )
+    (repo / "docs" / "tasks.md").write_text(
+        "# Tasks\n\n- [ ] Adicionar teste de caracterizacao para healthcheck\n",
+        encoding="utf-8",
+    )
+    (repo / "docs" / "decisions.md").write_text(
+        "# Decisoes\n\n- DEC-001: Onboarding completo.\n",
+        encoding="utf-8",
+    )
+
+    handoff = onboarding_cli.run_handoff_check(repo)
+    assert handoff.approved is True, f"Handoff bloqueado: {handoff.findings}"
+
+    preflight = sdd_cli.run_preflight(repo)
+    assert preflight.approved is True, f"Preflight bloqueado: {preflight.findings}"
+    assert preflight.recommended_skill is None
+    assert preflight.next_slice is not None
+    assert "caracterizacao" in preflight.next_slice.title
+
+
+def test_sdd_pipeline_preflight_redirects_to_sdd_onboarding_when_missing_base(
+    tmp_path: Path,
+) -> None:
+    """Garante que sdd-pipeline recomenda sdd-onboarding quando faltam docs base."""
+    sdd_cli = _load_script(
+        "cross_sdd_gate_cli",
+        "skills/sdd-pipeline/scripts/sdd_gate_cli.py",
+    )
+
+    legacy_repo = tmp_path / "legacy-without-sdd"
+    legacy_repo.mkdir()
+    (legacy_repo / "app.py").write_text("print('legacy')\n", encoding="utf-8")
+
+    preflight = sdd_cli.run_preflight(legacy_repo)
+    assert preflight.approved is False
+    assert preflight.recommended_skill == "sdd-onboarding"
+    formatted = sdd_cli._format_preflight_text(preflight)
+    assert "sdd-onboarding" in formatted
+
+
+def test_sdd_onboarding_cli_passes_python_quality_audit(tmp_path: Path) -> None:
+    """Garante que a CLI de sdd-onboarding passa limpa em python-quality-audit."""
+    pqa_cli = _load_script(
+        "cross_quality_audit_cli",
+        "skills/python-quality-audit/scripts/quality_audit_cli.py",
+    )
+
+    sandbox = tmp_path / "onboarding-cli-check"
+    (sandbox / "scripts").mkdir(parents=True)
+    (sandbox / "pyproject.toml").write_text(
+        pqa_cli.generate_pyproject_snippet("py310"), encoding="utf-8"
+    )
+    cli_path = SKILLS_ROOT / "sdd-onboarding" / "scripts" / "sdd_onboarding_cli.py"
+    (sandbox / "scripts" / "sdd_onboarding_cli.py").write_text(
+        cli_path.read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    report = pqa_cli.audit_project(sandbox)
+    assert report.approved is True, f"Achados inesperados: {report.findings}"
+    assert report.findings == []
