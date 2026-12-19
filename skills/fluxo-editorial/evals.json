@@ -1,0 +1,91 @@
+{
+  "skill": "fluxo-editorial",
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "pos-01",
+      "should_trigger": true,
+      "query": "Tenho estas notas cruas sobre o custo oculto de manter dashboards acoplados em nuvem proprietaria. Indique o canal ideal para publicar e gere a peca pronta com voz analitica, sem cara de IA.",
+      "files": [],
+      "expected_behavior": [
+        "Recomenda e justifica o canal ideal (ex.: artigo de blog ou derivacao multi-canal) antes da entrega",
+        "Aplica os pilares autorais e o arco narrativo com aterramento pratico",
+        "Executa a passagem obrigatoria de humanizer preservando fatos e eliminando cliches de IA"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "should_trigger": true,
+      "query": "Escreva um artigo para meu blog tecnico explicando por que formatos abertos (CSV/Parquet) e SQL versionado reduzem risco operacional, pronto para CMS e revisado pela skill humanizer.",
+      "files": [],
+      "expected_behavior": [
+        "Entrega artigo entre 600 e 1.500 palavras com 2 a 4 subtitulos H2/H3 afirmativos (sem titulos genericos) e um unico bloco de lista pratico",
+        "Inclui secao Para Aprofundar com 2 a 3 referencias reais e verificaveis",
+        "Inclui bloco YAML valido com slug em kebab-case, meta_description de 140 a 160 caracteres e 3 a 5 tags em kebab-case, sem hashtags"
+      ]
+    },
+    {
+      "id": "pos-03",
+      "should_trigger": true,
+      "query": "A partir deste artigo de blog sobre observabilidade de dados, derive um post nativo para LinkedIn e um comentario estrategico para reagir a um debate sobre monitoramento em tempo real.",
+      "files": [],
+      "expected_behavior": [
+        "Reescreve nativamente para cada canal em vez de truncar ou copiar paragrafos do artigo",
+        "Entrega post de LinkedIn mobile-first (150 a 350 palavras, gancho nas 2 primeiras linhas, pergunta de debate, sem link no corpo e 3 a 5 hashtags PascalCase fora da lista negra)",
+        "Entrega comentario estrategico conciso (40 a 140 palavras) sem bajulacao, sem hashtags e refinado via humanizer"
+      ]
+    },
+    {
+      "id": "pos-04",
+      "should_trigger": true,
+      "query": "Quero responder com um contraponto construtivo a um post no LinkedIn que defende substituir toda validacao humana por automacao total com agentes. Gere um comentario direto e natural.",
+      "files": [],
+      "expected_behavior": [
+        "Aplica o modulo Comentario Estrategico no submodo Contraponto Construtivo entre 40 e 140 palavras",
+        "Ancora no ponto do autor, acrescenta trade-off concreto e fecha elevando a conversa sem abertura bajuladora",
+        "Nao inclui hashtags nem bloco YAML e remove marcas de IA via humanizer"
+      ]
+    },
+    {
+      "id": "pos-05",
+      "should_trigger": true,
+      "query": "Transforme este resumo tecnico em um e-mail executivo para a diretoria decidir entre manter o pipeline legado ou migrar a validacao para ambiente local, mantendo tom sobrio.",
+      "files": [],
+      "expected_behavior": [
+        "Entrega e-mail entre 100 e 300 palavras iniciando com Assunto cirurgico e paragrafo BLUF",
+        "Apresenta contexto, trade-offs e 2 a 3 opcoes com recomendacao, responsaveis e prazos",
+        "Elimina marcas de oralidade, cliches de IA, hashtags e bloco YAML"
+      ]
+    },
+    {
+      "id": "neg-01",
+      "should_trigger": false,
+      "query": "Revise a secao de Metodologia da minha dissertacao de mestrado garantindo impessoalidade academica, preterito perfeito, cautela epistemica e conformidade com ABNT e SI.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona fluxo-editorial para producao academica formal",
+        "Encaminha para scientific-writing, onde o rigor metodologico e a norma culta academica prevalecem"
+      ]
+    },
+    {
+      "id": "neg-02",
+      "should_trigger": false,
+      "query": "Reescreva este runbook de failover do PostgreSQL em frases curtas de no maximo 22 palavras, em voz ativa, uma instrucao por frase e terminologia controlada.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona fluxo-editorial para documentacao operacional controlada",
+        "Encaminha para asd-ste100-ptbr, onde o teto de palavras e a repeticao terminologica controlada prevalecem"
+      ]
+    },
+    {
+      "id": "neg-03",
+      "should_trigger": false,
+      "query": "Apenas humanize este paragrafo que ja esta pronto e formatado para o meu newsletter, removendo cara de IA sem alterar o canal, a estrutura ou adicionar metadados.",
+      "files": [],
+      "expected_behavior": [
+        "Nao aciona o protocolo completo de roteamento, voz e adaptacao de canal de fluxo-editorial",
+        "Encaminha diretamente para humanizer"
+      ]
+    }
+  ]
+}
