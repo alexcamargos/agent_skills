@@ -48,7 +48,7 @@ flowchart TD
 | **Estrutura e Formatação** | Achatamento estrutural: desmanchar listas e parágrafos estruturados em texto corrido contínuo. | **Permitir enumerações técnicas, quadros, tabelas e etapas sequenciais.** | Protocolos metodológicos, etapas algorítmicas e categorizações empíricas exigem clareza visual e reprodutibilidade. |
 | **Encerramento de Seções** | Fechar direto no último fato ou métrica, sem resumos ou conclusões didáticas. | **Sintetizar achados frente aos objetivos, apontar limitações reais e trabalhos futuros.** | O fechamento científico demanda situar a contribuição no estado da arte, sem generalizações fictícias nem corte abrupto. |
 
-> **Fronteira com `asd-ste100-ptbr` (seleção por gênero textual):** acione `scientific-writing` para TCCs, dissertações, artigos científicos e revisões bibliográficas que exigem registro acadêmico, conectivos dedutivos formais e normas ABNT/APA. Para documentação operacional, runbooks, procedimentos e respostas técnicas diretas com teto rígido de 22/28 palavras por frase, acione `asd-ste100-ptbr`.
+> **Fronteira com `asd-ste100-ptbr` e `fluxo-editorial` (seleção por gênero textual):** acione `scientific-writing` para TCCs, dissertações, artigos científicos e revisões bibliográficas que exigem registro acadêmico, conectivos dedutivos formais e normas ABNT/APA. Para documentação operacional, runbooks, procedimentos e respostas técnicas diretas com teto rígido de 22/28 palavras por frase, acione `asd-ste100-ptbr`. Para artigos de opinião, posts de blog, publicações de LinkedIn, comentários estratégicos e e-mails executivos, acione `fluxo-editorial`.
 
 ---
 
