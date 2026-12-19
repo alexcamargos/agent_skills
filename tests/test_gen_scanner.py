@@ -78,3 +78,37 @@ def test_scan_url_network_error(mocker: MockerFixture) -> None:
         GenTrustHubScanner.scan_url(
             skill_url="https://github.com/org/repo/tree/main/skills/some-skill"
         )
+
+
+def test_scan_url_http_error_includes_response_body(mocker: MockerFixture) -> None:
+    """Inclui o corpo JSON da resposta ao levantar RuntimeError em HTTPError."""
+    http_err = urllib.error.HTTPError(
+        url="https://ai.gendigital.com/api/scan/lookup",
+        code=400,
+        msg="Bad Request",
+        hdrs=None,  # type: ignore[arg-type]
+        fp=io.BytesIO(b'{"error":"Invalid skill URL"}'),
+    )
+    mocker.patch("urllib.request.urlopen", side_effect=http_err)
+
+    with pytest.raises(RuntimeError) as exc_info:
+        GenTrustHubScanner.scan_url(
+            skill_url="https://github.com/org/repo/tree/main/skills/some-skill"
+        )
+
+    assert "400" in str(exc_info.value)
+    assert "Invalid skill URL" in str(exc_info.value)
+
+
+def test_scan_url_error_status_payload_raises(mocker: MockerFixture) -> None:
+    """Levanta RuntimeError quando a API responde HTTP 200 com status error."""
+    mock_response = io.BytesIO(
+        b'{"status": "error", "message": "Skill not found on ClawHub"}'
+    )
+    mock_urlopen = mocker.patch("urllib.request.urlopen")
+    mock_urlopen.return_value.__enter__.return_value = mock_response
+
+    with pytest.raises(RuntimeError, match="Skill not found on ClawHub"):
+        GenTrustHubScanner.scan_url(
+            skill_url="https://clawhub.ai/author/missing-skill"
+        )
