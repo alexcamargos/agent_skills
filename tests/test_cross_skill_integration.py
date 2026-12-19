@@ -195,6 +195,9 @@ def test_bilateral_boundary_references_are_symmetric() -> None:
         ("humanizer", "scientific-writing"),
         ("humanizer", "asd-ste100-ptbr"),
         ("scientific-writing", "asd-ste100-ptbr"),
+        ("fluxo-editorial", "humanizer"),
+        ("fluxo-editorial", "scientific-writing"),
+        ("fluxo-editorial", "asd-ste100-ptbr"),
         ("data-project-architecture", "ml-modeling-lifecycle"),
         ("data-project-architecture", "api-impl-modularization"),
         ("data-project-architecture", "python-quality-audit"),
@@ -355,6 +358,36 @@ def test_sdd_onboarding_cli_passes_python_quality_audit(tmp_path: Path) -> None:
     )
     cli_path = SKILLS_ROOT / "sdd-onboarding" / "scripts" / "sdd_onboarding_cli.py"
     (sandbox / "scripts" / "sdd_onboarding_cli.py").write_text(
+        cli_path.read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+
+    report = pqa_cli.audit_project(sandbox)
+    assert report.approved is True, f"Achados inesperados: {report.findings}"
+    assert report.findings == []
+
+
+def test_fluxo_editorial_lint_cli_passes_python_quality_audit(
+    tmp_path: Path,
+) -> None:
+    """Garante que channel_lint.py passa limpo em python-quality-audit."""
+    pqa_cli = _load_script(
+        "cross_quality_audit_cli",
+        "skills/python-quality-audit/scripts/quality_audit_cli.py",
+    )
+
+    sandbox = tmp_path / "eco-cli-check"
+    (sandbox / "scripts").mkdir(parents=True)
+    (sandbox / "pyproject.toml").write_text(
+        pqa_cli.generate_pyproject_snippet("py310"), encoding="utf-8"
+    )
+    cli_path = (
+        SKILLS_ROOT
+        / "fluxo-editorial"
+        / "scripts"
+        / "channel_lint.py"
+    )
+    (sandbox / "scripts" / "channel_lint.py").write_text(
         cli_path.read_text(encoding="utf-8"),
         encoding="utf-8",
     )

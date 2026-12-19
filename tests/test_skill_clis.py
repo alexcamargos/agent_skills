@@ -613,3 +613,53 @@ def test_python_performance_optimization_cli_subcommands(tmp_path: Path) -> None
         help_res = _run_script(script_rel, subcmd, "--help")
         assert help_res.returncode == 0
         assert "usage:" in help_res.stdout.lower()
+
+
+def test_fluxo_editorial_cli_subcommands(tmp_path: Path) -> None:
+    """Valida CLI channel_lint.py para arquivo, stdin, JSON, erro e --help."""
+    script_rel = (
+        "skills/fluxo-editorial/scripts/channel_lint.py"
+    )
+
+    help_res = _run_script(script_rel, "--help")
+    assert help_res.returncode == 0
+    assert "usage:" in help_res.stdout.lower()
+
+    clean_comment = (
+        "Separar regra de calculo da interface reduz falhas silenciosas quando "
+        "uma coluna muda na origem. Em paineis com dezenas de graficos sem uso, "
+        "o custo real esta na manutencao invisivel. Antes de adicionar metricas "
+        "em tempo real, vale auditar logs de acesso e definir qual decisao "
+        "depende de cada numero."
+    )
+    ok_file = tmp_path / "comentario.md"
+    ok_file.write_text(clean_comment, encoding="utf-8")
+
+    ok_res = _run_script(
+        script_rel, "--channel", "comentario", str(ok_file), "--json"
+    )
+    assert ok_res.returncode == 0
+    ok_payload = json.loads(ok_res.stdout)
+    assert ok_payload["approved"] is True
+    assert ok_payload["error_count"] == 0
+
+    bad_res = _run_script(
+        script_rel,
+        "--channel",
+        "email",
+        "-",
+        stdin_text="Manda pra mim ate sexta #Dados",
+    )
+    assert bad_res.returncode == 1
+    assert "ECO-011" in bad_res.stdout
+    assert "ECO-012" in bad_res.stdout
+    assert "ECO-002" in bad_res.stdout
+
+    missing_res = _run_script(
+        script_rel,
+        "--channel",
+        "blog",
+        str(tmp_path / "inexistente.md"),
+    )
+    assert missing_res.returncode == 2
+    assert "Erro:" in missing_res.stderr
