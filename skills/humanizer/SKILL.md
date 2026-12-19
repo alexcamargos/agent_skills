@@ -34,6 +34,7 @@ Esta implementação consolida e sintetiza as melhores práticas de referências
 
 - **Textos acadêmicos, TCCs, dissertações e artigos científicos:** não aplique `humanizer`; encaminhe para `scientific-writing`, onde rigor terminológico, cautela epistêmica e norma culta acadêmica prevalecem.
 - **Documentação técnica operacional, manuais, procedimentos e respostas diretas sob escrita controlada:** não aplique `humanizer`; encaminhe para `asd-ste100-ptbr`, onde frases curtas (`<= 22/28` palavras), voz ativa e repetição terminológica controlada prevalecem.
+- **Roteamento de canal, voz autoral, metadados de CMS, hashtags de LinkedIn, comentários estratégicos, e-mails executivos ou derivação multi-canal:** encaminhe para `fluxo-editorial`, que orquestra essas camadas e aciona `humanizer` na etapa final de refinamento de prosa.
 
 ---
 
