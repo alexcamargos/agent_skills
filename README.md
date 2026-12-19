@@ -108,4 +108,4 @@ uv run ruff check .
 uv run pytest
 ```
 
-No CI ([`.github/workflows/skill-audit.yml`](./.github/workflows/skill-audit.yml)), o pipeline executa `ruff`, `pytest`, `agent-skills validate` e `agent-skills audit --mode both` (combinando análise estática local e varredura remota via Gen Agent Trust Hub).
+No CI ([`.github/workflows/skill-audit.yml`](./.github/workflows/skill-audit.yml)), o pipeline executa `ruff`, `pytest`, `agent-skills validate` e `agent-skills audit --mode local` (auditoria estática local e emissão de selos nos READMEs). Os modos `--mode remote` e `--mode both` via Gen Agent Trust Hub destinam-se apenas a skills publicadas no ClawHub.
