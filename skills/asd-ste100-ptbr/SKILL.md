@@ -125,6 +125,7 @@ Os padrões abaixo não criam ambiguidade gramatical, mas atrasam a leitura e es
 
 - **Contra `humanizer` (precedência quando ativa):** prevalecem o teto rígido de 22/28 palavras (sobre *burstiness* com períodos longos), a repetição controlada de termos técnicos (sobre variação vocabular), o uso de listas para 3+ itens (sobre achatamento estrutural) e a preservação integral da modalidade epistêmica (sobre afirmações categóricas). Ambos convergem na eliminação de ruído de IA e clichês.
 - **Contra `scientific-writing` (seleção por gênero textual):** use `scientific-writing` para TCCs, dissertações e artigos acadêmicos que exigem registro impessoal acadêmico e conectivos dedutivos formais; use `asd-ste100-ptbr` para respostas diretas de IA, procedimentos, diagnósticos e documentação operacional.
+- **Contra `fluxo-editorial` (seleção por gênero textual):** use `fluxo-editorial` para conteúdo editorial autoral, roteamento de canal, artigos de blog, posts de LinkedIn, comentários estratégicos e e-mails executivos; use `asd-ste100-ptbr` para documentação operacional e respostas técnicas sob escrita controlada.
 
 A matriz completa está em [`references/matriz-conflitos-skills.md`](references/matriz-conflitos-skills.md).
 
