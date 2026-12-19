@@ -31,6 +31,7 @@ A organização por área abaixo existe apenas para consulta. Em disco, o reposi
 | Skill | Escopo | Scripts |
 | :--- | :--- | :---: |
 | [`asd-ste100-ptbr`](./skills/asd-ste100-ptbr/SKILL.md) | Português Técnico Simplificado inspirado na norma ASD-STE100 para respostas diretas e documentação sem ambiguidade. | Sim |
+| [`fluxo-editorial`](./skills/fluxo-editorial/SKILL.md) | Orquestração de voz autoral, roteamento de canal ideal, adaptação formal (blog, LinkedIn, comentário estratégico e e-mail executivo), derivação multi-canal e refinamento via `humanizer`. | Sim |
 | [`humanizer`](./skills/humanizer/SKILL.md) | Reescrita de textos gerados por IA em prosa natural, preservando fatos e métricas. | Não |
 | [`scientific-writing`](./skills/scientific-writing/SKILL.md) | Redação e revisão técnico-científica (TCC, dissertação, tese e artigo) com rigor metodológico e fidelidade às fontes. | Sim |
 
