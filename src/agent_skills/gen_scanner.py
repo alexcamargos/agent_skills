@@ -103,6 +103,19 @@ class GenTrustHubScanner:
             with urllib.request.urlopen(req, timeout=timeout) as response:
                 raw_body = response.read().decode("utf-8")
                 data = json.loads(raw_body) if raw_body else {}
+        except urllib.error.HTTPError as err:
+            try:
+                body = (
+                    err.read().decode("utf-8", errors="replace").strip()
+                    if err.fp is not None
+                    else ""
+                )
+            except OSError:
+                body = ""
+            detail = f"{err} ({body})" if body else str(err)
+            raise RuntimeError(
+                f"Falha de comunicacao com o Gen Agent Trust Hub: {detail}"
+            ) from err
         except (urllib.error.URLError, TimeoutError, OSError) as err:
             raise RuntimeError(
                 f"Falha de comunicacao com o Gen Agent Trust Hub: {err}"
@@ -111,6 +124,12 @@ class GenTrustHubScanner:
             raise RuntimeError(
                 f"Resposta invalida recebida do Gen Agent Trust Hub: {err}"
             ) from err
+
+        if str(data.get("status", "")).lower() == "error":
+            message = data.get("message") or "Erro retornado pela API"
+            raise RuntimeError(
+                f"Gen Agent Trust Hub retornou erro para {skill_url}: {message}"
+            )
 
         raw_severity = str(
             data.get("severity") or data.get("status") or "UNKNOWN"
